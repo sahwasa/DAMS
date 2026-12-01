@@ -6019,8 +6019,14 @@ html.pc-pop .pop-dlg[data-pop=gis_issue_detail] #devSch .sel {
   gap: 8px;
 }
 .pop-dlg[data-pop=gis_match_cond] .match-time .inp {
+  flex: 0 0 90px;
   width: 90px;
   text-align: right;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-time > label,
+.pop-dlg[data-pop=gis_match_cond] .match-time > span {
+  flex: none;
+  white-space: nowrap;
 }
 .pop-dlg[data-pop=gis_match_cond] .match-help {
   margin-top: 5px;
