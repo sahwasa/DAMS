@@ -1,0 +1,139 @@
+@use "../abstracts" as *;
+// cert_check_result (화면정의서 UI-DA01-060) 연계 점검 부적합 결과서 — dialog 안으로 한정
+.pop-dlg[data-pop="cert_check_result"] {
+  .rpt {
+    padding: $sp-28 $sp-32 $sp-24;
+    border: 1px solid $g30;
+    background: #fff;
+    color: $g80;
+    h1 {
+      margin-bottom: $sp-6;
+      font-size: $fs-2xl;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.12em;
+      color: $c-title;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: $sp-4 $sp-16;
+      margin-bottom: $sp-18;
+      padding-bottom: $sp-8;
+      border-bottom: 2px solid $g90;
+      font-size: $fs-xs;
+      color: $c-body;
+    }
+    h2 {
+      @include flex-c($gap: $sp-6);
+      margin: $sp-18 0 $sp-8;
+      font-size: $fs-b;
+      @include txt-strong;
+      &::before {
+        content: "";
+        width: 4px;
+        height: 14px;
+        background: $sec;
+      }
+    }
+    .grid {
+      td {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        height: 28px;
+      }
+      th {
+        height: 28px;
+      }
+    }
+    .verdict {
+      @include flex-c($gap: $sp-10);
+      padding: $sp-10 $sp-14;
+      border: 1px solid $dg-b;
+      background: $dg-s;
+      border-radius: 4px;
+      font-size: $fs-s;
+      color: $dg-t2;
+      b {
+        font-size: $fs-m;
+        color: $dg-t;
+      }
+    }
+    .req {
+      margin: 0;
+      padding-left: $sp-18;
+      font-size: $fs-s;
+      line-height: 1.7;
+      li {
+        list-style: decimal;
+      }
+    }
+    .txa {
+      width: 100%;
+      min-height: 72px;
+    }
+    .from {
+      margin-top: 22px;
+      text-align: center;
+      font-size: $fs-m;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: $c-title;
+    }
+    .verdict {
+      &.ok {
+        border-color: $sc-b;
+        background: $sc-s;
+        color: $sc-t2;
+      }
+      &.ok b {
+        color: $sc;
+      }
+    }
+    .note {
+      margin-top: $sp-8;
+      @include txt-sub;
+    }
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  .pop-dlg[data-pop="cert_check_result"] {
+    background: #fff !important;
+    padding: 0 !important;
+    .pop {
+      width: auto !important;
+      box-shadow: none !important;
+      border: 0 !important;
+    }
+    .pop-head,
+    .pop-foot {
+      display: none !important;
+    }
+    .pop-body {
+      padding: 0 !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    .rpt {
+      border: 0;
+      padding: 0;
+      .txa {
+        border: 0;
+        resize: none;
+        padding: 0;
+      }
+      .grid th,
+      .tbl th,
+      .verdict {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  }
+}

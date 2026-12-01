@@ -1,0 +1,154 @@
+// 오류 안내 | 재난 예경보 통합관리시스템 화면 전용
+@use "../abstracts" as *;
+/* NDMS 오류 페이지 형식(사용자 제시 캡처, 2026-11-16): 남색 헤더 98 · 흰 바탕 · 가운데 960 영역 왼쪽 정렬 */
+body {
+  min-height: 100vh;
+  height: auto;
+  background: #fff;
+}
+.er-head {
+  height: 98px;
+  background: $gnb-bg;
+}
+.er-in {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.er-head {
+  .er-in {
+    @include flex-c;
+    height: 100%;
+  }
+  h1 a {
+    @include flex-c($gap: $sp-10);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+  .gov-logo {
+    width: 52px;
+    height: 52px;
+  }
+}
+.er .er-in {
+  padding: 110px $sp-40 80px;
+}
+.er-ico {
+  display: block;
+  font-size: 100px;
+  line-height: 1;
+  margin: 0 0 6px -10px;
+  color: #e6e9fa;
+  &.dg {
+    color: $dg-b;
+  }
+  &.wn {
+    color: $wn-b;
+  }
+}
+.er {
+  h2 {
+    margin-bottom: 56px;
+    font-size: 42px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.3;
+    color: $gnb-bg;
+  }
+  p.er-msg {
+    font-size: $fs-b;
+    line-height: 1.7;
+    color: $c-body;
+  }
+}
+.er-btns {
+  display: flex;
+  gap: $sp-2;
+  margin-top: 50px;
+  .btn {
+    height: 52px;
+    padding: 0 $sp-20;
+    font-size: $fs-s;
+    border-radius: 2px;
+  }
+  .btn-line {
+    background: #fff;
+    color: $c-body;
+    border-color: $g30;
+  }
+}
+.er-desk {
+  @include flex-c($gap: $sp-20);
+  margin-top: $sp-40;
+  padding-top: $sp-16;
+  border-top: 1px solid $g20;
+  font-size: $fs-b;
+  strong {
+    font-weight: 700;
+    color: $pri;
+  }
+  span {
+    font-weight: 600;
+    color: $c-body;
+  }
+}
+@media (max-width: 1023px) {
+  .er-head {
+    height: 64px;
+    .er-in {
+      padding: 0 $sp-16;
+    }
+    h1 a {
+      font-size: $fs-l;
+      gap: $sp-8;
+    }
+    .gov-logo {
+      width: 36px;
+      height: 36px;
+    }
+  }
+  .er .er-in {
+    padding: 48px $sp-20 $sp-40;
+  }
+  .er-ico {
+    font-size: 72px;
+    margin-left: -7px;
+  }
+  .er h2 {
+    margin-bottom: $sp-28;
+    font-size: 28px;
+  }
+  .er-btns {
+    margin-top: $sp-32;
+  }
+}
+@include mobile {
+  .er {
+    .er-in {
+      padding: $sp-40 $sp-16 $sp-32;
+    }
+    h2 {
+      font-size: $fs-3xl;
+    }
+    p {
+      &.er-msg {
+        font-size: $fs-s;
+      }
+      &.er-msg br {
+        display: none;
+      }
+    }
+  }
+  .er-btns {
+    flex-direction: column;
+    gap: $sp-8;
+    .btn {
+      width: 100%;
+      height: 48px;
+    }
+  }
+  .er-desk {
+    gap: $sp-12;
+  }
+}

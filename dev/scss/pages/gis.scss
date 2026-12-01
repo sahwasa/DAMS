@@ -1,0 +1,603 @@
+// GIS상황판 | 재난 예경보 통합관리시스템 화면 전용
+@use "../abstracts" as *;
+.work {
+  @include flex-col;
+}
+.gis {
+  flex: 1;
+  display: flex;
+  gap: $sp-12;
+  min-height: 600px;
+}
+.gis-side,
+.gis-dtl {
+  flex: 0 0 360px;
+  @include flex-col;
+  min-height: 0;
+  border: 1px solid $g30;
+  border-radius: 4px;
+  background: #fff;
+  overflow: hidden;
+}
+.gis-side {
+  .tab {
+    margin: 0;
+    border-bottom-width: 2px;
+    li {
+      flex: 1;
+      button {
+        width: 100%;
+        justify-content: center;
+        padding: 0;
+        border-top: 0;
+      }
+      &:first-child button {
+        border-left: 0;
+      }
+      &:last-child button {
+        border-right: 0;
+      }
+    }
+  }
+}
+.gis-pnl {
+  flex: 1;
+  @include flex-col;
+  min-height: 0;
+}
+.gis-flt {
+  padding: $sp-10 $sp-12;
+  background: $g5;
+  border-bottom: 1px solid $g30;
+}
+.gis-flt-h {
+  @include flex-c($gap: $sp-8);
+  font-size: $fs-xs;
+  .cnt {
+    margin-left: auto;
+    color: $c-body;
+    b {
+      color: $pri;
+      margin: 0 1px;
+    }
+  }
+}
+.gis-flt-b {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $sp-6;
+  margin-top: $sp-8;
+}
+.gis-flt.off .gis-flt-b {
+  display: none;
+}
+.gis-flt-b {
+  .flex > .sel,
+  .flex > .inp {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 0;
+  }
+  .range {
+    display: flex;
+    .inp-ico {
+      flex: 1;
+    }
+    .inp {
+      width: 100%;
+    }
+  }
+}
+.gis-ctx {
+  padding: $sp-8 $sp-12;
+  border-bottom: 1px solid $g10;
+  @include txt-sub;
+}
+.match-setting-bar {
+  padding: $sp-10 $sp-12;
+  border-bottom: 1px solid $g30;
+  background: #fff;
+}
+.match-setting-head {
+  @include flex-c($jc: space-between, $gap: $sp-8);
+  margin-bottom: 7px;
+  strong {
+    font-size: $fs-xs;
+    font-weight: 700;
+    color: $g80;
+  }
+}
+.match-setting-bar .f-msg {
+  margin: 0;
+  font-size: $fs-2xs;
+  line-height: 1.45;
+  color: $c-sub;
+  min-width: 0;
+}
+.match-setting-head .btn {
+  flex: 0 0 auto;
+}
+.gis-ctx b {
+  display: block;
+  font-size: $fs-xs;
+  color: $c-title;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gis-dtl {
+  .gis-h {
+    @include flex-c($gap: $sp-6);
+    height: 42px;
+    padding: 0 $sp-8 0 $sp-14;
+    border-bottom: 2px solid $pri;
+    font-size: $fs-b;
+    @include txt-strong;
+    .close {
+      margin-left: auto;
+      width: 28px;
+      height: 28px;
+      @include txt-sub($fs-l);
+    }
+  }
+}
+.gis-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: $sp-10 $sp-12;
+}
+.gis-src {
+  flex: 0 0 auto;
+  @include flex-c($jc: flex-end, $gap: $sp-4);
+  padding: $sp-6 $sp-12;
+  border-top: 1px solid $g20;
+  @include txt-sub;
+}
+.gis-card {
+  padding: $sp-10 $sp-12;
+  margin-bottom: $sp-8;
+  border: 1px solid $g30;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  &:hover {
+    border-color: $g50;
+  }
+  &.on {
+    border-color: $pri;
+    background: #f5f7fe;
+    box-shadow: inset 0 0 0 1px $pri;
+  }
+}
+.gc-h {
+  @include flex-c($gap: $sp-6);
+  @include txt-sub;
+  white-space: nowrap;
+  .r {
+    margin-left: auto;
+    color: $g80;
+  }
+}
+.gc-t {
+  @include flex-c($gap: $sp-6);
+  margin: 5px 0 $sp-6;
+  font-size: $fs-s;
+  font-weight: 600;
+  color: $c-title;
+  span {
+    @include ell;
+  }
+}
+.gc-eq {
+  margin: -2px 0 6px;
+  font-size: $fs-2xs;
+  color: $c-body;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  b {
+    color: $dg-t;
+  }
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-4;
+  span,
+  button {
+    @include flex-c($d: inline-flex);
+    height: 20px;
+    padding: 0 7px;
+    border: 1px solid $g30;
+    border-radius: 10px;
+    background: #fff;
+    font-size: $fs-2xs;
+    color: $c-body;
+  }
+  button {
+    @include txt-pri;
+  }
+}
+.gc-f .gc-dtl {
+  margin-left: auto;
+  height: 22px;
+  padding: 0 $sp-6;
+  font-size: $fs-2xs;
+}
+.gc-f {
+  @include flex-c($gap: $sp-10);
+  margin-top: $sp-8;
+  padding-top: $sp-6;
+  border-top: 1px dashed $g30;
+  font-size: $fs-2xs;
+  color: $g80;
+  .na {
+    color: $c-sub;
+  }
+}
+.gc-d {
+  margin-top: $sp-8;
+  padding-top: $sp-8;
+  border-top: 1px solid $in-b;
+  cursor: default;
+  dl {
+    display: grid;
+    grid-template-columns: 62px 1fr;
+    gap: $sp-2 $sp-8;
+    margin-bottom: $sp-8;
+    font-size: $fs-2xs;
+  }
+  dt {
+    color: $c-sub;
+  }
+  dd {
+    color: $c-title;
+  }
+}
+.grid {
+  &.mini {
+    font-size: $fs-2xs;
+  }
+  &.mini th,
+  &.mini td {
+    height: 26px;
+    padding: $sp-2 $sp-6;
+  }
+}
+.gis-card.new {
+  animation: gcNew 2.4s ease-out;
+}
+@keyframes gcNew {
+  0%,
+  40% {
+    background: #fff3cd;
+    border-color: #f5930b;
+  }
+}
+#cntMatch.flash {
+  animation: cmFlash 1.2s;
+}
+@keyframes cmFlash {
+  0%,
+  50% {
+    background: #f5930b;
+    color: #fff;
+  }
+}
+.gis-empty {
+  padding: $sp-40 0;
+  text-align: center;
+  @include txt-sub($fs-xs);
+}
+.gis-map {
+  @include flex-fill;
+  min-height: 0;
+  height: auto;
+  .gm-emd {
+    stroke-width: calc(0.6px / var(--z));
+  }
+  .gm-sgg {
+    stroke-width: calc(1.1px / var(--z));
+  }
+  .gm-sido {
+    stroke-width: calc(1.8px / var(--z));
+  }
+  .gm-hl-ln {
+    stroke-width: calc(1.6px / var(--z));
+  }
+  .gm-rng {
+    border-width: calc(1px / var(--z));
+  }
+  .gis-all {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    z-index: 10;
+    background: #fff;
+  }
+  &.nat[data-zl="1"] .gm-lbl.sgg {
+    display: none;
+  }
+  &.nat .gm-lbl.sgg {
+    font-size: $fs-3xs;
+    color: $c-body;
+  }
+}
+.gm-sym {
+  &.hz {
+    width: 34px;
+    height: 31px;
+  }
+  &.hz.is {
+    width: 26px;
+    height: 24px;
+  }
+  &.hz.on .hz-ico {
+    transform: scale(1.15);
+  }
+}
+.gis-map.nat[data-zl="1"] .gm-sym.hz:not(:hover):not(.on) em {
+  display: none;
+}
+.gm-sym.hz em {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 1px;
+  padding: 0 $sp-4;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: $fs-3xs;
+  font-style: normal;
+  font-weight: 600;
+  color: $c-title;
+  white-space: nowrap;
+}
+.gm-lgd .lg-a {
+  flex: 0 0 20px;
+  height: 12px;
+  border: 1px solid $wn-t;
+  background: repeating-linear-gradient(45deg, rgba(152, 105, 10, 0.75) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(-45deg, rgba(152, 105, 10, 0.75) 0 1px, transparent 1px 3px), rgba(255, 183, 36, 0.55);
+}
+.gis-map {
+  .gm-epi {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    @include flex-col;
+    align-items: center;
+    pointer-events: none;
+    z-index: 6;
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      border: 2px solid $dg;
+      border-radius: 50%;
+      animation: epi 1.6s ease-out infinite;
+    }
+    em {
+      margin-top: $sp-2;
+      padding: 0 $sp-4;
+      border-radius: 2px;
+      background: $dg;
+      color: #fff;
+      font-size: $fs-3xs;
+      font-style: normal;
+      line-height: 16px;
+    }
+  }
+}
+@keyframes epi {
+  from {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+.gm-lgd {
+  li {
+    &.ly {
+      label {
+        @include flex-c($gap: $sp-8);
+        width: 100%;
+        cursor: pointer;
+      }
+      input {
+        width: 13px;
+        height: 13px;
+        margin: 0;
+        accent-color: $pri;
+        &:not(:checked) ~ * {
+          opacity: 0.45;
+        }
+      }
+    }
+  }
+  .lg-a {
+    &.lk {
+      border: 2px solid $in;
+      background: #f4f1ea;
+    }
+    &.un {
+      border-color: $dg-t2;
+      background:
+        radial-gradient(circle, rgba(141, 0, 35, 0.65) 1.1px, transparent 1.4px) 0 0/5px 5px,
+        #f4f1ea;
+    }
+    &.ev {
+      border: 2px dashed $dg;
+      background: #f4f1ea;
+    }
+    &.nc {
+      border-color: $g60;
+      background: repeating-linear-gradient(-45deg, rgba(80, 80, 80, 0.75) 0 1px, rgba(255, 255, 255, 0.6) 1px 3.5px),
+        #f4f1ea;
+    }
+    &.lt {
+      border-color: $wn;
+      background: repeating-linear-gradient(-45deg, $wn 0 1.5px, #fff3dc 1.5px 4px);
+    }
+    &.dim {
+      border-color: $g60;
+      background: rgba(70, 70, 70, 0.5);
+    }
+  }
+  .ar li {
+    @include flex-c($gap: $sp-8);
+    padding: 3px 0;
+    font-size: $fs-2xs;
+  }
+}
+.gm-lgd-b > ul.ar {
+  border-top: 1px solid $g30;
+}
+#gisTip {
+  width: 280px;
+  max-width: none;
+  padding: 0;
+  font-size: $fs-2xs;
+  .th {
+    @include flex-c($gap: $sp-6);
+    height: 36px;
+    padding: 0 $sp-6 0 $sp-14;
+    border-bottom: 1px solid $g30;
+    font-size: $fs-xs;
+    font-weight: 700;
+    b {
+      @include ell;
+    }
+    button {
+      margin-left: auto;
+      @include txt-sub($fs-m);
+    }
+  }
+  .tb {
+    padding: $sp-8 $sp-14;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 3px $sp-8;
+  }
+  dt {
+    color: $c-sub;
+  }
+  dd {
+    color: $c-title;
+  }
+  .tl {
+    li {
+      padding: $sp-6 0;
+      &:hover {
+        background: #fffbd0;
+      }
+    }
+    span {
+      flex: 1;
+      @include ell;
+      font-weight: 600;
+    }
+    em {
+      font-style: normal;
+      color: $c-sub;
+    }
+  }
+}
+.gis-sum {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $sp-4;
+  text-align: center;
+  div {
+    padding: $sp-6 0;
+    border-radius: 2px;
+    background: $g5;
+  }
+  b {
+    display: block;
+    font-size: $fs-m;
+    color: $c-title;
+  }
+}
+@include tablet-down {
+  .gis {
+    flex-direction: column;
+    min-height: 0;
+  }
+  .gis-side,
+  .gis-dtl {
+    flex: none;
+    width: 100%;
+  }
+  .gis-map {
+    order: -1;
+    flex: none;
+    height: 56vh;
+    min-height: 320px;
+  }
+  .gis-list {
+    max-height: none;
+    overflow: visible;
+  }
+}
+@include pc {
+  .main {
+    padding: 0;
+  }
+  .work {
+    border: 0;
+    padding: $sp-12 $sp-16;
+  }
+}
+/* 지도 화면: 바깥 여백·테두리 없이 지도 영역 최대(2026-11-16 사용자 결정) */
+.gis-side {
+  .page-head {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: $sp-12 $sp-16 $sp-10;
+    .tit {
+      font-size: $fs-xl;
+    }
+  }
+  .tab li:not(.on) button {
+    border-top: 1px solid $g10;
+  }
+  .bread {
+    display: none;
+  }
+}
+/* 화면명·☆(즐겨찾기)는 왼쪽 박스 맨 위(선택 안 된 탭 위에만 1px #f0f0f0 선), 브레드크럼 없음 */
+@include mobile {
+  .gis.dtl-on .gis-side,
+  .gis:not(.dtl-on) .gis-dtl {
+    display: none;
+  }
+  .gis-dtl .gis-h .back.m-only {
+    display: inline-flex !important;
+    width: 32px;
+    height: 32px;
+    margin-left: -8px;
+    font-size: $fs-2xl;
+    color: $c-body;
+    align-items: center;
+    justify-content: center;
+  }
+  .gis-map {
+    height: 50vh;
+    .gm-mode {
+      display: none;
+    }
+    .gm-lgd {
+      top: 10px;
+    }
+  }
+}

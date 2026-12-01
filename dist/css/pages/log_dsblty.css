@@ -1,0 +1,23 @@
+@charset "UTF-8";
+/* ==========================================================
+   common.scss — 재난·안전정보시스템 UI 표준정의서(NDMS-DE33 v1.1) 기준
+   ========================================================== */
+/* ---------- 1. Tokens ---------- */
+@media (min-width: 1280px) {
+  #schForm.one .rows {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  #schForm.one .it {
+    flex-shrink: 0;
+  }
+  #schForm.one .inp-date {
+    width: 120px;
+  }
+  #schForm.one .it > .inp {
+    flex: 0 0 120px;
+    width: 120px;
+    min-width: 0;
+  }
+}
+/* 장애이력: 검색 5개 한 줄(폭이 모자라면 줄바꿈) */

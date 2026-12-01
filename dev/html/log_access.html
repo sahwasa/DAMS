@@ -1,0 +1,83 @@
+@@include('../inc/top.html',{"title": "접속이력 | 재난 예경보 통합관리시스템"})
+
+<body>
+<div class="skip"><a href="#content">본문 바로가기</a><a href="#gnbMenu">주메뉴 바로가기</a><a href="#lnbMenu">서브메뉴 바로가기</a></div>
+<div class="wrap">
+  <!-- GNB -->
+  @@include('../inc/header.html')
+
+  <div class="body">
+    <!-- LNB -->
+    @@include('../inc/lnb-log.html')
+
+    <!-- MAIN -->
+    <div class="main">
+      <main class="work" id="content" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <h2 class="tit">접속이력<button type="button" class="star" title="즐겨찾기" data-star><i class="ri-star-line"></i></button></h2>
+            @@include('../inc/breadcrumb.html',{"d1": "시스템 이력", "d1h": "log_sms.html", "d2": "접속이력", "d2h": "log_access.html"})
+          </div>
+        </div>
+
+        <!-- ===== 업무영역 (화면별 교체) ===== -->
+        <!-- 접속이력 (2026-12-01 시스템 사용이력을 접속이력·사용이력 메뉴로 분리) -->
+      <form class="sch-box one" id="conForm">
+        <div class="rows">
+          <div class="it c2"><span class="lb req">기간</span>
+            <div class="range"><span class="inp-ico inp-date"><input type="date" class="inp" id="conFr" name="conFr" value="2026-09-30" title="시작일" required data-label="기간 시작일"></span><span>~</span><span class="inp-ico inp-date"><input type="date" class="inp" id="conTo" name="conTo" value="2026-10-30" title="종료일" required data-label="기간 종료일"></span></div>
+          </div>
+          <div class="it"><label for="conSe">구분</label><select class="sel" id="conSe" name="conSe" data-f="1"><option value="">전체</option><option>로그인</option><option>로그아웃</option><option>로그인 실패</option></select></div>
+          <div class="it"><label for="conWrd">검색어</label>
+            <div class="flex"><select class="sel" id="conType" name="searchType" title="검색 유형"><option value="3,4">전체</option><option value="3">접속 ID</option><option value="3">사용자명</option><option value="4">접속 IP</option></select><input class="inp" id="conWrd" name="srchWrd" maxlength="100" placeholder="검색어 입력" title="검색어" data-f="3"></div></div>
+        </div>
+        <div class="ctrl">
+          <button type="reset" class="btn btn-rst"><i class="ri-refresh-line"></i>초기화</button>
+          <button type="submit" class="btn btn-sch"><i class="ri-search-line"></i>검색</button>
+        </div>
+      </form>
+      <div class="sub-head">
+        <h3>접속이력 목록</h3><span class="cnt">전체<b id="conCnt">642</b>건</span>
+        <div class="grid-top">
+          <select class="sel" id="conSize" name="pageSize" title="목록노출건수"><option value="15">15개</option><option value="30">30개</option><option value="50">50개</option><option value="100">100개</option></select>
+          <button type="button" class="btn s btn-line" onclick="applySize('con')">적용</button>
+        </div>
+      </div>
+      <div class="grid-wrap">
+        <table class="grid">
+          <caption class="blind">접속이력 목록</caption>
+          <colgroup><col class="u-w80px"><col class="u-w110px"><col class="u-w170px"><col class="u-w180px"><col class="u-w140px"><col></colgroup>
+          <thead><tr><th>번호</th><th class="sort">구분</th><th class="sort desc">일시</th><th class="sort">사용자</th><th class="sort">접속 IP</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>642</td><td><span class="badge pri">로그인</span></td><td>2026-10-30 14:08:12</td><td class="t-l">admin(홍*동)</td><td>10.10.1.20</td><td class="t-l">GPKI 인증서 로그인</td></tr>
+            <tr><td>641</td><td><span class="badge">로그아웃</span></td><td>2026-10-30 12:31:50</td><td class="t-l">mois_sit01(이*황)</td><td>10.10.2.31</td><td class="t-l">사용자 로그아웃</td></tr>
+            <tr><td>640</td><td><span class="badge pri">로그인</span></td><td>2026-10-30 11:39:58</td><td class="t-l">mois_sit01(이*황)</td><td>10.10.2.31</td><td class="t-l">GPKI 인증서 로그인</td></tr>
+            <tr><td>639</td><td><span class="badge dg">로그인 실패</span></td><td>2026-10-30 11:38:41</td><td class="t-l">mois_sit01(이*황)</td><td>10.10.2.31</td><td class="t-l">비밀번호 오류(1회)</td></tr>
+            <tr><td>638</td><td><span class="badge">로그아웃</span></td><td>2026-10-30 10:15:33</td><td class="t-l">mois_opr01(박*영)</td><td>10.10.1.45</td><td class="t-l">세션 만료 자동 로그아웃</td></tr>
+            <tr><td>637</td><td><span class="badge pri">로그인</span></td><td>2026-10-30 09:14:02</td><td class="t-l">mois_opr01(박*영)</td><td>10.10.1.45</td><td class="t-l">GPKI 인증서 로그인</td></tr>
+            <tr><td>636</td><td><span class="badge">로그아웃</span></td><td>2026-10-29 18:02:44</td><td class="t-l">mois_dr01(한*은)</td><td>10.10.3.18</td><td class="t-l">사용자 로그아웃</td></tr>
+            <tr><td>635</td><td><span class="badge pri">로그인</span></td><td>2026-10-29 16:40:12</td><td class="t-l">mois_dr01(한*은)</td><td>10.10.3.18</td><td class="t-l">GPKI 인증서 로그인</td></tr>
+            <tr><td>634</td><td><span class="badge dg">로그인 실패</span></td><td>2026-10-29 16:20:05</td><td class="t-l">mois_dr02(최*진)</td><td>10.10.3.22</td><td class="t-l">계정 잠김(비밀번호 오류 5회)</td></tr>
+            <tr><td>633</td><td><span class="badge dg">로그인 실패</span></td><td>2026-10-29 16:19:47</td><td class="t-l">mois_dr02(최*진)</td><td>10.10.3.22</td><td class="t-l">비밀번호 오류(5회)</td></tr>
+            <tr><td>632</td><td><span class="badge">로그아웃</span></td><td>2026-10-29 15:30:10</td><td class="t-l">admin(홍*동)</td><td>10.10.1.20</td><td class="t-l">사용자 로그아웃</td></tr>
+            <tr><td>631</td><td><span class="badge pri">로그인</span></td><td>2026-10-29 13:02:55</td><td class="t-l">admin(홍*동)</td><td>10.10.1.20</td><td class="t-l">아이디 로그인(비상·유지보수용)</td></tr>
+            <tr><td>630</td><td><span class="badge">로그아웃</span></td><td>2026-10-29 12:00:21</td><td class="t-l">mois_opr01(박*영)</td><td>10.10.1.45</td><td class="t-l">세션 만료 자동 로그아웃</td></tr>
+            <tr><td>629</td><td><span class="badge pri">로그인</span></td><td>2026-10-29 09:01:36</td><td class="t-l">mois_opr01(박*영)</td><td>10.10.1.45</td><td class="t-l">GPKI 인증서 로그인</td></tr>
+            <tr><td>628</td><td><span class="badge pri">로그인</span></td><td>2026-10-29 08:55:03</td><td class="t-l">mois_sit01(이*황)</td><td>10.10.2.31</td><td class="t-l">GPKI 인증서 로그인</td></tr>
+            <tr class="nodata" hidden><td colspan="6">검색된 결과가 없습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="paging" id="conPg" data-total="43" data-page="1"></div>
+        <!-- ===== 업무영역 끝 ===== -->
+      </main>
+    </div>
+  </div>
+@@include('../inc/footer.html')
+</div>
+@@include('../inc/pop-common.html')
+@@include('../inc/script.html')
+@@include('../inc/script-common.html')
+<script src="js/pages/log_access.js"></script>
+</body>
+</html>

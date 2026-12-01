@@ -1,0 +1,372 @@
+// 재난발령통계 | 재난 예경보 통합관리시스템 화면 전용
+@use "../abstracts" as *;
+.rg-bub {
+  flex-direction: column;
+  line-height: 1.1;
+  border-radius: 50%;
+  background: rgba(62, 85, 225, 0.3);
+  border: 2px solid $pri;
+  font-size: $fs-xs;
+  font-weight: 700;
+  color: $sec;
+  small {
+    font-size: 10px;
+    font-weight: 600;
+  }
+  &:hover,
+  &.on {
+    background: rgba(62, 85, 225, 0.6);
+    color: #fff;
+  }
+}
+.rg-ch {
+  stroke: none;
+  &.h1 {
+    fill: #eef0fc;
+  }
+  &.h2 {
+    fill: #cdd3f6;
+  }
+  &.h3 {
+    fill: #9aa6ee;
+  }
+  &.h4 {
+    fill: $pri;
+  }
+}
+.rg-val {
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: #fff;
+  border: 1px solid $sec;
+  font-size: $fs-3xs;
+  color: $sec;
+  white-space: nowrap;
+  b {
+    margin-left: $sp-2;
+    font-size: $fs-2xs;
+  }
+  &.on {
+    background: $sec;
+    color: #fff;
+  }
+}
+.rg-heat {
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(235, 0, 59, 0.85) 0,
+    rgba(255, 183, 36, 0.55) 40%,
+    rgba(255, 183, 36, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.rg-all {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 10;
+  background: #fff;
+}
+.rg-lgd {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 10;
+  @include flex-c($gap: $sp-4);
+  padding: $sp-4 $sp-8;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid $g30;
+  border-radius: 2px;
+  font-size: $fs-2xs;
+  color: $c-body;
+  b {
+    color: $c-title;
+  }
+  i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-left: $sp-4;
+  }
+  .h1 {
+    background: #eef0fc;
+  }
+  .h2 {
+    background: #cdd3f6;
+  }
+  .h3 {
+    background: #9aa6ee;
+  }
+  .h4 {
+    background: $pri;
+  }
+}
+@include pc {
+  #tabEvent > .col-lr .card-h,
+  #tabMedia > .card .card-h {
+    height: 34px;
+  }
+  #tabEvent > .sub-head,
+  #tabMedia > .sub-head {
+    margin-top: $sp-16;
+  }
+}
+
+/* 재난유형별 발령 현황(14종): 세로 막대 · 가로 막대(카드 안 스크롤) · 비율(도넛) */
+#regionHeatmap th:first-child {
+  width: 128px;
+}
+.ev-cat {
+  position: relative;
+  height: 338px;
+}
+.ev-note {
+  margin: $sp-4 0 0;
+}
+.md-cat {
+  position: relative;
+  height: 338px;
+}
+.md-tr {
+  position: relative;
+  height: 338px;
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .gl {
+    stroke: $g10;
+  }
+  text {
+    font-size: $fs-3xs;
+    fill: $g60;
+  }
+  polyline {
+    fill: none;
+    stroke-width: 2;
+  }
+}
+.md-tl {
+  position: absolute;
+  left: 40px;
+  right: 0;
+  top: 0;
+  flex-wrap: wrap;
+  gap: $sp-4 $sp-12;
+  font-size: $fs-2xs;
+  i {
+    width: 14px !important;
+    height: 3px !important;
+    border-radius: 2px;
+  }
+}
+.md-h {
+  padding: 30px $sp-4 0 0;
+  li {
+    height: 38px;
+    grid-template-columns: 96px 1fr 50px;
+  }
+  .bar {
+    height: 18px;
+  }
+}
+.md-v {
+  &.vbar {
+    height: 214px;
+    margin: 22px 0 0;
+    gap: $sp-18;
+    padding: 0 $sp-10;
+  }
+  &.vbar {
+    > li {
+      max-width: 56px;
+    }
+    > li > em {
+      font-size: $fs-3xs;
+      letter-spacing: -0.04em;
+    }
+  }
+}
+.md-dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $sp-10;
+  flex: 1;
+  font-size: $fs-xs;
+  max-width: 420px;
+  li {
+    display: grid;
+    grid-template-columns: 12px 96px 50px 1fr;
+    align-items: center;
+    gap: $sp-6;
+    white-space: nowrap;
+    b {
+      font-weight: 600;
+      color: $c-title;
+      text-align: right;
+    }
+    em {
+      font-style: normal;
+      color: $c-sub;
+      font-size: $fs-2xs;
+      text-align: right;
+    }
+  }
+}
+.ev-v.vbar > li.etc > span {
+  filter: grayscale(1) opacity(0.55);
+}
+.ev-h li.etc .bar span {
+  filter: grayscale(1) opacity(0.55);
+}
+.ev-v {
+  &.vbar {
+    height: 214px;
+    margin: 22px 0 0;
+    gap: $sp-8;
+    padding: 0 $sp-4;
+  }
+  &.vbar {
+    > li {
+      max-width: 34px;
+    }
+    > li > b {
+      font-size: $fs-3xs;
+    }
+    > li > em {
+      font-size: $fs-3xs;
+      letter-spacing: -0.04em;
+    }
+  }
+}
+.ev-h {
+  padding: 22px $sp-4 0 0;
+  li {
+    grid-template-columns: 64px 1fr 34px;
+    height: 15px;
+    gap: $sp-8;
+    font-size: $fs-2xs;
+  }
+  .bar {
+    height: 11px;
+  }
+}
+.ev-dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $sp-8 $sp-20;
+  flex: 1;
+  font-size: $fs-xs;
+  li {
+    @include flex-c($gap: $sp-4);
+    white-space: nowrap;
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    b {
+      margin-left: auto;
+      font-weight: 600;
+      color: $c-title;
+    }
+  }
+}
+/* 재난별 탭: 기간 추이(연간·연도 범위·기간=월별, 월=일별) 막대 + 값 */
+.ev-tr {
+  height: 338px;
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .gl {
+    stroke: $g10;
+  }
+  .ax {
+    stroke: $g50;
+  }
+  text {
+    font-size: $fs-3xs;
+    fill: $g60;
+    &.v {
+      font-size: $fs-3xs;
+      font-weight: 600;
+      fill: $g90;
+    }
+  }
+  rect {
+    fill: $pri;
+    &:hover {
+      fill: $sec;
+    }
+    &.fu {
+      fill: none;
+      stroke: $g40;
+      stroke-dasharray: 3 2;
+    }
+  }
+  polyline {
+    fill: none;
+    stroke: $sec;
+    stroke-width: 1.5;
+    opacity: 0.5;
+  }
+}
+@include pc {
+  #tabRegion > .col-lr {
+    align-items: stretch;
+  }
+  .rg-right {
+    position: relative;
+    min-width: 0;
+    > #rgTbl,
+    > #rgHeat {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 48px;
+      bottom: 0;
+      @include flex-col;
+    }
+    > #rgTbl[hidden],
+    > #rgHeat[hidden] {
+      display: none;
+    }
+    .grid-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+    }
+    .rg-lgd2 {
+      flex: 0 0 auto;
+    }
+  }
+}
+
+/* 시군구별: 시도 묶음 행(시도 소계) + 시군구 행 들여쓰기 */
+.grid {
+  tbody {
+    tr {
+      &.grp td.t-r {
+        text-align: right;
+      }
+      &.sgc {
+        td {
+          &:first-child {
+            padding-left: $sp-24;
+          }
+          &:first-child::before {
+            content: "└ ";
+            color: $g50;
+          }
+        }
+      }
+    }
+  }
+}

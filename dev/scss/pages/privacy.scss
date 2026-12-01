@@ -1,0 +1,206 @@
+// 개인정보 처리방침 | 재난 예경보 통합관리시스템 화면 전용
+@use "../abstracts" as *;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+body {
+  height: auto;
+}
+.pp-head {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  @include flex-c($gap: $sp-12);
+  height: 60px;
+  padding: 0 $sp-40;
+  background: $sec;
+  color: #fff;
+  h1 {
+    @include flex-c($gap: $sp-8);
+    font-size: $fs-t2;
+    font-weight: 700;
+  }
+  .btns {
+    margin-left: auto;
+  }
+  .btn-line {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+}
+.pp {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: $sp-40;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: $sp-32 $sp-40 48px;
+}
+.pp-toc {
+  position: sticky;
+  top: 92px;
+  align-self: start;
+  border: 1px solid $g30;
+  border-radius: 4px;
+  h2 {
+    height: 44px;
+    @include flex-c;
+    padding: 0 $sp-16;
+    border-bottom: 1px solid $g30;
+    background: $g5;
+    font-size: $fs-b;
+    @include txt-strong;
+  }
+  ol {
+    padding: $sp-8 0;
+  }
+  a {
+    display: block;
+    padding: $sp-6 $sp-16;
+    font-size: $fs-xs;
+    color: $c-body;
+    &:hover,
+    &.on {
+      @include txt-pri;
+      background: #f3f5fe;
+    }
+  }
+}
+.pp-tit {
+  display: flex;
+  align-items: flex-end;
+  gap: $sp-12;
+  padding-bottom: $sp-16;
+  border-bottom: 2px solid $g90;
+  h2 {
+    font-size: 28px;
+    @include txt-strong;
+  }
+  .ver {
+    margin-left: auto;
+    @include flex-c($gap: $sp-6);
+    font-size: $fs-xs;
+  }
+}
+.pp-intro {
+  margin: $sp-20 0 $sp-8;
+  font-size: $fs-b;
+  color: $g80;
+  line-height: 1.8;
+}
+.pp {
+  section {
+    padding-top: $sp-28;
+  }
+  h3 {
+    margin-bottom: $sp-10;
+    font-size: $fs-l;
+    @include txt-strong;
+  }
+  section {
+    p,
+    li {
+      font-size: $fs-b;
+      line-height: 1.8;
+      color: #303030;
+    }
+    ul {
+      margin: $sp-6 0 0 $sp-4;
+      li {
+        position: relative;
+        padding-left: $sp-12;
+        &::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 13px;
+          width: 4px;
+          height: 4px;
+          border-radius: 50%;
+          background: $g60;
+        }
+      }
+    }
+  }
+  .tbl,
+  .grid-wrap {
+    margin-top: $sp-10;
+  }
+}
+.pp-foot {
+  border-top: 1px solid $g10;
+  padding: $sp-20 $sp-40;
+  text-align: center;
+  @include txt-sub($fs-xs);
+}
+@media (max-width: 1023px) {
+  .pp-head {
+    height: 56px;
+    padding: 0 $sp-12 0 $sp-16;
+    gap: $sp-8;
+    h1 {
+      min-width: 0;
+      font-size: $fs-b;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .btns {
+      .btn {
+        font-size: 0;
+        width: 40px;
+        padding: 0;
+        gap: 0;
+        i {
+          font-size: $fs-l;
+        }
+      }
+    }
+    .btns .btn span,
+    h1 .gov-logo + span {
+      white-space: nowrap;
+    }
+  }
+  .pp {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $sp-20;
+    padding: $sp-20 $sp-16 $sp-32;
+  }
+  .pp-toc {
+    position: static;
+  }
+  .pp-tit {
+    flex-wrap: wrap;
+    h2 {
+      font-size: $fs-2xl;
+    }
+    .ver {
+      margin-left: 0;
+    }
+  }
+  .pp .grid-wrap {
+    overflow-x: auto;
+  }
+  .pp-foot {
+    padding: $sp-16;
+  }
+}
+.pp-chk {
+  display: inline-block;
+  margin-left: $sp-6;
+  padding: 0 $sp-6;
+  border-radius: 2px;
+  background: $wn-s;
+  border: 1px solid $wn;
+  color: $wn-t2;
+  font-size: $fs-2xs;
+  font-weight: 600;
+  line-height: 18px;
+  vertical-align: 1px;
+}
+.pp .note {
+  margin-top: $sp-8;
+  font-size: $fs-xs;
+  color: $c-body;
+}

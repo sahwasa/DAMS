@@ -1,0 +1,179 @@
+@use "../abstracts" as *;
+/* ---------- 8. Grid (목록) ---------- */
+.grid-wrap {
+  overflow: auto;
+  border-top: 1px solid #a9aeb8;
+  border-bottom: 1px solid $c-line2;
+}
+.grid {
+  table-layout: fixed;
+  font-size: $fs-s;
+  th,
+  td {
+    height: $h-row;
+    padding: 3px $sp-8;
+    border: 1px solid #e6ebef;
+    border-left-color: #d3d8dd;
+    border-right-color: #d3d8dd;
+    text-align: center;
+    @include ell;
+  }
+  tr {
+    > *:first-child {
+      border-left: 0;
+    }
+    > *:last-child {
+      border-right: 0;
+    }
+  }
+  thead {
+    tr + tr > *:last-child {
+      border-right: 1px solid #c9ced8;
+    }
+    &:has(tr:first-child > [colspan]:last-child) tr + tr > *:last-child {
+      border-right: 0;
+    }
+  }
+}
+/* 2단 헤더: 묶음이 마지막 열이 아니면 아래 줄 마지막 칸 오른쪽 구분선 유지(2026-11-18) */
+.grid {
+  thead {
+    th {
+      height: 34px;
+      background: $grid-th;
+      font-weight: 500;
+      color: $c-title;
+      border-color: #c9ced8;
+      border-top: 0;
+      &.sort {
+        cursor: pointer;
+      }
+      &.sort:focus-visible {
+        @include focus-ring;
+      }
+      &.sort::after {
+        content: "\ea74";
+        font-family: remixicon;
+        margin-left: $sp-2;
+        color: $g50;
+        font-weight: 400;
+      }
+      &.asc::after {
+        content: "\ea78";
+        color: $pri;
+      }
+      &.desc::after {
+        content: "\ea4e";
+        color: $pri;
+      }
+    }
+  }
+  tbody {
+    td {
+      color: $c-body;
+      background: #fff;
+    }
+    tr {
+      &:nth-child(even) td {
+        background: #f9fbfc;
+      }
+      &:hover td {
+        background: $g5;
+      }
+      &.on td {
+        background: $in-s;
+      }
+      &.notice td {
+        background: $wn-s;
+      }
+      &.warn td {
+        background: $dg-s;
+      }
+    }
+    td {
+      &.cell-on {
+        background: #e3f4fb;
+      }
+      &.wrap {
+        white-space: normal;
+        display: table-cell;
+        height: auto;
+        flex-direction: initial;
+      }
+      a {
+        &.lk {
+          color: $c-title;
+          text-decoration: underline;
+        }
+        &.lk:hover {
+          color: $pri;
+        }
+      }
+      .inp,
+      .sel {
+        width: 100%;
+        height: 26px;
+      }
+    }
+  }
+  tr {
+    &.sum td {
+      background: $grid-sum;
+      font-weight: 600;
+    }
+    &.tot td {
+      background: $grid-tot;
+      @include txt-strong;
+    }
+  }
+  .nodata td {
+    height: 120px;
+    color: $c-sub;
+    white-space: normal;
+  }
+  &.fix-head {
+    thead {
+      th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+      tr + tr th {
+        top: 34px;
+      }
+    }
+  }
+  &.fix-head {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-left: 1px solid #d3d8dd;
+  }
+  &.fix-head th,
+  &.fix-head td {
+    border-width: 0 1px 1px 0;
+  }
+}
+.grid-top {
+  @include flex-c($gap: $sp-6);
+  margin-left: auto;
+  .sel {
+    width: 90px;
+    height: 30px;
+    font-size: $fs-s;
+  }
+  .btn.s {
+    height: 30px;
+    padding: 0 $sp-12;
+    font-size: $fs-xs;
+  }
+  #btnApply {
+    padding: 0 $sp-14;
+    border-color: $g30;
+    background: #fff;
+    @include txt-sub($fs-s);
+    &:hover {
+      border-color: $g50;
+      color: $g80;
+    }
+  }
+}

@@ -1,0 +1,222 @@
+@charset "UTF-8";
+/* ==========================================================
+   common.scss — 재난·안전정보시스템 UI 표준정의서(NDMS-DE33 v1.1) 기준
+   ========================================================== */
+/* ---------- 1. Tokens ---------- */
+/* 로그인(2026-11-18 사용자 확정 시안 — 가운데 카드 1개, NDMS SERVICE DESK 로그인 형식) + GPKI 인증서 로그인(최초 버전) */
+body {
+  min-height: 100vh;
+  height: auto;
+  background: #f8f8f8;
+}
+
+.lg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 16px 16px;
+}
+
+.lg-card {
+  width: 410px;
+  max-width: 100%;
+  padding: 34px 45px 28px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.lg-logo {
+  text-align: center;
+}
+.lg-logo img {
+  display: block;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 8px;
+  filter: drop-shadow(0 0 1px rgba(23, 46, 85, 0.35));
+}
+.lg-logo b {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #404040;
+}
+
+.lg-sso {
+  margin-top: 24px;
+}
+.lg-sso h2 {
+  position: relative;
+  padding-top: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #101010;
+}
+.lg-sso h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 3px;
+  background: #eb003b;
+}
+.lg-sso p {
+  margin: 6px 0 12px;
+  font-size: 14px;
+  color: #505050;
+  word-break: keep-all;
+}
+.lg-sso .btn-cert {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 48px;
+  border-radius: 2px;
+  background: #d50136;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+.lg-sso .btn-cert:hover {
+  background: #8d0023;
+}
+.lg-sso .btn-cert i {
+  font-size: 20px;
+}
+
+.lg-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0 4px;
+  font-size: 13px;
+  color: #707070;
+}
+.lg-or::before, .lg-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e4e4e4;
+}
+
+.lg-fld input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 6px;
+  border: 0;
+  border-bottom: 1px solid #3e55e1;
+  border-radius: 0;
+  background: none;
+  font-size: 15px;
+  color: #101010;
+  outline: 0;
+}
+.lg-fld input::placeholder {
+  color: #707070;
+}
+.lg-fld input:focus {
+  border-bottom-width: 2px;
+}
+.lg-fld.err input {
+  border-bottom-color: #eb003b;
+}
+
+.lg-caps {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #3e55e1;
+}
+
+.lg-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 18px;
+}
+.lg-opt .chk {
+  font-size: 14px;
+  font-weight: 600;
+  color: #202020;
+}
+
+#failInfo {
+  font-size: 12px;
+  color: #707070;
+}
+#failInfo b {
+  color: #d50136;
+}
+
+.btn-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 54px;
+  border-radius: 0;
+  background: #3e55e1;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+.btn-login:hover {
+  background: #3347c9;
+}
+.btn-login i {
+  font-size: 20px;
+}
+
+.lg-lock {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 2px;
+  background: #feecf0;
+  font-size: 12px;
+  color: #d50136;
+}
+
+.lg-foot {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 13px;
+  color: #707070;
+}
+.lg-foot a {
+  color: #3e55e1;
+  font-weight: 600;
+}
+.lg-foot span {
+  margin: 0 8px;
+  color: #c6c6c6;
+}
+.lg-foot p {
+  margin-top: 4px;
+}
+
+@media (max-width: 767px) {
+  .lg {
+    justify-content: flex-start;
+    padding: 24px 16px 20px;
+  }
+  .lg-card {
+    padding: 32px 20px 28px;
+  }
+  .lg-fld input {
+    font-size: 16px;
+  }
+  .btn-login {
+    height: 52px;
+  }
+}

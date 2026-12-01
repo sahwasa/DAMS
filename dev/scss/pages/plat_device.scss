@@ -1,0 +1,380 @@
+// 단말기현황 | 재난 예경보 통합관리시스템 화면 전용
+@use "../abstracts" as *;
+.dv-lr {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: $sp-16;
+  align-items: start;
+}
+.dv-r {
+  position: sticky;
+  top: 0;
+  @include flex-col;
+  .sub-head .f-msg {
+    display: none;
+  }
+}
+#termMap {
+  height: calc(100vh - 279px);
+  min-height: 480px;
+}
+#table_list {
+  table-layout: auto;
+  width: 100%;
+  th {
+    &:nth-child(2),
+    &:nth-child(5) {
+      white-space: nowrap;
+    }
+    &:nth-child(6),
+    &:nth-child(7) {
+      width: 50%;
+    }
+  }
+  td:nth-child(6),
+  td:nth-child(7) {
+    max-width: 0;
+    @include ell;
+  }
+  th:nth-child(3),
+  td:nth-child(3),
+  th:nth-child(4),
+  td:nth-child(4) {
+    display: none;
+  }
+  th:nth-child(8),
+  td:nth-child(8) {
+    width: 84px;
+    white-space: nowrap;
+  }
+  th:first-child {
+    width: 40px;
+  }
+}
+@include tablet-up {
+  .dv-l {
+    .sch-box {
+      display: block;
+      padding: $sp-12 $sp-16;
+      .ctrl {
+        position: absolute;
+        right: 16px;
+        bottom: 12px;
+      }
+      .rows {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: $sp-8 $sp-12;
+      }
+      .it > label:not(.rdo):not(.chk),
+      .it > .lb {
+        flex: 0 0 auto;
+      }
+      #dev_type {
+        flex: 0 0 140px;
+      }
+      .it:last-child {
+        margin-right: 164px;
+      }
+      .rows .it .sel {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: none;
+      }
+    }
+  }
+  /* 좁은 왼쪽 열 격자: 선택상자는 칸 채움 */
+  .dv-l {
+    .sch-box {
+      .it {
+        &.c3 {
+          grid-column: span 2;
+        }
+        &.c2 {
+          grid-column: span 1;
+        }
+      }
+    }
+  }
+}
+.dv-l .sub-head {
+  flex-wrap: wrap;
+  row-gap: $sp-6;
+}
+/* PC: 목록은 왼쪽 열 남은 높이 안에서만 스크롤(헤더·시도 묶음 행 고정) — 지도 열과 높이 맞춤 */
+@include pc {
+  .dv-lr {
+    align-items: stretch;
+  }
+  .dv-l {
+    @include flex-col;
+    min-height: 0;
+    .grid-wrap {
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: auto;
+    }
+  }
+}
+#table_list tr.grp td {
+  position: sticky;
+  top: 34px;
+  z-index: 1;
+}
+.dv-l {
+  .sch-box {
+    margin-bottom: 0;
+    + .sub-head {
+      margin-top: $sp-14;
+    }
+  }
+}
+#termMap .lbl {
+  max-width: calc(100% - 190px);
+  @include ell;
+}
+@include tablet-down {
+  html:not(.pc-pop) .dv-l .grid-wrap {
+    max-height: 480px;
+    overflow: auto;
+  }
+}
+@include tablet-down {
+  html {
+    &:not(.pc-pop) {
+      .dv-lr {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .dv-r {
+        position: static;
+        order: -1;
+      }
+      #termMap {
+        height: 56vh;
+        min-height: 320px;
+      }
+    }
+  }
+}
+.tree-box {
+  height: calc(100vh - 279px);
+  min-height: 480px;
+  overflow: auto;
+  border: 1px solid $g30;
+  border-top: 2px solid $g90;
+  padding: $sp-6 $sp-8;
+  font-size: $fs-s;
+  .nd {
+    @include flex-c($gap: $sp-2);
+    height: 30px;
+    &.top {
+      padding-left: $sp-20;
+      border-bottom: 1px solid $g10;
+      margin-bottom: $sp-4;
+    }
+    em {
+      margin-left: auto;
+      font-style: normal;
+      @include txt-sub;
+    }
+  }
+  .chk {
+    margin-right: 0;
+  }
+}
+.tree {
+  ul {
+    padding-left: 38px;
+  }
+  li:not(.open) > ul {
+    display: none;
+  }
+  .tg {
+    width: 18px;
+    height: 18px;
+    color: $c-sub;
+    font-size: $fs-m;
+    @include flex-c($jc: center);
+  }
+  li.open > .nd .tg i {
+    transform: rotate(90deg);
+  }
+}
+.tree-box .chk input:indeterminate {
+  background: $pri;
+  border-color: $pri;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+#stFilter {
+  margin-left: $sp-12;
+  b {
+    margin-left: $sp-2;
+  }
+}
+#termMap[data-zl="1"] [data-z="2"],
+#termMap[data-zl="1"] [data-z="3"],
+#termMap[data-zl="2"] [data-z="3"],
+#termMap:not([data-zl="1"]) [data-u="1"],
+#termMap[data-zl="3"] [data-u="2"] {
+  display: none;
+}
+/* 확대(stage scale) 시 경계선 굵기 보정: 표시 굵기 = a·z + b */
+#termMap {
+  .gm-emd {
+    stroke-width: calc(0.06px + 0.54px / var(--z));
+  }
+  .gm-sgg {
+    stroke-width: calc(0.1px + 1px / var(--z));
+  }
+  .gm-sido {
+    stroke-width: calc(0.2px + 1.6px / var(--z));
+  }
+  .gm-hl-ln {
+    stroke-width: calc(0.2px + 1.4px / var(--z));
+  }
+  .dev-sym.on {
+    display: flex !important;
+  }
+  .gm-rng {
+    aspect-ratio: 1;
+  }
+}
+.gm-tip {
+  .tip-h {
+    @include flex-c($gap: $sp-8);
+    padding: 7px 0 $sp-6;
+    border-bottom: 1px solid $g30;
+    font-size: $fs-s;
+  }
+  .tip-x {
+    margin-left: auto;
+    @include txt-sub($fs-m);
+  }
+  li {
+    padding: 3px 0;
+    + li {
+      border-top: 0;
+    }
+    &.clk {
+      margin-top: 3px;
+      padding: $sp-6 0;
+      border-top: 1px solid $g30;
+      color: $pri;
+    }
+  }
+  em {
+    flex: 0 0 78px;
+    font-style: normal;
+    color: $c-sub;
+  }
+}
+.tree-box {
+  .go {
+    flex: 0 0 22px;
+    height: 22px;
+    margin-left: auto;
+    color: $g40;
+    font-size: $fs-s;
+  }
+  .go:hover,
+  .nd.sel .go {
+    color: $pri;
+  }
+  .nd .go + em {
+    margin-left: $sp-2;
+    min-width: 34px;
+    text-align: right;
+  }
+}
+#platformTree.nc-off li.nc {
+  display: none;
+}
+.tree-hd {
+  flex-wrap: nowrap;
+  h3 {
+    white-space: nowrap;
+  }
+  .btns {
+    gap: $sp-8;
+    align-items: center;
+  }
+  .chk,
+  .btn {
+    white-space: nowrap;
+  }
+}
+.dv-r {
+  &.full {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    background: #fff;
+    padding: $sp-14 $sp-20 $sp-20;
+  }
+  &.full #termMap {
+    height: calc(100vh - 66px) !important;
+    min-height: 0;
+  }
+}
+.tree-box {
+  li {
+    &.nc {
+      > .nd {
+        opacity: 0.55;
+      }
+      > .nd .chk span {
+        color: $g50;
+      }
+    }
+  }
+  .nd {
+    em.nc-t {
+      flex: 0 0 auto;
+      min-width: 0;
+      padding: 0 5px;
+      border: 1px solid $g40;
+      border-radius: 2px;
+      background: $g10;
+      @include txt-sub($fs-3xs);
+      line-height: 18px;
+    }
+    &.sel {
+      background: $in-s;
+      border-radius: 2px;
+    }
+    .chk {
+      flex: 1 1 auto;
+      min-width: 0;
+      line-height: 30px;
+      span {
+        @include ell;
+      }
+    }
+    .go,
+    em {
+      flex-shrink: 0;
+    }
+  }
+}
+@include tablet-down {
+  .tree-box {
+    height: auto;
+    min-height: 0;
+    max-height: 300px;
+  }
+}
+@include mobile {
+  .tree-box {
+    max-height: 260px;
+  }
+  #termMap {
+    height: 56vh !important;
+    min-height: 320px;
+    .gm-mode {
+      display: none;
+    }
+    .gm-lgd {
+      top: 10px;
+    }
+  }
+}

@@ -1,0 +1,20 @@
+@charset "UTF-8";
+/* ==========================================================
+   common.scss — 재난·안전정보시스템 UI 표준정의서(NDMS-DE33 v1.1) 기준
+   ========================================================== */
+/* ---------- 1. Tokens ---------- */
+@media (min-width: 768px) and (max-width: 1279px) {
+  html:not(.pc-pop) .col3[style] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  html:not(.pc-pop) .col3[style] > :nth-child(3) {
+    grid-column: 1/-1;
+  }
+}
+/* 스크롤 표 높이: PC는 창 높이에 맞춤(1600×900에서 기존 높이, 업무영역 스크롤 없음) */
+@media (min-width: 1280px) {
+  html:not(.pc-pop) .grid-wrap.fit-h {
+    height: calc(100vh - 336px) !important;
+    min-height: 160px;
+  }
+}

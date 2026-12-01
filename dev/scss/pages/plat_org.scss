@@ -1,0 +1,175 @@
+// 연계기관현황 | 재난 예경보 통합관리시스템 화면 전용
+@use "../abstracts" as *;
+/* 연계확인서: 발급 기관은 칩(클릭 시 연계확인서 팝업), 미발급은 회색 점선 칩 */
+.cert-chip {
+  @include flex-c($gap: 5px, $d: inline-flex);
+  height: 26px;
+  padding: 0 $sp-12 0 $sp-10;
+  border: 1px solid #cfd8f6;
+  border-radius: 13px;
+  background: #f3f5ff;
+  font-size: $fs-xs;
+  font-weight: 600;
+  color: $pri;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  i {
+    font-size: $fs-b;
+  }
+  em {
+    position: relative;
+    margin-left: $sp-4;
+    padding-left: 9px;
+    font-style: normal;
+    font-weight: 400;
+    color: $c-body;
+    font-variant-numeric: tabular-nums;
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      height: 10px;
+      margin-top: -5px;
+      border-left: 1px solid #b9c5f2;
+    }
+  }
+}
+.integ-chip {
+  @include flex-c($gap: 3px, $d: inline-flex);
+  height: 20px;
+  margin-left: $sp-6;
+  padding: 0 7px;
+  border: 1px solid #cfd8f6;
+  border-radius: 10px;
+  background: #fff;
+  font-size: $fs-2xs;
+  font-weight: 600;
+  color: $pri;
+  vertical-align: 1px;
+  cursor: pointer;
+  &:hover {
+    background: #f3f5ff;
+  }
+}
+.integ-bd {
+  margin-left: $sp-6;
+  vertical-align: 1px;
+}
+.cert-chip.integ {
+  border-style: dashed;
+}
+.integ-tip {
+  position: absolute;
+  z-index: 500;
+  width: 340px;
+  padding: 0 0 $sp-10;
+  border: 1px solid $g40;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  .layer-h {
+    @include flex-c($gap: $sp-4);
+    height: 38px;
+    padding: 0 $sp-8 0 $sp-12;
+    border-bottom: 1px solid $g20;
+    font-size: $fs-s;
+    @include txt-strong;
+    .close {
+      margin-left: auto;
+      width: 24px;
+      height: 24px;
+      color: $c-sub;
+      font-size: $fs-m;
+    }
+  }
+  p {
+    margin: $sp-8 $sp-12 $sp-6;
+    @include txt-sub;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $sp-4 $sp-8;
+    margin: 0 $sp-12;
+    font-size: $fs-xs;
+  }
+  li::before {
+    content: "· ";
+    color: $g50;
+  }
+}
+.cert-chip:hover {
+  border-color: $pri;
+  background: #e9edff;
+}
+.cert-none {
+  @include flex-c($d: inline-flex);
+  height: 26px;
+  padding: 0 $sp-12;
+  border: 1px dashed $g40;
+  border-radius: 13px;
+  @include txt-sub($fs-xs);
+}
+.sd-st .cert-none {
+  color: $c-body;
+}
+
+/* 시도 행 sticky(헤더 아래) — PC는 목록 안에서 스크롤 */
+#destTable tr.sd-st td {
+  position: sticky;
+  top: 34px;
+  z-index: 1;
+  background: #eef1fd;
+  font-weight: 600;
+}
+/* 목록: 페이징 없이 전체(245건)를 목록 안에서 스크롤 — PC는 화면 남은 높이에 맞춤(페이지 스크롤 없음) */
+@include pc {
+  #content {
+    @include flex-col;
+    > * {
+      flex: 0 0 auto;
+    }
+    > .sub-head {
+      margin-top: 0;
+    }
+    > #destWrap {
+      flex: 0 1 auto;
+      min-height: 200px;
+      overflow: auto;
+    }
+  }
+}
+@include tablet-down {
+  #destWrap {
+    max-height: calc(100vh - 120px);
+    overflow: auto;
+  }
+}
+td.lm {
+  white-space: nowrap;
+}
+.acnt-lg .badge {
+  margin-right: $sp-2;
+}
+.lm-via {
+  color: $c-sub;
+}
+.lm-dot {
+  margin: 0 5px;
+  font-style: normal;
+  color: $g40;
+}
+td.lm .integ-chip {
+  margin-left: 0;
+  gap: 1px;
+  padding: 0 $sp-4 0 $sp-8;
+}
+.acnt-lg {
+  margin: 0 0 0 $sp-8;
+  b {
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,92 @@
+@use "../abstracts" as *;
+/* ---------- 17. Grid ext / Result ---------- */
+.grid {
+  tbody {
+    tr {
+      &.grp {
+        td {
+          background: $g10;
+          font-weight: 600;
+          color: $c-title;
+          text-align: left;
+          em {
+            font-style: normal;
+            font-weight: 400;
+            font-size: $fs-2xs;
+            color: $c-body;
+            margin-left: $sp-8;
+          }
+        }
+      }
+      &.ng td {
+        background: $dg-s;
+      }
+      &.clk {
+        cursor: pointer;
+      }
+    }
+  }
+}
+.result-box {
+  @include flex-c($gap: $sp-14);
+  padding: $sp-12 $sp-18;
+  margin-bottom: $sp-16;
+  border: 1px solid;
+  border-radius: $r;
+  > i {
+    font-size: 30px;
+  }
+  b {
+    display: block;
+    font-size: $fs-b;
+  }
+  span {
+    font-size: $fs-xs;
+    color: $c-body;
+  }
+  .btn {
+    margin-left: auto;
+  }
+  &.sc {
+    background: $sc-s;
+    border-color: $sc-b;
+    color: $sc-t;
+  }
+  &.dg {
+    background: $dg-s;
+    border-color: $dg-b;
+    color: $dg-t;
+  }
+}
+.log-box {
+  margin-top: $sp-12;
+  padding: $sp-8 $sp-14;
+  max-height: 120px;
+  overflow-y: auto;
+  background: $g5;
+  border: 1px solid $c-line2;
+  border-radius: $r;
+  font:
+    12px/1.75 Consolas,
+    Menlo,
+    monospace;
+  color: $c-title;
+  .fin {
+    color: $sc-t;
+    font-weight: 700;
+  }
+}
+.tab {
+  li {
+    .badge {
+      margin-left: $sp-6;
+      height: 20px;
+      padding-top: 1px;
+      font-size: $fs-3xs;
+      line-height: 1;
+    }
+    &.on .badge {
+      background: #fff;
+    }
+  }
+}

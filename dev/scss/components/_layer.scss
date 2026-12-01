@@ -1,21 +1,193 @@
-@use '../abstracts/' as *;
-@layer components {
-  .layer{display:none;position:absolute;left:100%;top:0px;width:292px;background:#fff;border-radius:$rad-4;border:1px solid $border;box-shadow:0.9px 2.9px 8px 0 rgba(0, 0, 0, 0.16);margin:-8px 0 0 13px;padding:15px;z-index:z(tooltip);
-    &__heading{@include title;}
-		&__title{@include fw(650);font-size:$font-size-13;color:$text-tit;}
-		&__close{margin-left:auto;color:$text-muted;
-      &:hover{color:$text-body}
-    }    
-    & > strong{display:block;width: calc(100% - 20px); color:#2287f3;font-size:16px;margin-bottom:5px;}
-    .lst{
-      li{display:flex;align-items:flex-start;margin-top:10px;color:#555;}
-      &::before{position:absolute;display:inline-block; content: "";overflow:hidden;font-size:0;width:10px;height:10px;transform:scaleX(1.2) rotate(45deg);background-color: #fff;border:1px solid #b4b4b4;border-width:0 0 1px 1px;left:-6px;top:17px;}
-      em{flex-shrink:0;width:80px;font-weight:bold;color:#333;
-        &::before{content:"·";margin-right:5px;}
-      }
-      .btn_del{position:absolute;right:17px;top:17px;
-        &::before{color:#555;font-size:14px;}
+@use "../abstracts" as *;
+/* ---------- 14. Layer / Tooltip ---------- */
+.gnb .fsz-v {
+  min-width: 34px;
+  text-align: center;
+}
+.layer {
+  position: absolute;
+  z-index: 90;
+  background: #fff;
+  border: 1px solid $c-line;
+  border-radius: $r;
+  box-shadow: $sh;
+  color: $c-body;
+  font-size: $fs-s;
+  white-space: normal;
+}
+.layer-h {
+  @include flex-c($gap: $sp-8);
+  height: 42px;
+  padding: 0 $sp-12 0 $sp-16;
+  border-bottom: 1px solid $c-line2;
+  @include txt-strong;
+  .close {
+    margin-left: auto;
+    @include txt-sub($fs-l);
+  }
+}
+.layer-b {
+  max-height: 520px;
+  overflow-y: auto;
+  padding: $sp-12 $sp-16;
+}
+.mlayer {
+  top: 56px;
+  right: 16px;
+  width: 720px;
+  .layer-b {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $sp-12 $sp-20;
+  }
+  dt {
+    @include txt-strong;
+    padding-bottom: $sp-4;
+    margin-bottom: $sp-4;
+    border-bottom: 1px solid $c-line2;
+  }
+  dd {
+    a {
+      display: block;
+      padding: 3px 0;
+      font-size: $fs-xs;
+      &:hover,
+      mark {
+        color: $pri;
+        background: none;
       }
     }
   }
+  .nodata {
+    grid-column: span 4;
+    padding: $sp-20 0;
+    text-align: center;
+    color: $c-sub;
+  }
+}
+.nlayer {
+  top: 56px;
+  right: 120px;
+  width: 340px;
+  li {
+    padding: $sp-8 0;
+    border-bottom: 1px solid $g10;
+    font-size: $fs-xs;
+    &:last-child {
+      border-bottom: 0;
+    }
+    em {
+      display: block;
+      font-style: normal;
+      color: $c-sub;
+      font-size: $fs-2xs;
+    }
+  }
+}
+.tip-layer {
+  position: absolute;
+  z-index: 95;
+  max-width: 280px;
+  padding: $sp-6 $sp-10;
+  border-radius: $r;
+  background: $sec;
+  color: #fff;
+  font-size: $fs-2xs;
+  line-height: 1.5;
+  box-shadow: $sh-s;
+  pointer-events: none;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: -5px;
+    border: 5px solid transparent;
+    border-top: 0;
+    border-bottom-color: $sec;
+  }
+  &.pri {
+    background: $pri;
+  }
+  &.pri::before {
+    border-bottom-color: $pri;
+  }
+}
+.tip {
+  cursor: pointer;
+  text-decoration: underline dotted;
+}
+// LNB 즐겨찾기·최근접속 항목(메뉴명 + 경로 + ★ 해제)
+.lnb-menu {
+  .lnb-alt {
+    > li.lnb-it {
+      @include flex-c($gap: $sp-6);
+      border-bottom: 1px solid #ebebeb;
+    }
+    > li.lnb-it > a {
+      @include flex-fill;
+      height: auto;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $sp-2;
+      padding: $sp-12 $sp-6;
+      border: 0;
+    }
+  }
+}
+.lnb-it {
+  b {
+    max-width: 100%;
+    @include ell;
+    font-size: $fs-b;
+    @include txt-strong;
+  }
+  &.on b {
+    color: $pri;
+  }
+}
+.lnb-path {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: $fs-xs;
+  font-weight: 400;
+  color: $c-sub;
+  > span {
+    display: inline;
+  }
+  i {
+    font-size: $fs-s;
+    vertical-align: -1px;
+    color: $g50;
+  }
+}
+/* 경로는 한 줄, 넘치면 말줄임(…) — 마우스 올리면 전체 경로(common.js .ell 툴팁) */
+.lnb-unfav,
+.lnb-unrec {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: $fs-l;
+  color: $wn;
+  cursor: pointer;
+}
+.lnb-unfav:hover {
+  color: $wn-t;
+}
+.lnb-unrec {
+  color: $c-sub;
+  &:hover {
+    color: $c-title;
+  }
+}
+.lnb-empty {
+  padding: 30px $sp-16;
+  text-align: center;
+  color: $c-sub;
+  font-size: $fs-xs;
 }

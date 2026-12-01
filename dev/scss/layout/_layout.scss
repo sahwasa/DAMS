@@ -1,94 +1,234 @@
-@use '../abstracts/' as *;
-@use 'sass:list';
-@use 'sass:color';
-@use 'sass:map';
-
-@layer layout {
-
-  @each $state, $color in $conneciton {
-    .i_#{$state}{ @include shape(12px,12px);background-color:$color;border-radius:50%;}
-  }  
-  .tool{@include flex();gap:8px;margin-left:auto;}
-  [data-empty]:empty{
-    @include flex($align:center,$justify:center);color:var(--text-muted);gap:$sp-6;
-    &::before{@include lucideIcon($icon : $icon-info, $size: 16px, $color:var(--text-muted));}
-    &::after{content:attr(data-empty);line-height:1;transform:translateY(1px);}
-  }
-  @each $type, $color in $crisisStage {
-    .crisisStage_#{$type}{color:$color;font-weight:900;}
-  }  
-  .wrap{@include flex($direction:column,$align:stretch);height:100vh;}                                            
-
-  .main-container{@include flex($align:stretch);position:relative;flex:1;min-height:570px;}
-  /* aside */
-  .aside{position:relative;box-shadow: 0.3px 4px 5px 0 rgba(0, 0, 0, 0.2);transition:all .6s ease-in-out;z-index:z(sidebar);min-height:0;
-    &--slide{position:absolute;top:0;left:0;display:flex;height:100%;transition:transform .6s ease-in-out;opacity:1;
-      &:has(.aside__toggle input:checked){transform:translateX(-100%);}
-    }
-    &__toggle{position:absolute;top:24px;right:0;z-index:99;
-      label{@include flex($align:center,$justify:center);width:24px;height:30px;cursor:pointer;border-radius:8px 0  0 8px;background-color:$primary;font-size:0;padding:6px 0;
-        &::before{@include lucideIcon($icon :$chevron-left, $size:100%, $color:#fff);}   
-      }
-      :checked + label::before{@include lucideIcon($icon :$chevron-right, $size:100%, $color:#fff);}
-      &::after{display:none;}      
-    }
-    .input{width:0;flex:1 1 0;}
-  }
-  .panel{width:300px;border-right:1px solid var(--border-subtle);background-color:#fff;
-    &-wrap{height:100%;@include flex($direction:column,$align:stretch);overflow-y:auto;}
-    &-head{@include flex();flex-wrap:wrap;gap:$sp-10;position:sticky;left:0;top:0;z-index:z(sidebar);padding:$sp-12 $sp-14 0;background-color:#fff;
-      h2{font-size:18px;font-weight:700;}
-      &__tabs{display:flex;width:100%;
-        button{flex:1;}
-      }
-      &__tools{margin-left:auto;}     
-    }    
-    &-cont{@include flex($align:stretch,$direction:column);flex:1;min-height:0;padding:$sp-12 $sp-14;}
-    &-filter{position:relative;margin-bottom:10px;
-      &__top{display:inline-block;margin-bottom:4px;}
-      &__count{position:absolute;right:0;top:10px;font-size:12px;color:$text-sub;strong{color:$accent;font-weight:700};line-height:1;}
-      &__form{@include flex($direction:column,$align:stretch);gap:4px;}
-    }
-
-    &-detail{position:relative;flex:none;
-      &[hidden]{display:none}
-      &__close{margin-left:auto;}
-      .aside-cont{padding-top:34px}
-      &__total{margin-top:10px;font-size:11px;color:$text-sub;strong{color:var(--color-primary);font-weight:700}}
-    }   
-  }
-  .lnb{position:relative;flex-shrink:0;border-right:1px solid $primary;max-width:300px;height:100%; transition:max-width .6s ease-in-out;overflow:hidden;
-      &:has(.aside__toggle input:checked){max-width:0;}
-    &-wrap{width:250px;padding:26px $sp-20;}
-    h1{color:$text-heading;font-size:$font-size-18;@include fw(750);margin-bottom:40px;}
-    &-list{@include flex($direction:column,$align:stretch);gap:$sp-8;
-      li{border-radius:$rad-6;}
-    }
-    .nav{
-      &-item{color: var(--text-primary); cursor: pointer; border-radius:$rad-4;align-items: center; gap: 10px; padding: 5px 12px; text-decoration: none; transition: all .15s; display: flex; @include fw(600); font-size:$font-size-16;
-        &:hover { background: var(--bg-input-hover); color: var(--text-primary); }
-        &.nav-active { color: $primary; background: #2563eb2e;box-shadow: 0 2px 12px #2563eb26; }
-      }
+@use "../abstracts" as *;
+/* ---------- 3. Layout ---------- */
+.wrap {
+  @include flex-col;
+  height: 100%;
+}
+// Body
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+// LNB
+.lnb {
+  position: relative;
+  flex: 0 0 $lnb-w;
+  width: $lnb-w;
+  background: $frame-bg;
+  @include flex-col;
+  transition: margin 0.2s;
+}
+.lnb-tab {
+  display: flex;
+  gap: $sp-4;
+  padding: $sp-8 0 0 $sp-10;
+  button {
+    flex: 1;
+    height: 34px;
+    border: 0;
+    border-radius: 6px 6px 0 0;
+    background: #e1e5f5;
+    font-size: $fs-s;
+    color: $c-body;
+    &.on {
+      background: $pri;
+      color: #fff;
+      font-weight: 700;
     }
   }
-  .main-cont{flex:1 0 590px;@include flex($direction:column,$align:stretch);}
-  .chat-cont{border-left:1px solid var(--border-subtle);}
-  .sub{
-    &__container{flex:1;@include flex($align:stretch,$direction:column);padding:$sp-20;}
-    &__heading{margin-bottom:30px;}
-    &__title{@include fw(700);font-size:$font-size-20;color:$text-tit;margin-bottom:10px;}    
-    &__cont{flex:1;min-height:0;@include flex($direction:column,$align:stretch);
-      &.flex-wrap{flex-direction:row;gap:$sp-20;
-        & > .section{@include flex($direction:column,$align:stretch);flex:1;height:100%;min-height:0;} 
+}
+.lnb-tit {
+  @include flex-c;
+  height: 44px;
+  padding: 0 $sp-16;
+  margin: 0 0 0 $sp-10;
+  background: #f3f5ff;
+  border: 1px solid $frame-bd;
+  border-width: 0 1px;
+  font-size: $fs-t2;
+  font-weight: 700;
+  color: #1c3b5e;
+}
+.lnb-menu {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0 0 $sp-10 $sp-10;
+  padding: $sp-12 $sp-14;
+  background: #fff;
+  border: 1px solid $frame-bd;
+  border-top: 0;
+  a {
+    @include flex-c;
+    position: relative;
+  }
+  .d2 {
+    > li > a {
+      height: 38px;
+      padding: 0 $sp-6;
+      font-weight: 600;
+      color: #333;
+      border-bottom: 1px solid #ebebeb;
+    }
+    > li.has > a::after {
+      content: "\ea4e";
+      font-family: remixicon;
+      margin-left: auto;
+      color: $g50;
+    }
+    > li.open > a::after {
+      content: "\ea78";
+    }
+    > li.on > a {
+      color: $pri;
+    }
+    &:not(.lnb-alt) > li.on:not(.has) > a::after {
+      content: "";
+      width: 12px;
+      height: 2px;
+      margin-left: auto;
+      background: $pri;
+    }
+  }
+  .d3 {
+    display: none;
+    padding: $sp-6 0;
+    background: $g5;
+    border-bottom: 1px solid $g10;
+  }
+  .open > .d3 {
+    display: block;
+  }
+  .d3 {
+    > li > a {
+      height: 32px;
+      padding: 0 $sp-16 0 $sp-28;
+      font-size: $fs-s;
+    }
+    > li > a::before {
+      content: "";
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: $g50;
+      margin-right: $sp-8;
+    }
+    > li.on > a {
+      @include txt-pri;
+    }
+    > li.on > a::before {
+      background: $pri;
+    }
+  }
+  .d4 {
+    margin: $sp-2 $sp-12 $sp-6 $sp-40;
+    padding: $sp-6 $sp-10;
+    background: #fff;
+    border: 1px solid $c-line2;
+    border-radius: $r;
+    a {
+      height: 26px;
+      font-size: $fs-xs;
+    }
+    .on a {
+      @include txt-pri;
+    }
+  }
+  a {
+    .fav {
+      margin-left: auto;
+      color: $g40;
+      font-size: $fs-s;
+      &.on {
+        color: $wn;
       }
     }
-  }  
-  .breadcrumb{ul{@include flex($align:center);gap:8px;}
-    li,a{font-size:$font-size-12;color:$text-sub;}
-    li+li::before{content:'>';margin-right:8px;color:#999}
-    [aria-current]{font-weight:700;color:#222}
-    .icon{width:12px;height:12px;}}
-  .link-indicator{@include flex($justify:center);margin-block:$sp-12;
-    .icon{width:26px;height:26px;}
+  }
+}
+.lnb-fold {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  z-index: 5;
+  width: 22px;
+  height: 28px;
+  border-radius: 4px 0 0 4px;
+  background: $pri;
+  color: #fff;
+  font-size: $fs-l;
+  @include flex-c($jc: center);
+}
+.lnb-off {
+  .lnb {
+    margin-left: -$lnb-w;
+  }
+  .lnb-fold {
+    right: -22px;
+    border-radius: 0 4px 4px 0;
+    i {
+      transform: rotate(180deg);
+    }
+  }
+}
+// Main
+.main {
+  flex: 1;
+  min-width: $work-min;
+  @include flex-col;
+  min-height: 0;
+  background: $frame-bg;
+  padding: 0 $sp-10 $sp-10 $sp-10;
+}
+.work {
+  flex: 1;
+  overflow-y: auto;
+  padding: $sp-20 $sp-24 $sp-24;
+  background: #fff;
+  border: 1px solid $frame-bd;
+}
+.status {
+  @include flex-c;
+  height: $stat-h;
+  padding: 0 $sp-24;
+  flex: 0 0 $stat-h;
+  background: $wn-s;
+  border-top: 1px solid $wn-b;
+  font-size: $fs-xs;
+  color: $wn-t2;
+  &.err {
+    background: $dg-s;
+    border-color: $dg-b;
+    color: $dg-t;
+  }
+}
+.main > .status {
+  border: 1px solid $frame-bd;
+  border-top: 0;
+  padding: 0 $sp-24;
+}
+.has-stat {
+  .main > .work {
+    padding-bottom: 0;
+  }
+  .main {
+    padding-bottom: $sp-4;
+  }
+}
+/* 상태바 30px만큼 업무영역 아래 여백(24)·바깥 여백(10→4)에서 확보 — 1600×900 고정 높이 화면 유지 */
+.status.flash {
+  animation: statFlash 0.8s ease-out;
+}
+@keyframes statFlash {
+  from {
+    background: $wn-b;
+  }
+  to {
+    background: $wn-s;
+  }
+}
+// MDI 탭 삭제(2026-11-18 사용자 결정 — 2026-11-16 숨김 → 삭제), 업무영역 위 여백 8(LNB 탭 줄과 맞춤)
+@include pc {
+  .main {
+    padding-top: $sp-8;
   }
 }

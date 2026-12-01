@@ -1,17 +1,32 @@
-@@include('../inc/top.html')
-<div id="wrap" class="wrap">  
-  <main id="content" class="login">
-    <header>       
-      <h1 class="main_logo"><b>재난 예경보 통합관리시스템</b> 로그인</h1>
-    </header>
-    <div class="login_ipt">
-      <input type="text" name="" title="아이디" placeholder="아이디">
-      <input type="password" name="" title="비밀번호" placeholder="비밀번호">
-      <label for="remember" class="login--remember"><input type="checkbox" id="remember">ID 기억하기</label>
-      <a href="main.html" class="btn_login">로그인</a>
-    </div>
+@@include('../inc/top.html',{"title": "로그인 | 재난 예경보 통합관리시스템", "css": "login"})
+
+<body>
+<div class="skip"><a href="#content">본문 바로가기</a></div>
+<div class="lg">
+  <main class="lg-card" id="content" tabindex="-1">
+    <h1 class="lg-logo"><img src="images/gov_logo_w.png" alt="정부 상징"><b>재난 예경보 통합관리시스템</b></h1>
+    <!-- GPKI 인증서 로그인(기본) -->
+    <section class="lg-sso">
+      <h2>GPKI인증서 로그인</h2>
+      <p>국가재난관리정보시스템(NDMS)에서 등록한 GPKI인증서로 로그인 가능합니다.</p>
+      <button type="button" class="btn-cert" id="btnGpkiLogin" onclick="gpkiLogin()"><i class="ri-shield-keyhole-line" aria-hidden="true"></i>인증서 로그인</button>
+    </section>
+    <!-- 아이디 로그인(DAMS 자체 계정, 비상/유지보수용) -->
+    <div class="lg-or">아이디 로그인(비상·유지보수용)</div>
+    <form id="loginForm" onsubmit="login();return false">
+      <div class="lg-fld" id="fldBox">
+        <input id="userId" name="userId" maxlength="20" placeholder="아이디" title="아이디" required data-label="아이디" autocomplete="username">
+        <input type="password" id="password" name="password" placeholder="비밀번호" title="비밀번호" required data-label="비밀번호" autocomplete="current-password">
+      </div>
+      <span class="lg-caps" id="capsMsg" role="status" hidden>Caps Lock이 켜져 있습니다.</span>
+      <div class="lg-opt"><label class="chk"><input type="checkbox" id="remember" name="remember" value="Y"><span>아이디 저장</span></label><span id="failInfo">5회 실패 시 계정 잠금</span></div>
+      <button type="submit" class="btn-login" id="btnLogin"><i class="ri-login-circle-line" aria-hidden="true"></i>로그인</button>
+      <div class="lg-lock" id="lockNotice" hidden><i class="ri-lock-line"></i><span>비밀번호 5회 연속 오류로 계정이 잠겼습니다. 시스템 관리자에게 잠금 해제를 요청하세요.</span></div>
+    </form>
   </main>
+  <footer class="lg-foot"><a href="privacy.html">개인정보처리방침</a><span>|</span>SERVICE DESK : 000-0000-0000<p>© Ministry of the Interior and Safety. All rights reserved.</p></footer>
 </div>
 @@include('../inc/script.html')
+<script src="js/pages/login.js"></script>
 </body>
 </html>

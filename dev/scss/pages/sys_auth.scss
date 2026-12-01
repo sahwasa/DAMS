@@ -1,0 +1,151 @@
+// 사용자 권한관리 | 재난 예경보 통합관리시스템 화면 전용
+@use "../abstracts" as *;
+.mtree {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $sp-12;
+  align-items: start;
+  > li {
+    border: 1px solid $g30;
+    border-radius: 4px;
+    min-width: 0;
+  }
+  > li > .chk {
+    display: flex;
+    margin: 0;
+    padding: 0 $sp-12;
+    line-height: 38px;
+    background: $g5;
+    border-bottom: 1px solid $g30;
+    font-weight: 600;
+    color: $c-title;
+  }
+  > li > .chk:only-child {
+    border-bottom: 0;
+  }
+  ul {
+    padding: $sp-6 $sp-8 $sp-8 $sp-14;
+    .chk {
+      display: flex;
+      margin: 0;
+      line-height: 28px;
+    }
+  }
+}
+.chk input:indeterminate {
+  border-color: $pri;
+  background: linear-gradient(#fff, #fff) center/8px 2px no-repeat $pri;
+}
+.mtree {
+  ul {
+    > li {
+      @include flex-c;
+      flex-wrap: wrap;
+      gap: $sp-2 $sp-4;
+    }
+    > li > .chk {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+  }
+  .fns {
+    display: flex;
+    gap: $sp-4;
+    margin-left: auto;
+    .chk {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 3px;
+      height: 22px;
+      line-height: 20px !important;
+      padding: 0 5px 0 3px;
+      border: 1px solid #c9d2f5;
+      border-radius: 11px;
+      background: #f3f5ff;
+      font-size: $fs-2xs;
+      color: #1f3fae;
+      white-space: nowrap;
+      input {
+        width: 14px;
+        height: 14px;
+        margin: 0;
+      }
+      &:has(input:disabled) {
+        border-color: $g20;
+        background: $g5;
+        color: #b0b0b0;
+      }
+    }
+  }
+}
+.fn-guide {
+  @include flex-c;
+  flex-wrap: wrap;
+  gap: $sp-4;
+  margin: 0 0 $sp-12;
+  font-size: $fs-xs;
+  color: $c-body;
+  i {
+    color: $pri;
+  }
+}
+.fn-tag {
+  padding: 0 7px;
+  border: 1px solid #c9d2f5;
+  border-radius: 10px;
+  font-size: $fs-2xs;
+  line-height: 18px;
+  color: #1f3fae;
+  background: #f3f5ff;
+}
+.sms-row {
+  @include flex-c($gap: $sp-12);
+  padding: $sp-12 $sp-16;
+  margin-bottom: $sp-12;
+  border: 1px solid $g30;
+  border-radius: 4px;
+  background: $g5;
+  font-size: $fs-s;
+  b {
+    flex: 0 0 110px;
+    color: $c-title;
+  }
+  > span:not(.f-msg) {
+    display: flex;
+    flex: 0 0 auto;
+  }
+  .f-msg {
+    @include flex-fill;
+  }
+  .f-msg {
+    margin: 0;
+  }
+}
+@include tablet-down {
+  .mtree {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@include mobile {
+  .mtree {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sms-row {
+    flex-wrap: wrap;
+    > span:not(.f-msg) {
+      flex: 1 1 100%;
+      flex-wrap: wrap;
+      row-gap: $sp-4;
+    }
+    b {
+      flex-basis: 100%;
+    }
+  }
+}
+/* 스크롤 표 높이: PC는 창 높이에 맞춤(1600×900에서 기존 높이, 업무영역 스크롤 없음) */
+@include pc {
+  html:not(.pc-pop) .grid-wrap.fit-h {
+    max-height: calc(100vh - 480px) !important;
+    min-height: 120px;
+  }
+}

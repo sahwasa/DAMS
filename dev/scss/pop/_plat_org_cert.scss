@@ -1,0 +1,85 @@
+@use "../abstracts" as *;
+// plat_org_cert (화면정의서 UI-DA01-016) 연계확인서 — dialog 안으로 한정
+.pop-dlg[data-pop="plat_org_cert"] {
+  .doc-wrap {
+    padding: $sp-20;
+    background: #eef1f6;
+    border-radius: 4px;
+  }
+  .doc {
+    padding: 30px 36px;
+    background: #fff;
+    border: 1px solid $g40;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    h2 {
+      text-align: center;
+      font-size: $fs-3xl;
+      letter-spacing: 12px;
+      color: $c-title;
+    }
+    .doc-sub {
+      text-align: center;
+      @include txt-sub;
+      margin: $sp-4 0 $sp-20;
+    }
+    .tbl {
+      font-size: $fs-xs;
+    }
+    .sub-head {
+      margin-top: $sp-20;
+    }
+    .grid {
+      td {
+        white-space: normal;
+        &:nth-child(4) {
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+  .cert-info {
+    @include flex-c($gap: $sp-8);
+    margin-bottom: $sp-12;
+    font-size: $fs-xs;
+    color: $c-body;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  .pop-dlg[data-pop="plat_org_cert"] {
+    background: #fff !important;
+    padding: 0 !important;
+    .pop {
+      width: auto !important;
+      box-shadow: none !important;
+      border: 0 !important;
+    }
+    .pop-head,
+    .pop-foot,
+    .cert-info {
+      display: none !important;
+    }
+    .pop-body {
+      padding: 0 !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    .doc-wrap {
+      padding: 0;
+      background: none;
+    }
+    .doc {
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+      .grid th,
+      .tbl th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  }
+}

@@ -1,0 +1,194 @@
+// 로그인 | 재난 예경보 통합관리시스템 화면 전용
+@use "../abstracts" as *;
+/* 로그인(2026-11-18 사용자 확정 시안 — 가운데 카드 1개, NDMS SERVICE DESK 로그인 형식) + GPKI 인증서 로그인(최초 버전) */
+body {
+  min-height: 100vh;
+  height: auto;
+  background: $g5;
+}
+.lg {
+  @include flex-col;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: $sp-24 $sp-16 $sp-16;
+}
+.lg-card {
+  width: 410px;
+  max-width: 100%;
+  padding: 34px 45px $sp-28;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+.lg-logo {
+  text-align: center;
+  img {
+    display: block;
+    width: 46px;
+    height: 46px;
+    margin: 0 auto $sp-8;
+    filter: drop-shadow(0 0 1px rgba(23, 46, 85, 0.35));
+  }
+  b {
+    display: block;
+    font-size: $fs-2xl;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #404040;
+  }
+}
+.lg-sso {
+  margin-top: $sp-24;
+  h2 {
+    position: relative;
+    padding-top: $sp-12;
+    font-size: $fs-t2;
+    @include txt-strong;
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 24px;
+      height: 3px;
+      background: $dg;
+    }
+  }
+  p {
+    margin: $sp-6 0 $sp-12;
+    font-size: $fs-s;
+    color: $c-body;
+    word-break: keep-all;
+  }
+  .btn-cert {
+    @include flex-c($jc: center, $gap: $sp-6);
+    width: 100%;
+    height: 48px;
+    border-radius: 2px;
+    background: $dg-t;
+    color: #fff;
+    font-size: $fs-t2;
+    font-weight: 700;
+    &:hover {
+      background: $dg-t2;
+    }
+    i {
+      font-size: $fs-xl;
+    }
+  }
+}
+.lg-or {
+  @include flex-c($gap: $sp-10);
+  margin: $sp-20 0 $sp-4;
+  @include txt-sub($fs-xs);
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: $g20;
+  }
+}
+.lg-fld {
+  input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 $sp-6;
+    border: 0;
+    border-bottom: 1px solid $pri;
+    border-radius: 0;
+    background: none;
+    font-size: $fs-b;
+    color: $c-title;
+    outline: 0;
+    &::placeholder {
+      color: $c-sub;
+    }
+    &:focus {
+      border-bottom-width: 2px;
+    }
+  }
+  &.err input {
+    border-bottom-color: $dg;
+  }
+}
+.lg-caps {
+  display: block;
+  margin-top: $sp-8;
+  font-size: $fs-xs;
+  color: $pri;
+}
+.lg-opt {
+  @include flex-c($jc: space-between);
+  margin: $sp-10 0 $sp-18;
+  .chk {
+    font-size: $fs-s;
+    font-weight: 600;
+    color: $g80;
+  }
+}
+#failInfo {
+  @include txt-sub;
+  b {
+    color: $dg-t;
+  }
+}
+.btn-login {
+  @include flex-c($jc: center, $gap: $sp-6);
+  width: 100%;
+  height: 54px;
+  border-radius: 0;
+  background: $pri;
+  color: #fff;
+  font-size: $fs-l;
+  font-weight: 700;
+  &:hover {
+    background: $pri-h;
+  }
+  i {
+    font-size: $fs-xl;
+  }
+}
+.lg-lock {
+  display: flex;
+  gap: $sp-6;
+  margin-top: $sp-10;
+  padding: $sp-8 $sp-10;
+  border-radius: 2px;
+  background: $dg-s;
+  font-size: $fs-2xs;
+  color: $dg-t;
+}
+
+.lg-foot {
+  margin-top: $sp-20;
+  text-align: center;
+  @include txt-sub($fs-xs);
+  a {
+    @include txt-pri;
+  }
+  span {
+    margin: 0 $sp-8;
+    color: $g40;
+  }
+  p {
+    margin-top: $sp-4;
+  }
+}
+@include mobile {
+  .lg {
+    justify-content: flex-start;
+    padding: $sp-24 $sp-16 $sp-20;
+  }
+  .lg-card {
+    padding: $sp-32 $sp-20 $sp-28;
+  }
+  .lg-fld input {
+    font-size: $fs-m;
+  }
+  .btn-login {
+    height: 52px;
+  }
+}

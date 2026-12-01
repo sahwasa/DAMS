@@ -1,0 +1,66 @@
+// FAQ | 재난 예경보 통합관리시스템 화면 전용
+@use "../abstracts" as *;
+.faq {
+  .faq-q,
+  .faq-a {
+    @include flex-c($jc: center, $d: inline-flex);
+    width: 22px;
+    height: 22px;
+    margin-right: $sp-8;
+    border-radius: 50%;
+    background: $pri;
+    color: #fff;
+    font-size: $fs-2xs;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .faq-a {
+    background: $wn;
+    color: $wn-t2;
+    float: left;
+  }
+  tr {
+    &.ans {
+      td {
+        white-space: normal;
+        background: $g5 !important;
+        padding: $sp-14 $sp-16;
+        line-height: 1.7;
+        color: $g80;
+        > div {
+          overflow: hidden;
+        }
+      }
+    }
+  }
+  td.arr i {
+    font-size: $fs-l;
+    color: $g50;
+    display: inline-block;
+    transition: 0.15s;
+  }
+  tr {
+    &.on {
+      td.arr i {
+        transform: rotate(180deg);
+        color: $pri;
+      }
+      td {
+        font-weight: 600;
+        color: $c-title;
+      }
+    }
+  }
+}
+@include mobile {
+  .faq {
+    td {
+      &.arr::before {
+        display: none;
+      }
+      &.arr {
+        justify-content: flex-end !important;
+      }
+    }
+  }
+}

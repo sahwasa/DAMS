@@ -1,0 +1,123 @@
+@use "../abstracts" as *;
+// gis_issue_detail (화면정의서 UI-DA01-007) 재난발령 상세 — dialog 안으로 한정
+.pop-dlg[data-pop="gis_issue_detail"] {
+  .is-tit {
+    @include flex-c($gap: $sp-8);
+    margin-bottom: $sp-12;
+    font-size: $fs-m;
+    @include txt-strong;
+  }
+  .md-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $sp-4 $sp-6;
+  }
+  #issue-message {
+    border-top: 1px solid $g30;
+    .mr {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      border-bottom: 1px solid $g30;
+    }
+    .mh {
+      @include flex-col;
+      gap: $sp-2;
+      padding: $sp-10 $sp-12;
+      background: $g5;
+      border-right: 1px solid $g30;
+      font-size: $fs-s;
+      font-weight: 700;
+      color: $g80;
+      small {
+        font-size: $fs-2xs;
+        font-weight: 400;
+        color: $c-body;
+        line-height: 1.4;
+      }
+    }
+    .mb {
+      padding: $sp-10 $sp-14;
+      font-size: $fs-xs;
+      line-height: 1.5;
+      white-space: pre-line;
+      max-height: 92px;
+      overflow: auto;
+    }
+  }
+}
+@include mobile {
+  html {
+    &:not(.pc-pop) {
+      .pop-dlg[data-pop="gis_issue_detail"] {
+        #issue-message {
+          .mr {
+            grid-template-columns: 1fr;
+          }
+          .mh {
+            border-right: 0;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: $sp-4 $sp-8;
+          }
+        }
+      }
+    }
+  }
+}
+.pop-dlg[data-pop="gis_issue_detail"] {
+  .pop-body {
+    .grid-wrap {
+      max-height: 330px;
+    }
+    .grid-wrap {
+      overflow: auto;
+    }
+  }
+  #device_table tbody tr.grp td {
+    position: sticky;
+    top: 34px;
+    z-index: 1;
+  }
+}
+@include mobile {
+  html:not(.pc-pop) .pop-dlg[data-pop="gis_issue_detail"] #device_table tbody tr.grp td {
+    top: 0;
+  }
+}
+@include tablet-up {
+  .pop-dlg[data-pop="gis_issue_detail"] {
+    #devSch {
+      .rows {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $sp-8 $sp-24;
+      }
+      .it {
+        flex: 0 0 auto;
+      }
+      .sel {
+        width: 180px;
+      }
+    }
+  }
+}
+html {
+  &.pc-pop {
+    .pop-dlg[data-pop="gis_issue_detail"] {
+      #devSch {
+        .rows {
+          display: flex;
+          flex-wrap: wrap;
+          gap: $sp-8 $sp-24;
+        }
+        .it {
+          flex: 0 0 auto;
+        }
+        .sel {
+          width: 180px;
+        }
+      }
+    }
+  }
+}

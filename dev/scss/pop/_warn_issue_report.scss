@@ -1,0 +1,120 @@
+@use "../abstracts" as *;
+// warn_issue_report (화면정의서 UI-DA01-013) 재난발령 보고서 — dialog 안으로 한정
+.pop-dlg[data-pop="warn_issue_report"] {
+  .rpt {
+    padding: $sp-28 $sp-32 $sp-24;
+    border: 1px solid $g30;
+    background: #fff;
+    color: $g80;
+    h1 {
+      margin-bottom: $sp-6;
+      font-size: $fs-2xl;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.2em;
+      color: $c-title;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: $sp-18;
+      padding-bottom: $sp-8;
+      border-bottom: 2px solid $g90;
+      font-size: $fs-xs;
+      color: $c-body;
+    }
+    h2 {
+      @include flex-c($gap: $sp-6);
+      margin: $sp-18 0 $sp-8;
+      font-size: $fs-b;
+      @include txt-strong;
+      &::before {
+        content: "";
+        width: 4px;
+        height: 14px;
+        background: $sec;
+      }
+    }
+    .tbl th {
+      width: 130px;
+    }
+    .grid td {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+    }
+    .msg {
+      white-space: pre-line;
+      line-height: 1.6;
+    }
+    .grid td,
+    .grid th {
+      height: 28px;
+    }
+    .sum td {
+      font-weight: 700;
+      background: #f5f7fb;
+    }
+    .sign {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0;
+      margin-top: 22px;
+      table {
+        width: auto !important;
+        table-layout: auto !important;
+        border-collapse: collapse;
+        font-size: $fs-2xs;
+        text-align: center;
+      }
+      th,
+      td {
+        width: 72px;
+        border: 1px solid $g40;
+      }
+      th {
+        height: 24px;
+        background: #f5f7fb;
+        font-weight: 600;
+      }
+      td {
+        height: 48px;
+      }
+    }
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  .pop-dlg[data-pop="warn_issue_report"] {
+    background: #fff !important;
+    padding: 0 !important;
+    .pop {
+      width: auto !important;
+      box-shadow: none !important;
+      border: 0 !important;
+    }
+    .pop-head,
+    .pop-foot {
+      display: none !important;
+    }
+    .pop-body {
+      padding: 0 !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+    .rpt {
+      border: 0;
+      padding: 0;
+      .grid th,
+      .tbl th,
+      .sum td,
+      .sign th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  }
+}

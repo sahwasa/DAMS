@@ -1,0 +1,208 @@
+@use "../abstracts" as *;
+/* ---------- 12. Popup frame ---------- */
+.pop-dim {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  @include flex-c($jc: center);
+}
+.pop {
+  @include flex-col;
+  max-height: 90vh;
+  background: #fff;
+  border-radius: $r;
+  box-shadow: $sh;
+  overflow: hidden;
+  &.w900 {
+    width: 900px;
+  }
+  &.w760 {
+    width: 760px;
+  }
+  &.w540 {
+    width: 540px;
+  }
+  &.w360 {
+    width: 360px;
+  }
+  &.w270 {
+    width: 270px;
+  }
+}
+.pop-head {
+  @include flex-c;
+  height: 46px;
+  padding: 0 $sp-12 0 $sp-20;
+  background: $pri;
+  color: #fff;
+  flex: 0 0 46px;
+  h2 {
+    font-size: $fs-t2;
+    font-weight: 700;
+  }
+  .help {
+    margin-left: $sp-8;
+    font-size: $fs-m;
+    color: #fff;
+    opacity: 0.85;
+  }
+  .close {
+    margin-left: auto;
+    width: 30px;
+    height: 30px;
+    color: #fff;
+    font-size: $fs-2xl;
+  }
+}
+.pop-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: $sp-20;
+}
+.pop-foot {
+  display: flex;
+  justify-content: center;
+  gap: $sp-6;
+  padding: 0 $sp-20 $sp-20;
+  .btn {
+    min-width: 72px;
+  }
+  .btn-crud {
+    @include btn($pri, #fff, $pri, $pri-h, $pri-h, $pri-a, $pri-a, $pri-d, #fff, $pri-d);
+  }
+}
+.pop .status {
+  padding: 0 $sp-20;
+}
+// 메시지(alert/confirm)
+.msg {
+  width: 360px;
+  padding: $sp-32 $sp-24 $sp-24;
+  text-align: center;
+  .msg-ico {
+    font-size: 36px;
+    line-height: 1;
+    color: $c-title;
+    &.pri {
+      color: $pri;
+    }
+    &.dg {
+      color: $dg;
+    }
+    &.wn {
+      color: $wn;
+    }
+    &.sc {
+      color: $sc;
+    }
+    &.in {
+      color: $in;
+    }
+  }
+  .msg-txt {
+    margin: $sp-12 0 $sp-24;
+    font-size: $fs-b;
+    color: $c-title;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  .msg-code {
+    @include txt-sub;
+    margin-top: -16px;
+    margin-bottom: $sp-16;
+  }
+  .msg-detail {
+    margin: -12px 0 20px;
+    padding: $sp-10;
+    max-height: 120px;
+    overflow: auto;
+    background: $g5;
+    border: 1px solid $c-line2;
+    font-size: $fs-2xs;
+    text-align: left;
+  }
+  .btns {
+    justify-content: center;
+  }
+  .btn {
+    min-width: 72px;
+  }
+}
+// 화면 안 팝업(dialog): openPop()이 inc/pop 템플릿을 <dialog class="pop-dlg" data-pop="팝업ID">로 띄움(showModal, 최상위 층)
+.pop-dlg {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: calc(100vw - 32px);
+  max-height: none;
+  overflow: visible;
+  color: $c-body;
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+  }
+  > .pop {
+    max-width: calc(100vw - 32px);
+  }
+  .pop-head {
+    cursor: move;
+    user-select: none;
+  }
+  .msg-dim {
+    z-index: 200;
+  }
+}
+@include mobile {
+  html {
+    &:not(.pc-pop) {
+      .pop-dlg {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        margin: 0;
+        > .pop:not(.msg) {
+          width: 100% !important;
+          max-width: none;
+          height: 100%;
+          max-height: none;
+          border-radius: 0;
+        }
+        .pop-head {
+          cursor: default;
+        }
+      }
+    }
+  }
+}
+// 팝업 인쇄(보고서·연계확인서 등): 열린 팝업만 인쇄
+@media print {
+  body:has(dialog.pop-dlg[open]) > *:not(dialog.pop-dlg[open]) {
+    display: none !important;
+  }
+  dialog {
+    &.pop-dlg[open] {
+      position: static;
+      margin: 0;
+      max-width: none;
+      box-shadow: none;
+    }
+    &.pop-dlg[open]::backdrop {
+      display: none;
+    }
+    &.pop-dlg[open] {
+      .pop {
+        max-height: none;
+        box-shadow: none;
+        width: auto !important;
+      }
+      .pop-body {
+        overflow: visible;
+      }
+      .pop-head .close,
+      .pop-foot {
+        display: none;
+      }
+    }
+  }
+}

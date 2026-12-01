@@ -1,136 +1,657 @@
-@use '../abstracts/' as *;
-@use 'sass:list';
-@use 'sass:color';
-@use 'sass:map';
+@use "../abstracts" as *;
+/* ---------- 20. GIS 기본도·심볼·범례 (js/gismap.js, 원본 DAMS map 컴포넌트 기준) ---------- */
+// map placeholder
+.map-box {
+  position: relative;
+  height: 100%;
+  min-height: 360px;
+  border: 1px solid $c-line2;
+  border-radius: $r;
+  overflow: hidden;
+  background: #eef3f6
+    linear-gradient(135deg, #e6eef2 25%, transparent 25%, transparent 50%, #e6eef2 50%, #e6eef2 75%, transparent 75%) 0
+    0/40px 40px;
+  .map-tool {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    display: flex;
+    gap: $sp-4;
+  }
+  .pin {
+    position: absolute;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: $sh-s;
+    &.on {
+      width: 20px;
+      height: 20px;
+      outline: 3px solid rgba(62, 85, 225, 0.35);
+    }
+  }
+  .bub {
+    position: absolute;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgba(62, 85, 225, 0.35);
+    border: 2px solid $pri;
+    @include flex-c($jc: center);
+    font-size: $fs-2xs;
+    font-weight: 700;
+    color: $pri-a;
+    cursor: pointer;
+  }
+  .lbl {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    z-index: 2;
+    padding: $sp-4 $sp-8;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid $c-line2;
+    border-radius: $r-s;
+    font-size: $fs-2xs;
+  }
+}
 
-@layer components{  
-  .map{
-    &-wrap{flex:1;position:relative;min-height:150px;background-color:var(--bg-map);}
-    &__canvas{position:relative; flex:1;background-color:var(--bg-map-grad);}
-    &-tooltip{position:absolute;min-width:220px;background:#fff;box-shadow:var(--shadow-panel);padding:$sp-6 $sp-14;border:1px solid $border;border-radius:$rad-14;
-      &__item{@include flex($align:center);gap:8px;padding:$sp-8 0;
-        + .map-tooltip__item{border-top:1px solid $border;}
-      } 
-      &__text{font-size:13px;line-height:1.4;color:#222;}
+// 배경 m1 기본 / m2 2D / m3 위성
+$gm-sea: #b5d0e6;
+$gm-land: #f4f1ea;
+$gm-hl: rgba(255, 183, 36, 0.55);
+$gm-hl-ln: $wn-t;
+$gm-dim: rgba(70, 70, 70, 0.5);
+.gm {
+  position: relative;
+  overflow: hidden;
+  background: $gm-sea;
+  cursor: grab;
+  user-select: none;
+  &.drag {
+    cursor: grabbing;
+  }
+}
+.gm-stage {
+  @include abs-fill;
+  transform-origin: 0 0;
+  --z: 1;
+}
+.gm-svg {
+  @include abs-fill;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  path {
+    vector-effect: non-scaling-stroke;
+    fill-rule: evenodd;
+  }
+}
+.gm-land {
+  fill: $gm-land;
+  stroke: none;
+}
+.gm-dim {
+  fill: $gm-dim;
+  stroke: none;
+}
+.gm-hl {
+  fill: url(#gmCross);
+  stroke: none;
+}
+.gm-cross-bg {
+  fill: $gm-hl;
+}
+.gm-cross-ln {
+  fill: none;
+  stroke: rgba(152, 105, 10, 0.8);
+  stroke-width: 0.16;
+}
+.gm-hl2 {
+  fill: url(#gmHatch);
+  stroke: none;
+}
+.gm-nc {
+  fill: url(#gmNc);
+  stroke: none;
+}
+.gm-un {
+  fill: url(#gmUn);
+  stroke: none;
+}
+.gm-un-bg {
+  fill: rgba(255, 255, 255, 0.25);
+}
+.gm-un-dot {
+  fill: rgba(141, 0, 35, 0.6);
+}
+.gm-evb {
+  fill: none;
+  stroke: $dg;
+  stroke-width: calc(2.6px / var(--z));
+  stroke-dasharray: calc(7px / var(--z)) calc(4px / var(--z));
+  stroke-linejoin: round;
+}
+.gm-lk {
+  fill: none;
+  stroke: $in;
+  stroke-width: calc(2.4px / var(--z));
+  stroke-linejoin: round;
+}
+.gm-nc-bg {
+  fill: rgba(255, 255, 255, 0.55);
+}
+.gm-nc-ln {
+  stroke: rgba(80, 80, 80, 0.75);
+  stroke-width: 0.14;
+}
+.gm-hatch-bg {
+  fill: rgba(255, 234, 193, 0.5);
+}
+.gm-hatch-ln {
+  stroke: rgba(255, 183, 36, 0.95);
+  stroke-width: 0.25;
+}
+.gm-emd {
+  fill: none;
+  stroke: #b4ad9f;
+  stroke-width: calc(0.6px / var(--z));
+}
+.gm-sgg {
+  fill: none;
+  stroke: #7e7768;
+  stroke-width: calc(1.1px / var(--z));
+}
+.gm-sido {
+  fill: none;
+  stroke: #3d3a35;
+  stroke-width: calc(1.8px / var(--z));
+}
+.gm-hl-ln {
+  fill: none;
+  stroke: $gm-hl-ln;
+  stroke-width: calc(1.6px / var(--z));
+}
+.gm-hl2-ln {
+  fill: none;
+  stroke: $wn;
+  stroke-width: calc(1.2px / var(--z));
+}
+.gm {
+  &.m2 {
+    background: #aad3df;
+  }
+  &.m2 {
+    .gm-land {
+      fill: #f8f4e8;
     }
-    &-mode{position:absolute;right:10px;top:10px;display:flex;gap:5px;z-index:10;
-      &__btn{width:46px;padding:25px 0 1px;background:url(../images/map_type.png) 50% no-repeat, #fff;
-      outline:1px solid $border;font-size:11px;border-radius:$rad-8;line-height:1;box-sizing:content-box;color:$text-muted;@include fw(500);
-        @for $i from 1 through 3{
-          &:nth-of-type(#{$i}){background-position-y:-44px * ($i - 1);}
-        }
-        &.is-active, &:hover{color:$accent;outline-color:$accent;}
+    .gm-emd {
+      stroke: #d3c6a8;
+    }
+  }
+  &.m3 {
+    background: #1f3a50;
+  }
+  &.m3 {
+    .gm-land {
+      fill: #4b5d3c;
+    }
+    .gm-emd {
+      stroke: rgba(255, 255, 255, 0.25);
+    }
+    .gm-sgg {
+      stroke: rgba(255, 255, 255, 0.55);
+    }
+    .gm-sido {
+      stroke: #fff;
+    }
+    .gm-lbl {
+      color: #fff;
+      text-shadow:
+        0 0 3px #000,
+        0 0 2px #000;
+    }
+  }
+}
+.gm-lbl,
+.gm-sym {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(calc(1 / var(--z)));
+}
+.gm-lbl {
+  font-size: $fs-3xs;
+  color: #333;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow:
+    0 0 2px #fff,
+    0 0 2px #fff,
+    0 0 3px #fff;
+  &.sido {
+    font-size: $fs-s;
+    font-weight: 700;
+    color: $g80;
+  }
+  &.sgg {
+    font-size: $fs-2xs;
+    font-weight: 600;
+  }
+}
+.gm-sym {
+  z-index: 2;
+  @include flex-c($jc: center);
+  &:hover,
+  &.on {
+    z-index: 5;
+  }
+}
+// 단말기 심볼(스프라이트: 열 0=BIS·CDB·LDB·TDB·PDB·ADD / 열 1=VBS·VNS·VNI·VNO·RAS·DSB, 행 35px, 선택 핀 45px)
+.dev-sym {
+  width: 28px;
+  height: 28px;
+  i {
+    display: block;
+    width: 28px;
+    height: 28px;
+    background: url(../images/device_ico_GR.png) no-repeat;
+  }
+  &.ng i {
+    background-image: url(../images/device_ico_RE.png);
+  }
+  &.off i {
+    background-image: url(../images/device_ico_GY.png);
+  }
+  &.on i {
+    width: 24px;
+    height: 35px;
+    margin-top: -30px;
+    background-image: url(../images/device_ico_on_GR.png);
+  }
+  &.on.ng i {
+    background-image: url(../images/device_ico_on_RE.png);
+  }
+  &.on.off i {
+    background-image: url(../images/device_ico_on_GY.png);
+  }
+  &.VBS i,
+  &.VNS i,
+  &.VNI i,
+  &.VNO i,
+  &.RAS i,
+  &.DSB i {
+    background-position-x: -33px;
+  }
+  &.on.VBS i,
+  &.on.VNS i,
+  &.on.VNI i,
+  &.on.VNO i,
+  &.on.RAS i,
+  &.on.DSB i {
+    background-position-x: -36px;
+  }
+  &.CDB i,
+  &.VNS i {
+    background-position-y: -35px;
+  }
+  &.LDB i,
+  &.VNI i {
+    background-position-y: -70px;
+  }
+  &.TDB i,
+  &.VNO i {
+    background-position-y: -105px;
+  }
+  &.PDB i,
+  &.RAS i {
+    background-position-y: -140px;
+  }
+  &.ADD i,
+  &.DSB i {
+    background-position-y: -175px;
+  }
+  &.on.CDB i,
+  &.on.VNS i {
+    background-position-y: -45px;
+  }
+  &.on.LDB i,
+  &.on.VNI i {
+    background-position-y: -90px;
+  }
+  &.on.TDB i,
+  &.on.VNO i {
+    background-position-y: -135px;
+  }
+  &.on.PDB i,
+  &.on.RAS i {
+    background-position-y: -180px;
+  }
+  &.on.ADD i,
+  &.on.DSB i {
+    background-position-y: -225px;
+  }
+}
+.gm-rng {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: calc(1px / var(--z)) dashed $pri;
+  background: rgba(62, 85, 225, 0.1);
+  pointer-events: none;
+}
+// 단말기 도넛 클러스터(성공·실패·정지 비율) / 재난 클러스터
+.gm-donut {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: conic-gradient(#10b803 0 var(--ok), #ed0000 0 calc(var(--ok) + var(--ng)), #a7a7a7 0);
+  box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.45);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.3);
+  }
+  b {
+    position: relative;
+    font-size: $fs-xs;
+    @include txt-strong;
+  }
+  &.sm {
+    width: 44px;
+    height: 44px;
+  }
+  &.sm::before {
+    inset: 8px;
+  }
+  &.sm b {
+    font-size: $fs-2xs;
+  }
+}
+.gm-cl {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 $sp-4;
+  border: 2px solid #fff;
+  border-radius: 15px;
+  background: #e5202e;
+  color: #fff;
+  font-size: $fs-2xs;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.gm-cl-i {
+  @include flex-c($jc: center, $d: inline-flex);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 3px;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  background: #e5202e;
+  color: #fff;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.gm-tip {
+  position: absolute;
+  z-index: 20;
+  min-width: 200px;
+  max-width: 280px;
+  padding: $sp-6 $sp-14;
+  background: #fff;
+  border: 1px solid $c-line2;
+  border-radius: 8px;
+  box-shadow: $sh;
+  font-size: $fs-xs;
+  color: $c-title;
+  cursor: default;
+  li {
+    @include flex-c($gap: $sp-8);
+    padding: 7px 0;
+    + li {
+      border-top: 1px solid $c-line2;
+    }
+    &.clk {
+      cursor: pointer;
+    }
+    &.clk:hover {
+      color: $pri;
+    }
+  }
+}
+// 범례
+.gm-note {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 9;
+  margin: 0;
+  padding: 3px $sp-8;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.88);
+  font-size: $fs-2xs;
+  color: $c-body;
+  pointer-events: none;
+  max-width: calc(100% - 70px);
+  line-height: 1.45;
+}
+.map-box.gm .lbl {
+  top: 10px;
+  bottom: auto;
+}
+.gis-map.gm .lbl {
+  top: auto;
+  bottom: 38px;
+  left: 10px;
+  max-width: calc(100% - 70px);
+}
+/* GIS상황판: 선택 표시는 지도 아래(안내 문구 위), 2026-11-16 사용자 요청 */
+@include mobile {
+  html:not(.pc-pop) .gis-map.gm .lbl {
+    bottom: 58px;
+  }
+}
+/* 모바일은 안내 문구가 두 줄 */
+.gm-lgd {
+  position: absolute;
+  right: 10px;
+  top: 62px;
+  z-index: 10;
+  min-width: 212px;
+  font-size: $fs-xs;
+  summary {
+    @include flex-c($gap: 5px);
+    padding: 5px $sp-10;
+    border: 1px solid $c-line2;
+    border-radius: 8px;
+    background: #fff;
+    color: $c-title;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &::after {
+      content: "\ea6e";
+      font-family: remixicon;
+      margin-left: auto;
+      color: $g50;
+      transition: transform 0.15s;
+    }
+  }
+}
+.gm-lgd[open] {
+  summary {
+    border-radius: 8px 8px 0 0;
+    &::after {
+      transform: rotate(90deg);
+    }
+  }
+}
+.gm-lgd-b {
+  background: #fff;
+  border: 1px solid $c-line2;
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+  > ul,
+  > .etc {
+    padding: $sp-6 $sp-10;
+  }
+  > ul + ul,
+  > ul + .etc {
+    border-top: 1px solid $c-line2;
+  }
+}
+.gm-lgd {
+  .st {
+    display: flex;
+    li {
+      flex: 1;
+      white-space: nowrap;
+      @include flex-c($gap: $sp-6);
+      padding: 3px 0;
+    }
+    i {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 2px 1px rgba(0, 0, 0, 0.3);
+    }
+    .ok {
+      background: #10b803;
+    }
+    .ng {
+      background: #ed0000;
+    }
+    .off {
+      background: #a7a7a7;
+    }
+  }
+  .md {
+    label {
+      @include flex-c($gap: $sp-6);
+      font-size: $fs-2xs;
+      line-height: 22px;
+      font-weight: 500;
+      cursor: pointer;
+      &::before {
+        content: "";
+        flex: 0 0 20px;
+        width: 20px;
+        height: 20px;
+        background: url(../images/device_ico_LG.png) no-repeat 0 0/45px;
       }
     }
-  }
-  .map-wrap{
-    .result-card{position:absolute;left:315px;top:15px; width:271px;background:var(--bg-panel-soft);
-      &__detail{display:block !important;}
+    input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
     }
-  }
-  .map-cluster{position:absolute;z-index:5;
-    &__btn{position:relative;display:block;width:30px;height:30px}
-    &__cnt{display:flex;justify-content:center;align-items:center;padding:4px;border:2px solid #fff;background:#e5202e;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);border-radius:50%;}
-    .cluster-tooltip{position:absolute;top:12px;left:40px;min-width:94px;background:var(--bg-panel-soft);border-radius:$rad-4;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-    &__btn[aria-expanded=false]+.cluster-tooltip{display:none}
-  }
-  .cluster-tooltip{position:absolute;background-color:#fff;border:1px solid $border;box-shadow:0 0 5px rgba(0,0,0,.3);border-radius:5px;overflow:hidden;    
-    &--device{padding:8px;}
-    li{display:flex;align-items:center;gap:10px;padding:5px 15px 5px 10px;cursor:pointer;white-space:nowrap;
-      &:not(:first-child){border-top:1px solid $border;}
-      &:hover{background-color:#fffbd0;}
-    }
-    img{width:25px;}
-    span{flex-shrink:0;white-space:nowrap;font-weight:600;}
-  }
-  .map-donut{position:relative;z-index:5;display:grid;place-items:center;width:71px;height:71px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0.9px 2.9px 5px 0 rgba(0, 0, 0, 0.45);
-    background:conic-gradient(st(ok) 0 var(--ok,0%),st(ng) var(--ok,0%) calc(var(--ok,0%) + var(--ng,0%)),st(off) 0);
-    &::before{content:"";position:absolute;inset:12px;border-radius:50%;background:#fff;box-shadow:0.9px 2.9px 5px 0 rgba(0, 0, 0, 0.45);}
-    &__cnt{position:relative;font-size:13px;font-weight:700;color:$text-heading}
-    &--sm{width:55px;height:55px;&::before{inset:8px}.map-donut__cnt{font-size:12px}}
-  }
-  .symbol{position:absolute;left:var(--left);top:var(--top);
-    &--device{    
-      > button{display:flex;justify-content:center;width:28px;height:28px;white-space:pre;background-repeat:no-repeat;font-size:0;cursor:pointer;background-image:url(../images/device_ico_GR.png);
-        &.selected,
-        &:has(:checked){background-image:url(../images/device_ico_on_GR.png);width:24px;height:35px;transform:translate(2px, -18px);}	
-        &.fail{background-image:url(../images/device_ico_RE.png);
-          &.selected{background-image:url(../images/device_ico_on_RE.png);}
-        }
-        &.notuse{background-image:url(../images/device_ico_GY.png);
-          &.selected{background-image:url(../images/device_ico_on_GY.png);}}
-    }}
-    .layer{width:222px;}
-    &--hazard{
-      > button{display:flex;justify-content:center;width:26px;height:24px;white-space:pre;background-repeat:no-repeat;font-size:0;cursor:pointer;}
-    }
-  }
-  .marker{background-image:url(../images/device_ico_GY.png);
-    input{position:absolute;opacity:0;width:0;height:0;appearance:none;outline:none;box-shadow:none;vertical-align:middle;}
-  }
-  .check-label{display:flex;gap:5px;align-items:center;color:$text-muted;}
-  .symbol-legend{position:absolute;right:10px;top:55px;text-align:right;min-width:192px;z-index:z(legend);
-    &__title{position:relative;top:1px;display:flex;align-items:center; gap:5px;cursor:pointer;padding:5px 10px;border:1px solid $border;border-radius:$rad-8;background:var(--bg-panel-soft);color:var(--text-primary);
-      &::after{@include lucideIcon($icon :$chevron-right, $size:14px, $color:$text-muted);margin-left:auto;transition: transform .15s;}}
-    [open] &__title{color:#333;border-radius:$rad-8 $rad-8 0 0;background-color:#fff;
-      &::after{transform:rotate(90deg);}}
-    strong{flex-shrink:0;letter-spacing:.2em;}
-    &__body{overflow:hidden;background-color:#fff;border:1px solid $border;text-align:left;border-radius:0 0 $rad-8 $rad-8;    
-      & > ul{border-bottom:1px solid $border;}
-    }
-    &__status{@include flex;padding:$sp-4 $sp-10;
-      li{flex:1; @include flex($align:center);gap:$sp-6;padding-block:3px;}
-      .stat{@include shape(18px, 18px);border:2px solid #fff;box-shadow:0 2px 1px 0px rgba(0,0,0,.3); border-radius:50%;
-        &--normal {background-color:#10b803;}
-        &--fail {background-color:#ed0000;}
-        &--notuse {background-color:#a7a7a7;}
+    label {
+      &:not(:has(:checked)) {
+        color: $g50;
+      }
+      &:not(:has(:checked))::before {
+        filter: saturate(0.4) opacity(0.3);
       }
     }
-    &__list{padding:$sp-8 $sp-10;
-      label,i{display:flex;gap:$sp-6;font-size:12px;line-height:22px;@include fw(500);
-        &::before{@include shape(20px,20px);background-image:url(../images/device_ico_GR.png);background-size:45px;}
-      }
-      label{cursor:pointer;
-        input{@include blind;}
-        &:not(:has(:checked)){text-decoration: line-through;
-          &::before{filter: saturate(.4) opacity(.3);}
-        }
-      }
+    .VBS::before,
+    .VNS::before,
+    .VNI::before,
+    .VNO::before,
+    .RAS::before,
+    .DSB::before {
+      background-position-x: -25px;
     }
-    &__etc{@include flex;padding:$sp-4 $sp-10;
-      li{flex:1; @include flex($align:center);gap:$sp-6;padding-block:3px;}
+    .CDB::before,
+    .VNS::before {
+      background-position-y: -26px;
     }
-    // &:not(:has(.folding :checked)) .symbol-legend__body{max-height:0;}
+    .LDB::before,
+    .VNI::before {
+      background-position-y: -52px;
+    }
+    .TDB::before,
+    .VNO::before {
+      background-position-y: -78px;
+    }
+    .PDB::before,
+    .RAS::before {
+      background-position-y: -104px;
+    }
+    .ADD::before,
+    .DSB::before {
+      background-position-y: -130px;
+    }
   }
-
-  .BIS, .CDB, .LDB, .TDB, .PDB, .ADD{background-position-x:0;
-    &::before{background-position-x:0;}
+  .hz li {
+    @include flex-c($gap: $sp-8);
+    padding: 3px 0;
+    font-size: $fs-2xs;
   }
-  .VBS, .VNS, .VNI, .VNO, .RAS, .DSB{background-position-x:-33px;
-    &.selected,&:has(:checked){background-position-x:-36px;}
-    &::before{background-position-x:-25px;}
+}
+// 배경지도 선택(썸네일)
+.gm-mode {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 10;
+  display: flex;
+  gap: 5px;
+  button {
+    width: 46px;
+    padding: 25px 0 1px;
+    background: url(../images/map_type.png) 50% 0 no-repeat #fff;
+    outline: 1px solid $c-line2;
+    border-radius: 8px;
+    font-size: $fs-3xs;
+    line-height: 1;
+    color: $c-sub;
+    font-weight: 500;
+    box-sizing: content-box;
+    &.m2 {
+      background-position-y: -44px;
+    }
+    &.m3 {
+      background-position-y: -88px;
+    }
+    &.on,
+    &:hover {
+      color: $pri;
+      outline-color: $pri;
+    }
   }
-  .BIS, .VBS{background-position-y:0;
-    &.selected,&::before{background-position-y:0;}
-  }
-  .VNS, .CDB{background-position-y:-35px;
-    &.selected,&:has(:checked){background-position-y:-45px;}
-    &::before{background-position-y:-26px;}
-  }
-  .VNI, .LDB{background-position-y:-70px;
-    &.selected,&:has(:checked){background-position-y:-90px;}
-    &::before{background-position-y:-52px;}
-  }
-  .VNO, .TDB{background-position-y:-105px;
-    &.selected,&:has(:checked){background-position-y:-135px;}
-    &::before{background-position-y:-78px;}
-  }
-  .RAS, .PDB{background-position-y:-140px;
-    &.selected,&:has(:checked){background-position-y:-180px;}
-    &::before{background-position-y:-104px;}
-  }
-  .DSB, .ADD{background-position-y:-175px;
-    &.selected,&:has(:checked){background-position-y:-225px;}
-    &::before{background-position-y:-130px;}
+}
+.gm-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 10;
+  @include flex-col;
+  border: 1px solid $c-line2;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+  button {
+    width: 30px;
+    height: 30px;
+    font-size: $fs-m;
+    color: $c-body;
+    + button {
+      border-top: 1px solid $c-line2;
+    }
+    &:hover {
+      background: $g5;
+    }
   }
 }

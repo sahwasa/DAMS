@@ -1,0 +1,308 @@
+// 단말기통계 | 재난 예경보 통합관리시스템 화면 전용
+@use "../abstracts" as *;
+.hbar {
+  &.hv {
+    li {
+      grid-template-columns: 120px 1fr auto;
+    }
+    .v {
+      font-weight: 400;
+      color: $c-body;
+      white-space: nowrap;
+      b {
+        font-weight: 700;
+      }
+    }
+  }
+}
+.hbar-l {
+  padding: $sp-6 0;
+  li {
+    height: 36px;
+  }
+}
+.st-l {
+  .donut-wrap {
+    height: 190px;
+  }
+  .donut {
+    width: 170px;
+    height: 170px;
+  }
+}
+.lchart {
+  .br-dg {
+    fill: $dg;
+    opacity: 0.45;
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+  .ax-r {
+    text-anchor: start;
+  }
+}
+.lchart {
+  display: block;
+  width: 100%;
+  height: auto;
+  .gl {
+    stroke: $g20;
+  }
+  .ax {
+    font-size: $fs-3xs;
+    fill: $g60;
+  }
+  .ln {
+    fill: none;
+    stroke-width: 2;
+  }
+  .pt {
+    stroke: #fff;
+    stroke-width: 1.5;
+  }
+  .s-sc {
+    stroke: $sc;
+  }
+  .pt.s-sc {
+    fill: $sc;
+    stroke: #fff;
+  }
+  .s-dg {
+    stroke: $dg;
+  }
+  .pt.s-dg {
+    fill: $dg;
+    stroke: #fff;
+  }
+  .s-na {
+    stroke: $g50;
+  }
+  .pt.s-na {
+    fill: $g50;
+    stroke: #fff;
+  }
+}
+
+/* 산정기준: 검색영역 아래 한 번(모든 탭 공통) */
+.st-calc {
+  margin: 0 auto 0 0;
+}
+/* 차트 우선·페이지 스크롤(2026-11-11, 재난발령통계와 같은 방식) */
+.dm-cat {
+  position: relative;
+  height: 354px;
+}
+.dm-h {
+  padding: 34px $sp-4 0 0;
+  li {
+    height: 44px;
+    grid-template-columns: 100px 1fr auto;
+  }
+  .bar {
+    height: 18px;
+  }
+  .v {
+    font-weight: 400;
+    color: $c-body;
+    b {
+      font-weight: 700;
+    }
+  }
+}
+.dm-v {
+  &.vbar {
+    height: 230px;
+    margin: 22px 0 0;
+    gap: 30px;
+    padding: 0 $sp-24;
+  }
+  &.vbar {
+    > li {
+      max-width: 64px;
+    }
+    > li > em {
+      font-size: $fs-2xs;
+    }
+  }
+}
+.md-dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $sp-12;
+  flex: 1;
+  font-size: $fs-xs;
+  max-width: 420px;
+  li {
+    display: grid;
+    grid-template-columns: 12px 96px 50px 1fr;
+    align-items: center;
+    gap: $sp-6;
+    white-space: nowrap;
+    b {
+      font-weight: 600;
+      color: $c-title;
+      text-align: right;
+    }
+    em {
+      font-style: normal;
+      color: $c-sub;
+      font-size: $fs-2xs;
+      text-align: right;
+    }
+  }
+}
+.md-tr,
+.ds-tr {
+  position: relative;
+  height: 354px;
+}
+.ds-tr {
+  height: 354px;
+}
+.md-tr svg,
+.ds-tr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.md-tr .gl,
+.ds-tr .gl {
+  stroke: $g10;
+}
+.md-tr text,
+.ds-tr text {
+  font-size: $fs-3xs;
+  fill: $g60;
+}
+.md-tr polyline {
+  fill: none;
+  stroke-width: 2;
+}
+.md-tl {
+  position: absolute;
+  left: 40px;
+  right: 0;
+  top: 0;
+  flex-wrap: wrap;
+  gap: $sp-4 $sp-12;
+  font-size: $fs-2xs;
+  i {
+    width: 14px !important;
+    height: 3px !important;
+    border-radius: 2px;
+  }
+}
+.ds-tr {
+  polyline {
+    fill: none;
+    stroke: $sc;
+    stroke-width: 2;
+  }
+  rect {
+    fill: $dg;
+    opacity: 0.45;
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+#tabStatus > .tbl-acc {
+  margin-top: $sp-16;
+}
+#tabType {
+  > .dv-tbls {
+    margin-top: $sp-16;
+    align-items: start;
+  }
+  > .dv-tbls > .tbl-acc {
+    margin-top: 0;
+  }
+}
+@include pc {
+  #tabRegion > .st-lr > .card > .card-b {
+    max-height: calc(100vh - 449px);
+    overflow: auto;
+  }
+}
+/* 전국 시군구별처럼 지역이 많으면 차트 카드 안 스크롤(2026-12-01) */
+
+/* 시군구별: 시도 묶음 행(시도 소계) + 시군구 행 들여쓰기 */
+.grid {
+  tbody {
+    tr {
+      &.grp td.t-r {
+        text-align: right;
+      }
+      &.sgc {
+        td {
+          &:first-child {
+            padding-left: $sp-24;
+          }
+          &:first-child::before {
+            content: "└ ";
+            color: $g50;
+          }
+        }
+      }
+    }
+  }
+}
+/* 지역별: 오른쪽 표 영역을 차트 카드 높이에 맞추고 안에서 스크롤(헤더 고정), (시도·시군구 × 매체구분 접속률 히트맵은 2026-11-12 사용자 결정으로 삭제) */
+@include pc {
+  #tabRegion > .col-lr {
+    align-items: stretch;
+  }
+  .rg-right {
+    position: relative;
+    min-width: 0;
+    > #rgTbl {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 48px;
+      bottom: 0;
+      @include flex-col;
+    }
+    .grid-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+    }
+    .rg-lgd2 {
+      flex: 0 0 auto;
+    }
+  }
+}
+/* 매체별: 태블릿·모바일은 차트1 → 표1 → 차트2 → 표2 순(2026-12-01) */
+@include tablet-down {
+  html {
+    &:not(.pc-pop) {
+      #tabType {
+        &:not([hidden]) {
+          @include flex-col;
+          gap: $sp-16;
+        }
+        > .col-lr {
+          display: contents;
+        }
+        > .col-lr > * {
+          margin: 0;
+        }
+        > .col-lr:first-child > :first-child {
+          order: 1;
+        }
+        > .dv-tbls > :first-child {
+          order: 2;
+        }
+        > .col-lr:first-child > :last-child {
+          order: 3;
+        }
+        > .dv-tbls > :last-child {
+          order: 4;
+        }
+      }
+    }
+  }
+}

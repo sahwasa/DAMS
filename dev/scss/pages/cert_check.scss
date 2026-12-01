@@ -1,0 +1,80 @@
+// 연계확인서 점검실행 | 재난 예경보 통합관리시스템 화면 전용
+@use "../abstracts" as *;
+.doc-wrap {
+  padding: $sp-24;
+  background: #eef1f6;
+  border: 1px solid $g30;
+  border-radius: 4px;
+}
+.doc {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: $sp-32 $sp-40;
+  background: #fff;
+  border: 1px solid $g40;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  h2 {
+    text-align: center;
+    font-size: $fs-3xl;
+    letter-spacing: 12px;
+    color: $c-title;
+  }
+  .doc-sub {
+    text-align: center;
+    @include txt-sub;
+    margin: $sp-4 0 $sp-20;
+  }
+  .tbl {
+    font-size: $fs-xs;
+  }
+  .sub-head {
+    margin-top: $sp-20;
+  }
+}
+/* 새 창(1280×860)에서 창 전체 스크롤 없이 탭 목록·서식만 스크롤 */
+@include tablet-up {
+  html,
+  body.win-body {
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+  .wrap {
+    &.win {
+      height: 100vh !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column;
+      overflow: hidden !important;
+    }
+    &.win > .work {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      display: flex !important;
+      flex-direction: column;
+      overflow: hidden !important;
+    }
+  }
+  #tabArea:not([hidden]),
+  #docSec:not([hidden]) {
+    flex: 1 1 auto;
+    min-height: 0;
+    @include flex-col;
+  }
+  #tabArea {
+    > div:not([hidden]) {
+      flex: 1 1 auto;
+      min-height: 0;
+      @include flex-col;
+    }
+    .grid-wrap {
+      flex: 1 1 auto;
+      min-height: 90px;
+      overflow: auto !important;
+    }
+  }
+  #docSec .doc-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+}

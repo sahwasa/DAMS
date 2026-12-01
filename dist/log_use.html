@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사용이력 | 재난 예경보 통합관리시스템</title>
+<link rel="icon" href="images/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="font/pretendard-gov/pretendardvariable-gov.css">
+<link rel="stylesheet" href="font/remixicon/remixicon.css">
+<link rel="stylesheet" href="css/main.css">
+
+</head>
+
+
+<body>
+<div class="skip"><a href="#content">본문 바로가기</a><a href="#gnbMenu">주메뉴 바로가기</a><a href="#lnbMenu">서브메뉴 바로가기</a></div>
+<div class="wrap">
+  <!-- GNB -->
+  <!-- GNB: 현재 1Depth .on은 common.js markOn()이 파일명으로 표시 -->
+  <header class="gnb">
+    <h1 class="logo"><a href="gis.html" class="flex" title="메인(GIS상황판)으로 이동"><img src="images/gov_logo_w.png" alt="정부 상징" class="gov-logo">재난 예경보 통합관리시스템</a></h1>
+    <ul class="menu" id="gnbMenu" tabindex="-1">
+      <li><a href="gis.html">GIS상황판</a></li>
+      <li><a href="warn_monitor.html">재난 예경보 현황</a></li>
+      <li><a href="plat_org.html">통합플랫폼관리</a></li>
+      <li><a href="stat_event.html">통계</a></li>
+      <li><a href="guide_manual.html">이용안내</a></li>
+      <li><a href="sys_user.html">시스템관리</a></li>
+      <li><a href="log_sms.html">시스템 이력</a></li>
+    </ul>
+    <div class="util">
+      <div class="sess" title="세션 남은시간"><b>59:10</b><button type="button" data-sess>시간연장</button></div>
+      <a href="#pop-com_myinfo" class="user" onclick="openPop('com_myinfo',540);return false;">홍길동 님<em>(재난정보통신과)</em><i class="ri-user-3-line"></i></a>
+      <a href="index.html" class="ico" title="전체메뉴" data-layer="all"><i class="ri-menu-line"></i></a>
+      <a href="log_dsblty.html" class="ico" title="알림" data-layer="noti"><i class="ri-notification-3-line"></i><span class="badge"></span></a>
+      <a href="login.html" class="ico" title="로그아웃" data-logout><i class="ri-logout-box-r-line"></i></a>
+      <div class="fsz" title="글자크기"><span>글자크기</span><button type="button" data-fsz="down" title="작게">−</button><span class="fsz-v">100%</span><button type="button" data-fsz="up" title="크게">+</button></div>
+      <a title="연계확인서 발급(새 창)" href="cert_request.html" onclick="return !window.open(this.href,'damsCert','width=1280,height=860');" class="btn s btn-pri-o">연계확인서 발급<i class="ri-external-link-line" aria-hidden="true"></i></a>
+    </div>
+  </header>
+
+
+  <div class="body">
+    <!-- LNB -->
+    <!-- LNB 시스템 이력: 현재 메뉴 .on은 common.js markOn()이 표시 -->
+    <nav class="lnb">
+      <div class="lnb-tab"><button type="button" class="on" data-lnb="menu">메뉴</button><button type="button" data-lnb="fav">즐겨찾기</button><button type="button" data-lnb="recent">최근접속</button></div>
+      <div class="lnb-tit">시스템 이력</div>
+      <div class="lnb-menu" id="lnbMenu" tabindex="-1">
+        <ul class="d2">
+          <li><a href="log_sms.html">문자전송이력</a></li>
+          <li><a href="log_access.html">접속이력</a></li>
+          <li><a href="log_use.html">사용이력</a></li>
+          <li><a href="log_job.html">작업이력</a></li>
+          <li><a href="log_dsblty.html">장애이력</a></li>
+          <li><a href="log_syslog.html">시스템 로그</a></li>
+          <li><a href="log_data.html">데이터송수신이력</a></li>
+          <li><a href="log_privacy.html">개인정보 접근이력</a></li>
+        </ul>
+      </div>
+      <button type="button" class="lnb-fold" data-fold title="메뉴 접기/펼치기"><i class="ri-arrow-left-s-line"></i></button>
+    </nav>
+
+
+    <!-- MAIN -->
+    <div class="main">
+      <main class="work" id="content" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <h2 class="tit">사용이력<button type="button" class="star" title="즐겨찾기" data-star><i class="ri-star-line"></i></button></h2>
+            <ul class="bread"><li><a href="gis.html" title="홈"><i class="ri-home-4-line home"></i></a></li><li><a href="log_sms.html">시스템 이력</a></li><li><a href="log_use.html">사용이력</a></li></ul>
+          </div>
+        </div>
+
+        <!-- ===== 업무영역 (화면별 교체) ===== -->
+        <!-- 사용이력 (2026-12-01 시스템 사용이력을 접속이력·사용이력 메뉴로 분리) -->
+      <form class="sch-box one" id="useForm">
+        <div class="rows">
+          <div class="it c2"><span class="lb req">기간</span>
+            <div class="range"><span class="inp-ico inp-date"><input type="date" class="inp" id="useFr" name="useFr" value="2026-09-30" title="시작일" required data-label="기간 시작일"></span><span>~</span><span class="inp-ico inp-date"><input type="date" class="inp" id="useTo" name="useTo" value="2026-10-30" title="종료일" required data-label="기간 종료일"></span></div>
+          </div>
+          <div class="it"><label for="useSe">구분</label><select class="sel" id="useSe" name="useSe" data-f="4"><option value="">전체</option><option>조회</option><option>등록</option><option>수정</option><option>삭제</option><option>다운로드</option></select></div>
+          <div class="it"><label for="useWrd">검색어</label>
+            <div class="flex"><select class="sel" id="useType" name="searchType" title="검색 유형"><option value="2,3">전체</option><option value="2">접속 ID</option><option value="2">사용자명</option><option value="3">메뉴명</option></select><input class="inp" id="useWrd" name="srchWrd" maxlength="100" placeholder="검색어 입력" title="검색어" data-f="2"></div></div>
+        </div>
+        <div class="ctrl">
+          <button type="reset" class="btn btn-rst"><i class="ri-refresh-line"></i>초기화</button>
+          <button type="submit" class="btn btn-sch"><i class="ri-search-line"></i>검색</button>
+        </div>
+      </form>
+      <div class="sub-head">
+        <h3>사용이력 목록</h3><span class="cnt">전체<b id="useCnt">1,284</b>건</span>
+        <div class="grid-top">
+          <select class="sel" id="useSize" name="pageSize" title="목록노출건수"><option value="15">15개</option><option value="30">30개</option><option value="50">50개</option><option value="100">100개</option></select>
+          <button type="button" class="btn s btn-line" onclick="applySize('use')">적용</button>
+        </div>
+      </div>
+      <div class="grid-wrap">
+        <table class="grid">
+          <caption class="blind">사용이력 목록</caption>
+          <colgroup><col class="u-w80px"><col class="u-w170px"><col class="u-w180px"><col class="u-w280px"><col class="u-w100px"><col></colgroup>
+          <thead><tr><th>번호</th><th class="sort desc">일시</th><th class="sort">사용자</th><th class="sort">메뉴</th><th class="sort">구분</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>1,284</td><td>2026-10-30 14:22:05</td><td class="t-l">admin(홍*동)</td><td class="t-l">시스템관리 &gt; 사용자관리</td><td><span class="badge in">조회</span></td><td class="t-l">사용자 상세 조회(mois_dr02)</td></tr>
+            <tr><td>1,283</td><td>2026-10-30 14:18:40</td><td class="t-l">admin(홍*동)</td><td class="t-l">시스템관리 &gt; 사용자관리</td><td><span class="badge wn">수정</span></td><td class="t-l">사용자 권한 변경(mois_dr02 : 사용자 → 운영자)</td></tr>
+            <tr><td>1,282</td><td>2026-10-30 14:10:41</td><td class="t-l">admin(홍*동)</td><td class="t-l">시스템관리 &gt; 사용자관리</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
+            <tr><td>1,281</td><td>2026-10-30 11:52:19</td><td class="t-l">mois_sit01(이*황)</td><td class="t-l">통계 &gt; 재난발령통계</td><td><span class="badge sc">다운로드</span></td><td class="t-l">재난별 통계 엑셀 다운로드</td></tr>
+            <tr><td>1,280</td><td>2026-10-30 11:47:03</td><td class="t-l">mois_sit01(이*황)</td><td class="t-l">통합플랫폼관리 &gt; 계정관리</td><td><span class="badge pri">등록</span></td><td class="t-l">연계 계정 등록(울산광역시)</td></tr>
+            <tr><td>1,279</td><td>2026-10-30 11:40:26</td><td class="t-l">mois_sit01(이*황)</td><td class="t-l">재난 예경보 현황 &gt; 재난발령현황</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
+            <tr><td>1,278</td><td>2026-10-30 10:05:12</td><td class="t-l">mois_opr01(박*영)</td><td class="t-l">시스템 이력 &gt; 작업이력</td><td><span class="badge pri">등록</span></td><td class="t-l">작업이력 등록(정기점검)</td></tr>
+            <tr><td>1,277</td><td>2026-10-30 09:20:17</td><td class="t-l">mois_opr01(박*영)</td><td class="t-l">시스템 이력 &gt; 장애이력</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
+            <tr><td>1,276</td><td>2026-10-30 09:15:30</td><td class="t-l">mois_opr01(박*영)</td><td class="t-l">시스템관리 &gt; 시스템 자원 모니터링</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
+            <tr><td>1,275</td><td>2026-10-29 17:40:02</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">재난 예경보 현황 &gt; 재난발령현황</td><td><span class="badge sc">다운로드</span></td><td class="t-l">CAP파일 다운로드(울산광역시 동구 강풍주의보)</td></tr>
+            <tr><td>1,274</td><td>2026-10-29 17:12:48</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">이용안내 &gt; 공지사항</td><td><span class="badge dg">삭제</span></td><td class="t-l">공지사항 삭제(시스템 점검 안내)</td></tr>
+            <tr><td>1,273</td><td>2026-10-29 16:58:31</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">통합플랫폼관리 &gt; 연계기관현황</td><td><span class="badge wn">수정</span></td><td class="t-l">연계기관 수정(충청북도 청주시)</td></tr>
+            <tr><td>1,272</td><td>2026-10-29 16:42:05</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">GIS상황판</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
+            <tr><td>1,271</td><td>2026-10-29 16:40:31</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">통합플랫폼관리 &gt; 단말기현황</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
+            <tr><td>1,270</td><td>2026-10-29 16:40:20</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">통계 &gt; 단말기통계</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
+            <tr class="nodata" hidden><td colspan="6">검색된 결과가 없습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="paging" id="usePg" data-total="86" data-page="1"></div>
+        <!-- ===== 업무영역 끝 ===== -->
+      </main>
+    </div>
+  </div>
+<footer class="ft">
+  <p class="copy">&copy; Ministry of the Interior and Safety. All rights reserved.</p>
+  <span class="desk">SERVICE DESK : 000-0000-0000</span>
+  <a href="privacy.html" class="pp">개인정보처리방침</a>
+  <button type="button" class="btn s btn-line ft-go" onclick="goBoardSystem()">재해문자전광판 시스템 이동<i class="ri-arrow-right-s-line"></i></button>
+</footer>
+
+</div>
+<!-- 모든 프레임 화면 공통 팝업(GNB 내정보 등) -->
+<!-- com_myinfo (화면정의서 UI-DA01-004) 내정보 (팝업: openPop으로 dialog에 띄움) -->
+<template id="pop-com_myinfo" data-w="540">
+<div class="pop w540" role="dialog" aria-modal="true" aria-labelledby="popTit">
+  <div class="pop-head"><h2 id="popTit">내정보</h2><button type="button" class="close" title="닫기" onclick="closePop()"><i class="ri-close-line"></i></button></div>
+  <div class="pop-body">
+    <table class="tbl">
+      <caption class="blind">내정보</caption>
+      <colgroup><col class="u-w130px"><col></colgroup>
+      <tbody>
+        <tr><th>사용자 ID</th><td>hong.gd</td></tr>
+        <tr><th>사용자명</th><td>홍길동</td></tr>
+        <tr><th>소속기관</th><td>행정안전부</td></tr>
+        <tr><th>부서 / 직급</th><td>재난정보통신과 / 주무관</td></tr>
+        <tr><th>권한</th><td><span class="badge pri">운영자</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pop-foot">
+    <button type="button" class="btn btn-crud" onclick="closePop()">닫기</button>
+  </div>
+</div>
+</template>
+
+<!-- com_msg (화면정의서 UI-DA01-005) 메시지창 샘플 (팝업: openPop으로 dialog에 띄움) -->
+<template id="pop-com_msg" data-w="540">
+<div class="pop w540" role="dialog" aria-modal="true" aria-labelledby="popTit">
+  <div class="pop-head"><h2 id="popTit">메시지창 샘플</h2><button type="button" class="close" title="닫기" onclick="closePop()"><i class="ri-close-line"></i></button></div>
+  <div class="pop-body">
+    <div class="help-box"><i class="ri-information-line"></i><span>공통 메시지창(폭 360) 유형입니다. 버튼을 누르면 해당 메시지창이 열립니다. 질의형은 [취소][확인], 데이터 손실이 있는 확인창은 <b>[취소]</b>가 기본 포커스입니다.</span></div>
+    <div class="grid-wrap">
+      <table class="grid">
+        <caption class="blind">메시지창 유형</caption>
+        <colgroup><col class="u-w90px"><col><col class="u-w110px"></colgroup>
+        <thead><tr><th>구분</th><th>사용 예</th><th>미리보기</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge in">안내</span></td><td class="t-l">처리 결과·일반 안내</td><td><button type="button" class="btn s btn-line" onclick="alertMsg('조회 조건에 해당하는 데이터가 없습니다.',{ico:'in'})">alert 안내</button></td></tr>
+          <tr><td><span class="badge wn">경고</span></td><td class="t-l">필수값 누락·입력 오류</td><td><button type="button" class="btn s btn-line" onclick="alertMsg('발령일 기간은(는) 필수 입력 항목입니다.',{ico:'wn'})">alert 경고</button></td></tr>
+          <tr><td><span class="badge dg">오류</span></td><td class="t-l">시스템 오류(코드·상세)</td><td><button type="button" class="btn s btn-line" onclick="errSample()">alert 오류</button></td></tr>
+          <tr><td><span class="badge sc">완료</span></td><td class="t-l">저장·발급 완료</td><td><button type="button" class="btn s btn-line" onclick="alertMsg('저장이 완료되었습니다.',{ico:'sc'})">alert 완료</button></td></tr>
+          <tr><td><span class="badge pri">질의</span></td><td class="t-l">저장·등록 확인</td><td><button type="button" class="btn s btn-line" onclick="confirmMsg('입력한 내용을 저장하시겠습니까?',function(){alertMsg('저장이 완료되었습니다.',{ico:'sc'})})">confirm</button></td></tr>
+          <tr><td><span class="badge dg">질의(위험)</span></td><td class="t-l">삭제 등 데이터 손실</td><td><button type="button" class="btn s btn-line" onclick="confirmMsg('삭제된 데이터는 복구할 수 없습니다.\n선택한 항목을 삭제하시겠습니까?',function(){alertMsg('삭제가 완료되었습니다.',{ico:'sc'})},{ico:'wn',danger:true})">confirm 위험</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="pop-foot"><button type="button" class="btn btn-crud" onclick="closePop()">닫기</button></div>
+</div>
+</template>
+
+
+<script src="js/common.js"></script>
+
+<script src="js/pop/com_myinfo.js"></script>
+<script src="js/pop/com_msg.js"></script>
+
+<script src="js/pages/log_use.js"></script>
+</body>
+</html>

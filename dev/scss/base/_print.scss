@@ -1,0 +1,50 @@
+@use "../abstracts" as *;
+/* ---------- 23. 인쇄(보고서 인쇄 SFR-02) ---------- */
+@media print {
+  body {
+    min-width: 0 !important;
+    background: #fff;
+  }
+  .gnb,
+  .lnb,
+  .lnb-fold,
+  .status,
+  .ft,
+  .sch-box,
+  .page-head,
+  .grid-top,
+  .paging,
+  .page-head .btns,
+  .page-head .star,
+  .page-head .pg-ico,
+  .bread,
+  .pop-dim,
+  .m-ham {
+    display: none !important;
+  }
+  .wrap,
+  .body,
+  .main,
+  .work {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+  }
+  .work[data-print-title]:not([data-print-title=""])::before {
+    content: attr(data-print-title);
+    display: block;
+    margin-bottom: $sp-12;
+    font-size: $fs-xl;
+    @include txt-strong;
+  }
+  .grid-wrap {
+    overflow: visible !important;
+  }
+  .grid {
+    min-width: 0 !important;
+  }
+}

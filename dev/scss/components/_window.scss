@@ -1,0 +1,200 @@
+@use "../abstracts" as *;
+/* ---------- 15. Popup (iframe) / New window ---------- */
+.pop-dim {
+  iframe {
+    display: block;
+    border: 0;
+    border-radius: $r;
+    background: #fff;
+    box-shadow: $sh;
+    max-height: 90vh;
+  }
+  &.msg-dim {
+    z-index: 200;
+  }
+}
+.pop.err-pop {
+  width: 420px;
+}
+.err-pop {
+  .pop-body {
+    padding: 0 $sp-20;
+    min-height: 0;
+  }
+  .er {
+    display: flex;
+    gap: $sp-10;
+    margin-top: $sp-10;
+    &:first-child {
+      margin-top: $sp-16;
+      padding-top: $sp-16;
+      border-top: 1px solid $c-line2;
+    }
+    > b {
+      flex: 0 0 66px;
+      height: 30px;
+      @include flex-c($jc: center);
+      background: $g10;
+      border-radius: $r-s;
+      font-size: $fs-xs;
+      font-weight: 600;
+      color: $c-title;
+    }
+    > div {
+      @include flex-fill;
+      padding: $sp-6 $sp-10;
+      border: 1px solid $c-line;
+      font-size: $fs-xs;
+      color: $c-title;
+      white-space: pre-line;
+    }
+    .ro {
+      background: $g20;
+      color: $c-sub;
+    }
+    .txt {
+      min-height: 56px;
+    }
+  }
+  .er-more {
+    margin: $sp-6 0 0 76px;
+    font-size: $fs-2xs;
+    color: $pri;
+  }
+  .er-det {
+    margin: $sp-6 0 0 76px;
+    padding: $sp-6 $sp-10;
+    height: 96px;
+    overflow: auto;
+    border: 1px solid $c-line;
+    font-size: $fs-2xs;
+    white-space: pre-wrap;
+  }
+  .er-ft {
+    display: flex;
+    justify-content: center;
+    margin-top: $sp-16;
+    padding: $sp-16 0 $sp-20;
+    border-top: 1px solid $c-line2;
+  }
+}
+.ld-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  @include flex-c($jc: center);
+  background: rgba(160, 160, 160, 0.45)
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.12) 0 22px, transparent 22px 44px);
+}
+.ld-box {
+  width: 240px;
+  padding: $sp-24 $sp-16 $sp-20;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: $sh;
+  text-align: center;
+  font-size: $fs-xs;
+  color: $c-title;
+}
+.ld-bar {
+  position: relative;
+  height: 8px;
+  margin-top: $sp-14;
+  border-radius: 4px;
+  background: $g20;
+  overflow: hidden;
+  &::after {
+    content: "";
+    @include abs-fill;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #4fd1e8, #7b6cf6, $pri, #7b6cf6, #4fd1e8);
+    background-size: 200% 100%;
+    animation: ldbar 1.2s linear infinite;
+  }
+}
+@keyframes ldbar {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+.ld-page {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  @include flex-col;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: $sec repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 0 18px, transparent 18px 36px);
+  color: #fff;
+  .ld-logo {
+    @include flex-c($gap: $sp-10);
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 48px;
+    img {
+      height: 44px;
+    }
+  }
+  p {
+    font-size: $fs-s;
+  }
+  .ld-bar {
+    width: 180px;
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+body.pop-only {
+  min-width: 0;
+  height: auto;
+  padding: $sp-20;
+  display: flex;
+  justify-content: center;
+}
+.in-frame {
+  &,
+  body.pop-only {
+    height: 100%;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+  .pop:not(.msg) {
+    max-height: 100vh;
+    box-shadow: none;
+    border-radius: 0;
+    width: 100% !important;
+  }
+}
+.wrap.win {
+  min-width: 0;
+}
+body.win-body {
+  min-width: 1260px;
+}
+.win-head {
+  @include flex-c($gap: $sp-10);
+  height: 50px;
+  padding: 0 $sp-16 0 $sp-20;
+  flex: 0 0 50px;
+  background: $sec;
+  color: #fff;
+  h1 {
+    font-size: $fs-t2;
+    font-weight: 700;
+  }
+  .sub {
+    font-size: $fs-xs;
+    opacity: 0.75;
+  }
+  .close {
+    margin-left: auto;
+    width: 30px;
+    height: 30px;
+    color: #fff;
+    font-size: $fs-2xl;
+  }
+}

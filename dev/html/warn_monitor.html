@@ -1,0 +1,72 @@
+@@include('../inc/top.html',{"title": "연계현황 모니터링 | 재난 예경보 통합관리시스템", "css": "warn_monitor"})
+
+<body>
+<div class="skip"><a href="#content">본문 바로가기</a><a href="#gnbMenu">주메뉴 바로가기</a><a href="#lnbMenu">서브메뉴 바로가기</a></div>
+<div class="wrap">
+  <!-- GNB -->
+  @@include('../inc/header.html')
+
+  <div class="body">
+    <!-- LNB -->
+    @@include('../inc/lnb-warn.html')
+
+    <!-- MAIN -->
+    <div class="main">
+      <main class="work" id="content" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <h2 class="tit">연계현황 모니터링<button type="button" class="star" title="즐겨찾기" data-star><i class="ri-star-line"></i></button></h2>
+            @@include('../inc/breadcrumb.html',{"d1": "재난 예경보 현황", "d1h": "warn_monitor.html", "d2": "연계현황 모니터링", "d2h": "warn_monitor.html"})
+          </div>
+        </div>
+
+        <!-- ===== 업무영역 (화면별 교체) ===== -->
+        <div class="btns" id="headBtns">
+          <span class="upd"><i class="ri-refresh-line"></i>마지막 갱신 <b id="lastUpdateTime">2026-10-30 15:20:30</b></span>
+          <label class="tgl" title="30초 주기 자동갱신"><input type="checkbox" id="autoRefresh" checked onchange="setAuto(this.checked)"><span>자동갱신(30초)</span></label>
+          <button type="button" class="btn btn-line" data-tip="연계기관 연결상태: 30초마다 확인 / 단말기 상태정보: 1시간 1회 수신 / 단말기 제원정보: 1일 1회 수신 / 금일 재난정보·발령 건수: 매일 0시 초기화"><i class="ri-question-line"></i>수신 주기</button>
+          <button type="button" class="btn btn-line" onclick="refreshDashboard()"><i class="ri-refresh-line"></i>새로고침</button>
+        </div>
+
+        <!-- ① 종합 상태: 한 줄 요약(이상 항목은 색으로 강조) -->
+        <div class="mon-kpi" id="monKpi"></div>
+
+        <div class="mon-main">
+          <!-- ② 재난정보 연계현황: 연계로 받는 재난정보 데이터(NDMS 직접 수신 대신 우회 수신 예정, 2026-12-01) 종류별 최종 수신·상태(데이터셋 연계 현황표 기준, 2026-12-01) -->
+          <section class="mon-box">
+            <div class="sub-head mt0"><h3>재난정보 연계현황</h3>
+              <div class="btns"><button type="button" class="btn s btn-line" onclick="location.href='log_data.html'"><i class="ri-external-link-line"></i>송수신이력</button></div>
+            </div>
+            <ul class="mon-orgs mon-ndms" id="monNdms"></ul>
+            <p class="mon-sum" id="ndmsSum"></p>
+          </section>
+          <!-- ③ 연계기관 현황: 계정관리 등록 기관 세션(정상/끊김)·금일 발령 + 단말기 상태정보(1시간 1회)·제원정보(1일 1회) 통합 -->
+          <section class="mon-box">
+            <div class="sub-head mt0"><h3>연계기관 현황</h3><span class="cnt" id="termCnt"></span>
+              <div class="btns"><button type="button" class="btn s btn-line" onclick="location.href='plat_account.html'"><i class="ri-external-link-line"></i>계정관리</button><button type="button" class="btn s btn-line" onclick="location.href='plat_device.html'"><i class="ri-external-link-line"></i>단말기현황</button></div></div>
+            <div class="grid-wrap"><table class="grid fix-head" id="rcvTerminal"><caption class="blind">연계기관 현황(연계기관 직제순)</caption>
+              <colgroup><col><col class="u-w48px"><col class="u-w46px"><col class="u-w112px"><col class="u-w42px"><col class="u-w34px"><col class="u-w112px"><col class="u-w46px"><col class="u-w62px"></colgroup>
+              <thead><tr><th>연계기관</th><th>연결<br>상태</th><th>금일<br>발령</th><th>상태정보 <br>최종 수신</th><th>연결</th><th>끊김</th><th>제원정보 <br>최종 수신</th><th>수신 <br>단말기</th><th>전일대비 <br>증감</th></tr></thead><tbody></tbody>
+              <tfoot><tr class="sum"><td>합계</td><td id="sumSes"></td><td id="sumIss"></td><td></td><td class="t-r" id="sumCon"></td><td class="t-r" id="sumBad"></td><td></td><td class="t-r" id="sumRcv"></td><td></td></tr></tfoot></table></div>
+          </section>
+          <!-- ④ 금일 수신 현황(맨 오른쪽): 재난정보·발령정보 수신을 시간순 하나의 목록으로(탭 필터) -->
+          <section class="mon-box">
+            <div class="sub-head mt0"><h3>금일 수신 현황</h3><span class="cnt" id="feedCnt"></span></div>
+            <ul class="mon-pills" id="feedTab"><li class="on"><button type="button" onclick="feedTab(this,'')">전체</button></li><li><button type="button" onclick="feedTab(this,'occur')">재난정보</button></li><li><button type="button" onclick="feedTab(this,'issue')">발령정보</button></li></ul>
+            <ul class="mon-feed" id="monFeed"></ul>
+          </section>
+        </div>
+        <!-- ===== 업무영역 끝 ===== -->
+      </main>
+    </div>
+  </div>
+@@include('../inc/footer.html')
+</div>
+@@include('../inc/pop-common.html')
+@@include('../inc/script.html')
+@@include('../inc/script-common.html')
+<script src="js/scn-data.js"></script>
+<script src="js/pages/warn_monitor.data.js"></script>
+<script src="js/pages/warn_monitor.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+@use "../abstracts" as *;
+/* ---------- 통계 화면 공통(재난발령통계·단말기통계, 2026-11-11): 조회조건 알약·차트 이미지 버튼·표 아코디언·차트 안 범례·도넛 ---------- */
+/* 통계: 왼쪽 차트 + 오른쪽 표, 표 아래 안내, 표/히트맵 전환, PC 고정 높이 스크롤 */
+.st-lr {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: start;
+}
+.st-l {
+  @include flex-col;
+  gap: $sp-16;
+  min-width: 0;
+}
+.st-lr .sub-head h3 {
+  white-space: nowrap;
+}
+.st-note {
+  display: flex;
+  gap: $sp-4;
+  margin-top: $sp-8;
+  @include txt-sub;
+  line-height: 1.5;
+  i {
+    color: $pri;
+  }
+  b {
+    color: $c-body;
+  }
+}
+.rg-sw {
+  display: inline-flex;
+  gap: $sp-4;
+  margin: 0;
+  li {
+    button {
+      @include flex-c;
+      height: 32px;
+      padding: 0 $sp-14;
+      border-radius: 6px;
+      font-size: $fs-s;
+      font-weight: 500;
+      color: $c-sub;
+      background: transparent;
+      white-space: nowrap;
+      &:hover {
+        color: $pri;
+        background: #f5f6fe;
+      }
+    }
+    &.on button {
+      background: #eceffd;
+      @include txt-pri(700);
+    }
+  }
+}
+.rg-lgd2 {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: $sp-6;
+  .legend {
+    margin: 0;
+  }
+}
+@include pc {
+  .st-fit {
+    height: var(--h);
+    overflow: auto;
+  }
+}
+.st-disp {
+  @include flex-c($jc: flex-end, $gap: $sp-8);
+  margin: -6px 0 10px;
+  flex-wrap: wrap;
+  .lb {
+    font-size: $fs-s;
+    @include txt-strong;
+    white-space: nowrap;
+  }
+  .sel {
+    min-width: 100px;
+  }
+}
+/* 표출방식(검색영역 밖, 2026-12-01): 기간 단위·지역 단위 */
+@include tablet-down {
+  html:not(.pc-pop) .st-disp .st-calc {
+    flex-basis: 100%;
+    order: -1;
+  }
+}
+.st-cond {
+  flex: 0 0 auto;
+  margin-left: $sp-8;
+  padding: 0 $sp-8;
+  height: 20px;
+  line-height: 20px;
+  border-radius: 10px;
+  background: #eceffd;
+  color: $pri;
+  font-size: $fs-2xs;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.card-h {
+  white-space: nowrap;
+  .img-dn {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+  .btns ~ .img-dn {
+    margin-left: $sp-6;
+  }
+  .btns[role="group"] {
+    gap: $sp-2;
+    .btn.ico i {
+      font-size: $fs-b;
+    }
+  }
+}
+.tbl-acc {
+  margin-top: $sp-16;
+  border: 1px solid $frame-bd;
+  border-radius: 4px;
+  background: #fff;
+  > .sub-head {
+    margin: 0 !important;
+    padding: $sp-8 $sp-12 $sp-8 $sp-8;
+    background: $sch-bg;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  > .sub-head:hover {
+    background: #eef1fd;
+  }
+  &.open > .sub-head {
+    border-bottom: 1px solid $frame-bd;
+    border-radius: 4px 4px 0 0;
+  }
+  > .grid-wrap {
+    border-top: 0;
+    margin: 0;
+  }
+}
+.acc-ico {
+  font-size: $fs-xl;
+  color: $pri;
+  transition: transform 0.15s;
+}
+.tbl-acc.open .acc-ico {
+  transform: rotate(90deg);
+}
+.acc-lb {
+  margin-right: $sp-8;
+  font-size: $fs-xs;
+  @include txt-pri;
+}
+.ev-d {
+  @include flex-c($gap: $sp-20);
+  height: 100%;
+  .donut {
+    flex: 0 0 180px;
+    width: 180px;
+    height: 180px;
+    &::after {
+      inset: 34px;
+    }
+    b {
+      font-size: 26px;
+    }
+    small {
+      @include txt-sub($fs-3xs);
+    }
+  }
+}
+.ev-lg {
+  position: absolute;
+  right: 0;
+  top: -2px;
+  z-index: 1;
+  font-size: $fs-2xs;
+}
+@include mobile {
+  html {
+    &:not(.pc-pop) {
+      .card-h {
+        flex-wrap: wrap;
+        row-gap: $sp-6;
+        height: auto !important;
+        white-space: normal;
+        .btns {
+          flex-wrap: wrap;
+        }
+      }
+      .tbl-acc {
+        > .sub-head {
+          flex-wrap: wrap;
+          row-gap: $sp-6;
+        }
+        .f-msg {
+          flex-basis: 100%;
+          margin-left: 0 !important;
+        }
+      }
+    }
+  }
+}
+@include mobile {
+  html {
+    &:not(.pc-pop) {
+      .card-h {
+        padding-top: $sp-8;
+        padding-bottom: $sp-8;
+      }
+      .tbl-acc > .sub-head .grid-top {
+        width: auto;
+        flex-wrap: nowrap;
+      }
+    }
+  }
+}
+@include mobile {
+  html:not(.pc-pop) .tbl-acc .f-msg {
+    order: 9;
+  }
+}
+@media (max-width: 480px) {
+  html {
+    &:not(.pc-pop) {
+      .tbl-acc .acc-lb {
+        display: none;
+      }
+      .card-h {
+        .st-cond {
+          order: 9;
+        }
+        &:has(.st-cond)::after {
+          content: "";
+          order: 8;
+          flex-basis: 100%;
+          height: 0;
+        }
+        > .sub {
+          display: none;
+        }
+      }
+    }
+  }
+}

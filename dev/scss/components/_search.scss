@@ -1,0 +1,133 @@
+@use "../abstracts" as *;
+/* ---------- 7. Search box ---------- */
+/* 검색영역(UI 표준정의서 5.2, 2026-11-19): 1줄 4칸 격자 — 검색조건명·컴포넌트 왼쪽 열 맞춤, 정보 흐름 Z, 긴 항목(기간·선택상자 2개)은 2칸(.c2), 홀수면 마지막 칸 비움, 필수 항목 먼저, 버튼은 검색조건 아래 오른쪽 */
+.sch-box {
+  position: relative;
+  @include flex-col;
+  gap: $sp-10;
+  padding: $sp-14 $sp-20;
+  background: $sch-bg;
+  border: 1px solid $sch-bd;
+  border-radius: $r;
+  margin-bottom: $sp-16;
+  .rows {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $sp-8 $sp-24;
+  }
+  .it {
+    @include flex-c($gap: $sp-8);
+    min-width: 0;
+    &.c2 {
+      grid-column: span 2;
+    }
+    &.c3 {
+      grid-column: span 3;
+    }
+    &.c4 {
+      grid-column: span 4;
+    }
+    > label:not(.rdo):not(.chk),
+    > .lb {
+      flex: 0 0 80px;
+      font-size: $fs-s;
+      font-weight: 600;
+      color: $c-title;
+      white-space: nowrap;
+    }
+    > .inp,
+    > .inp-ico {
+      @include flex-fill;
+    }
+    > .sel,
+    .flex > .sel {
+      flex: 0 1 auto;
+      width: auto;
+      min-width: 100px;
+      max-width: 100%;
+    }
+  }
+}
+/* 선택상자는 내용 폭(칸 안에서 왼쪽 정렬) */
+.sch-box .ctrl {
+  display: flex;
+  gap: $sp-4;
+  align-self: flex-end;
+}
+@include pc {
+  .sch-box {
+    &.one {
+      flex-direction: row;
+      align-items: center;
+      gap: $sp-24;
+    }
+    &.one {
+      .rows {
+        flex: 1;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: $sp-8 $sp-20;
+        min-width: 0;
+      }
+      .it {
+        gap: $sp-6;
+      }
+      .inp-date {
+        width: 130px;
+      }
+      .it {
+        flex: 0 1 auto;
+        > label:not(.rdo):not(.chk),
+        > .lb,
+        > .rdo,
+        > .range {
+          flex: 0 0 auto;
+        }
+        .flex {
+          flex: 0 1 auto;
+          min-width: 0;
+        }
+        .sel {
+          flex: 0 1 auto;
+          min-width: 72px;
+        }
+        > .inp,
+        .flex > .inp {
+          flex: 0 1 200px;
+          min-width: 120px;
+          width: 200px;
+        }
+        > .inp.lg {
+          flex: 0 1 320px;
+          width: 320px;
+        }
+      }
+      .ctrl {
+        align-self: center;
+      }
+    }
+  }
+}
+/* 검색 항목 4개 미만(.one): 한 줄(줄바꿈 없음) — 항목은 내용 폭·간격 20(조건명 옆 6, 날짜 130), 입력은 200 고정(늘리지 않음, 폭이 모자라면 선택상자가 최소 72까지 줄어듦), 버튼은 같은 줄 오른쪽(태블릿·모바일은 격자·아래 줄) */
+.sch-more {
+  display: none;
+}
+.sch-box.open .sch-more {
+  display: flex;
+}
+.sch-toggle {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 14px;
+  @include flex-c($jc: center);
+  background: $g60;
+  color: #fff;
+  font-size: $fs-s;
+  border-radius: 0 0 $r-s $r-s;
+  &:hover {
+    background: $g70;
+  }
+}

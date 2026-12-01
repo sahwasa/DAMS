@@ -1,0 +1,150 @@
+// 재난발령현황 | 재난 예경보 통합관리시스템 화면 전용
+@use "../abstracts" as *;
+@include pc {
+  .dev-sch {
+    .rows {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .it > .lb,
+    .it > label {
+      flex: 0 0 64px !important;
+      width: 64px;
+    }
+  }
+}
+#devWrap {
+  height: 360px;
+  overflow: auto;
+}
+#device_table tbody tr.grp td {
+  position: sticky;
+  top: 34px;
+  z-index: 1;
+}
+@include mobile {
+  html {
+    &:not(.pc-pop) {
+      #devWrap {
+        height: auto;
+        max-height: 70vh;
+      }
+      #device_table tbody tr.grp td {
+        top: 0;
+      }
+    }
+  }
+}
+.tab {
+  .tab-info {
+    @include flex-c($gap: $sp-8);
+    margin-left: auto;
+    padding-bottom: $sp-4;
+    font-size: $fs-s;
+    color: $c-title;
+    min-width: 0;
+    b {
+      @include ell;
+    }
+    .btn {
+      flex: 0 0 auto;
+      gap: $sp-4;
+      height: 28px;
+      margin: 0 0 0 $sp-6;
+      padding: 0 $sp-12;
+      border: 1px solid $sec;
+      border-radius: 2px;
+      background: $sec;
+      font-size: $fs-xs;
+      font-weight: 500;
+      color: #fff;
+      &:hover {
+        background: $sec-h;
+        border-color: $sec-h;
+        color: #fff;
+      }
+    }
+  }
+}
+@include mobile {
+  html {
+    &:not(.pc-pop) {
+      #tab-issue {
+        flex-wrap: wrap;
+        .tab-info {
+          flex: 1 1 100%;
+          order: 3;
+          margin: $sp-8 0 0;
+          padding: 0 0 $sp-8;
+          border: 0;
+          background: none;
+          font-size: $fs-xs;
+          .c-dis {
+            display: none;
+          }
+          b {
+            flex: 1 1 auto;
+            min-width: 0;
+          }
+          .btn {
+            width: auto !important;
+            height: 32px;
+          }
+        }
+      }
+    }
+  }
+}
+#issue-message {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: $sp-12;
+  .card-h {
+    height: 34px;
+    gap: $sp-6;
+    small {
+      min-width: 0;
+      @include ell;
+      font-size: $fs-2xs;
+      font-weight: 400;
+      color: $c-body;
+    }
+  }
+  .card-b {
+    padding: $sp-10 $sp-14;
+    &.pre {
+      min-height: 0;
+      height: 88px;
+      overflow: auto;
+      font-size: $fs-xs;
+      line-height: 1.5;
+    }
+  }
+}
+.md-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-4 $sp-6;
+}
+@include tablet-down {
+  html:not(.pc-pop) #issue-message {
+    grid-template-columns: 1fr;
+  }
+}
+#issue-message .chart-box {
+  height: 50px !important;
+}
+.page-head {
+  margin-bottom: $sp-12;
+  padding-bottom: $sp-10;
+}
+.sch-box {
+  margin-bottom: $sp-12;
+}
+#issue-summary th,
+#issue-summary td {
+  height: 36px;
+  padding: $sp-4 $sp-10;
+}
+.work {
+  padding-bottom: $sp-12;
+}

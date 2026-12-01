@@ -1,0 +1,449 @@
+// 연계현황 모니터링 | 재난 예경보 통합관리시스템 화면 전용
+@use "../abstracts" as *;
+.page-head #headBtns {
+  gap: $sp-10;
+}
+#headBtns {
+  .upd {
+    @include flex-c($gap: $sp-4);
+    @include txt-sub($fs-xs);
+    b {
+      color: $c-title;
+      font-weight: 600;
+    }
+  }
+}
+/* 종합 상태: 연한 파랑 타일(가운데 정렬, 항목명 회색 · 값 파랑 굵게, 이상 값 빨강/주황) */
+/* 본문: 좌(연계기관) · 우(금일 수신 / 단말기 수신정보) 같은 높이, 1600×900에서 화면 안에 맞춤 */
+.mon-main {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr) 320px;
+  gap: $sp-14;
+  min-height: 0;
+}
+.mon-box {
+  @include flex-col;
+  min-width: 0;
+  min-height: 0;
+  padding: $sp-12 $sp-16 $sp-14;
+  border: 1px solid $frame-bd;
+  border-radius: 4px;
+  background: #fff;
+  > .sub-head {
+    margin: 0 0 $sp-8;
+  }
+}
+.mon-orgs {
+  flex: 1;
+  @include flex-col;
+  min-height: 0;
+  border-top: 1px solid #a9aeb8;
+  li {
+    flex: 1 1 0;
+    @include flex-c($gap: $sp-8);
+    min-height: 30px;
+    padding: 0 $sp-8;
+    border-bottom: 1px solid #eceef3;
+    font-size: $fs-s;
+    cursor: default;
+    &:hover {
+      background: $sch-bg;
+    }
+  }
+  .dot {
+    flex: 0 0 auto;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: $sc;
+  }
+  li {
+    &.dg {
+      background: #fff5f7;
+    }
+    &.dg .dot {
+      background: $dg;
+      box-shadow: 0 0 0 3px rgba(235, 0, 59, 0.18);
+    }
+    > b {
+      flex: 1;
+      overflow: hidden;
+      font-weight: 600;
+      color: $c-title;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+}
+.mon-n {
+  width: 62px;
+  padding: $sp-2 $sp-4;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  @include txt-sub($fs-xs);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  white-space: nowrap;
+  &:hover {
+    background: #eef2fb;
+    color: $pri;
+  }
+  b {
+    @include txt-pri(700);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+.org-tip {
+  position: absolute;
+  z-index: 500;
+  width: 260px;
+  padding: 0 0 $sp-10;
+  border: 1px solid $g40;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  .layer-h {
+    @include flex-c($gap: $sp-4);
+    height: 38px;
+    padding: 0 $sp-8 0 $sp-12;
+    border-bottom: 1px solid $g20;
+    font-size: $fs-s;
+    @include txt-strong;
+    .close {
+      margin-left: auto;
+      width: 24px;
+      height: 24px;
+      border: 0;
+      background: none;
+      color: $c-sub;
+      font-size: $fs-m;
+    }
+  }
+  &.w2 {
+    width: 400px;
+  }
+  &.w2 {
+    .ot-t {
+      table-layout: fixed;
+      .c-nm {
+        width: 32%;
+      }
+      .c-v {
+        width: 18%;
+      }
+    }
+  }
+}
+/* 2열 툴팁: 좌우 열 폭 같게 */
+.org-tip {
+  &.w2 {
+    .ot-t {
+      th:nth-child(3) {
+        padding-left: $sp-12;
+        border-left: 1px solid $g10;
+      }
+      td:nth-child(2) {
+        padding-right: $sp-12;
+      }
+    }
+  }
+  .ot-t .z {
+    color: $c-sub;
+  }
+  .ot-sd {
+    margin: $sp-8 $sp-12 $sp-4;
+    @include txt-sub;
+    i {
+      margin-right: 3px;
+    }
+  }
+  .ot-t {
+    width: calc(100% - 24px);
+    margin: 0 $sp-12;
+    border-collapse: collapse;
+    font-size: $fs-xs;
+    th,
+    td {
+      height: 26px;
+      border-bottom: 1px solid $g10;
+      font-weight: 400;
+      text-align: left;
+      color: $g80;
+    }
+    td {
+      text-align: right;
+      font-weight: 700;
+      color: $pri;
+    }
+    th i {
+      margin-right: 3px;
+      color: $g50;
+    }
+    th {
+      padding-left: $sp-6;
+    }
+    td {
+      padding-right: $sp-6;
+    }
+  }
+}
+/* 제목 줄(시도명·합계)과 글자 시작·끝 맞춤 */
+.org-tip {
+  .ot-t {
+    tr {
+      &.p {
+        th,
+        td {
+          @include txt-strong;
+          background: #f5f7fb;
+        }
+        th {
+          padding-left: $sp-6;
+        }
+        td {
+          padding-right: $sp-6;
+        }
+      }
+      &.z td,
+      &.z th {
+        color: $c-sub;
+        font-weight: 400;
+      }
+    }
+  }
+}
+.mon-sum {
+  display: flex;
+  justify-content: space-between;
+  margin-top: $sp-8;
+  padding: $sp-6 $sp-8;
+  border-radius: 2px;
+  background: #f5f7fb;
+  font-size: $fs-xs;
+  color: $c-body;
+  b {
+    margin: 0 $sp-2;
+    font-weight: 700;
+  }
+}
+/* 금일 수신 현황 — 항목은 통보문 제목(발령정보: 지방정부 발령 제목 [사건명] 내용 + 연계기관, 재난정보: 재난발생 통보문 제목): 타임라인(세로선 + 원형 점 · 시각 · 둥근 구분 배지 · 내용) */
+.mon-pills {
+  display: flex;
+  gap: $sp-6;
+  margin-bottom: $sp-10;
+  button {
+    height: 28px;
+    padding: 0 $sp-14;
+    border: 1px solid $g30;
+    border-radius: 14px;
+    background: #fff;
+    font-size: $fs-xs;
+    color: $c-body;
+  }
+  li.on button {
+    border-color: $sec;
+    background: $sec;
+    color: #fff;
+    font-weight: 600;
+  }
+}
+.mon-feed {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: $sp-2 $sp-4 0 $sp-2;
+  li {
+    position: relative;
+    padding: 0 0 $sp-14 22px;
+    cursor: pointer;
+    &::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 12px;
+      bottom: -2px;
+      border-left: 2px solid #e4e7f0;
+    }
+    &:last-child::before {
+      display: none;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 4px;
+      box-sizing: border-box;
+      width: 8px;
+      height: 8px;
+      border: 2px solid $pri;
+      border-radius: 50%;
+      background: #fff;
+    }
+    &.oc::after {
+      border-color: #f5930b;
+    }
+  }
+  time {
+    display: block;
+    @include txt-sub;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .tl-k {
+    display: inline-block;
+    margin: $sp-4 0 3px;
+    padding: 0 $sp-10;
+    border: 1.5px solid $pri;
+    border-radius: 12px;
+    font-size: $fs-2xs;
+    font-weight: 600;
+    line-height: 20px;
+    color: $pri;
+    background: #f3f5ff;
+  }
+  .tl-src {
+    margin-left: $sp-6;
+    @include txt-sub;
+    white-space: nowrap;
+  }
+  li.oc .tl-k {
+    border-color: #f5930b;
+    color: $wn-t;
+    background: $wn-s;
+  }
+  p {
+    font-size: $fs-s;
+    font-weight: 600;
+    color: $g80;
+    word-break: keep-all;
+  }
+  em {
+    margin-left: $sp-6;
+    white-space: nowrap;
+    font-style: normal;
+    font-size: $fs-2xs;
+    font-weight: 400;
+    color: $c-sub;
+  }
+  li:hover p {
+    color: $pri;
+  }
+}
+.mon-ndms {
+  .nm {
+    @include flex-fill;
+    @include flex-col;
+    gap: 3px;
+    b {
+      font-size: $fs-b;
+      font-weight: 600;
+      color: $c-title;
+    }
+    small {
+      @include txt-sub;
+      white-space: nowrap;
+    }
+  }
+  .rt {
+    @include flex-col;
+    align-items: flex-end;
+    gap: $sp-4;
+  }
+  .tm {
+    @include txt-sub;
+    font-variant-numeric: tabular-nums;
+  }
+  li {
+    &.wn {
+      background: #fffbf2;
+    }
+    &.wn .dot {
+      background: $wn;
+    }
+  }
+}
+#rcvTerminal {
+  td:nth-child(2) {
+    padding: 0 $sp-4;
+    text-overflow: clip;
+  }
+  .mon-n {
+    width: auto;
+    padding: $sp-2 $sp-2;
+    text-align: center;
+  }
+  tfoot td {
+    font-weight: 700;
+    background: #f5f7fb;
+  }
+  td:nth-child(4),
+  td:nth-child(7) {
+    padding: 0 $sp-4;
+    text-overflow: clip;
+  }
+  .rcv-tm {
+    white-space: nowrap;
+    font-size: $fs-2xs;
+  }
+}
+@include pc {
+  .mon-box > .grid-wrap {
+    flex: 1;
+    min-height: 0;
+  }
+  #rcvTerminal {
+    height: 100%;
+    th {
+      height: 44px;
+      line-height: 1.3;
+      white-space: normal;
+      text-overflow: clip;
+      padding: 0 $sp-4;
+    }
+  }
+}
+@include pc {
+  .work {
+    @include flex-col;
+    > .mon-main {
+      flex: 1;
+    }
+  }
+}
+@include tablet-down {
+  html {
+    &:not(.pc-pop) {
+      .mon-main {
+        @include flex-col;
+      }
+      .mon-orgs li {
+        flex: none;
+        height: 38px;
+      }
+      .mon-feed {
+        flex: none;
+        max-height: 300px;
+      }
+      #rcvTerminal {
+        table-layout: auto;
+        col {
+          width: auto !important;
+        }
+      }
+    }
+  }
+}
+@include mobile {
+  html:not(.pc-pop) .mon-box {
+    padding: $sp-12;
+  }
+}
+@include tablet-down {
+  html:not(.pc-pop) .mon-ndms li {
+    height: auto;
+    padding: $sp-8;
+  }
+}
