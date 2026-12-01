@@ -1,4 +1,4 @@
-/* cert_check_issue (화면정의서 UI-DA01-036-P01) 연계확인서 발급 승인 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* cert_check_issue (화면정의서 UI-DA01-059) 연계확인서 발급 승인 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['cert_check_issue'] = function (location, dlg) {
   var Q = new URLSearchParams(location.search),
     sido = Q.get('sido') === '1';

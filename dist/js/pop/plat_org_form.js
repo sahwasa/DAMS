@@ -1,4 +1,4 @@
-/* plat_org_form (화면정의서 UI-DA01-008-P01) 연계기관 등록/수정 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* plat_org_form (화면정의서 UI-DA01-015) 연계기관 등록/수정 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['plat_org_form'] = function (location, dlg) {
   var Q = new URLSearchParams(location.search),
     mode = Q.get('mode') || 'edit',

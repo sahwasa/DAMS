@@ -1,4 +1,4 @@
-/* sys_menu_form (화면정의서 UI-DA01-022-P01) 메뉴 등록 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* sys_menu_form (화면정의서 UI-DA01-035) 메뉴 등록 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['sys_menu_form'] = function (location, dlg) {
   var Q = new URLSearchParams(location.search),
     edit = Q.get('mode') === 'edit',

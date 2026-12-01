@@ -1,4 +1,4 @@
-/* sys_user_detail (화면정의서 UI-DA01-021-P01) 사용자 상세정보 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* sys_user_detail (화면정의서 UI-DA01-033) 사용자 상세정보 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['sys_user_detail'] = function (location, dlg) {
   var Q = new URLSearchParams(location.search),
     M = { id: 'd_user_id', nm: 'd_user_nm', inst: 'd_inst_nm', dept: 'd_dept_nm', jbps: 'd_jbps_nm' };

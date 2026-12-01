@@ -1,4 +1,4 @@
-/* log_job_form (화면정의서 UI-DA01-030-P01) 작업이력 등록 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* log_job_form (화면정의서 UI-DA01-048) 작업이력 등록 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['log_job_form'] = function (location, dlg) {
   var Q = new URLSearchParams(location.search),
     $id = function (i) {

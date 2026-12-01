@@ -205,7 +205,7 @@ function drawMethod(tr) {
     );
   tr.cells[2].innerHTML = h.length ? h.join('<i class="lm-dot">·</i>') : '<span class="c-dis">-</span>';
 }
-/* 연계상태(2026-12-01 사용자 요청): 연계완료 = 연계확인서 발급·운영 중 / 부적합 = 연계확인 점검 부적합(UI-DA01-035과 같은 기관) / 미연계 = 연계 안 됨(수신 데이터 없음) / 연계중 = 데이터는 받지만 미운영 */
+/* 연계상태(2026-12-01 사용자 요청): 연계완료 = 연계확인서 발급·운영 중 / 부적합 = 연계확인 점검 부적합(UI-DA01-056과 같은 기관) / 미연계 = 연계 안 됨(수신 데이터 없음) / 연계중 = 데이터는 받지만 미운영 */
 var NG = {},
   NOLNK = {};
 '서울특별시 중구,서울특별시 노원구,서울특별시 구로구,서울특별시 강남구,전남광주통합특별시 순천시,인천광역시 영종구,인천광역시 부평구,인천광역시 계양구,경기도 안양시,강원특별자치도 인제군,충청북도 청주시,충청북도 제천시,충청남도 보령시,충청남도 아산시,충청남도 서산시,경상북도 김천시,경상북도 영천시,경상북도 울진군,경상남도 통영시'
@@ -391,7 +391,7 @@ function openDest(mode, q) {
   }
   openPop('pop/plat_org_form.html?mode=' + mode + (q ? '&' + q : ''), 760);
 }
-/* 연계확인서 발급 취소 → 연계확인서 발급(발급대상기관, 새 창 UI-DA01-035)에서 해당 기관을 발급완료 → 발급대기로(목업: localStorage damsCertCancel 공유) */
+/* 연계확인서 발급 취소 → 연계확인서 발급(발급대상기관, 새 창 UI-DA01-056)에서 해당 기관을 발급완료 → 발급대기로(목업: localStorage damsCertCancel 공유) */
 function certCancelSave(nm, integ) {
   try {
     var m = JSON.parse(localStorage.getItem('damsCertCancel') || '{}'),

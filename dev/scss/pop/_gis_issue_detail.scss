@@ -1,5 +1,5 @@
 @use "../abstracts" as *;
-// gis_issue_detail (화면정의서 UI-DA01-004-P01) 재난발령 상세 — dialog 안으로 한정
+// gis_issue_detail (화면정의서 UI-DA01-007) 재난발령 상세 — dialog 안으로 한정
 .pop-dlg[data-pop="gis_issue_detail"] {
   .is-tit {
     @include flex-c($gap: $sp-8);

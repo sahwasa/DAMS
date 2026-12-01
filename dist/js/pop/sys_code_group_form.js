@@ -1,4 +1,4 @@
-/* sys_code_group_form (화면정의서 UI-DA01-023-P01) 그룹코드 등록 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* sys_code_group_form (화면정의서 UI-DA01-037) 그룹코드 등록 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['sys_code_group_form'] = function (location, dlg) {
   var Q = new URLSearchParams(location.search),
     edit = Q.get('mode') === 'edit',

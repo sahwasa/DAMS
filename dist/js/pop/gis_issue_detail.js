@@ -1,4 +1,4 @@
-/* gis_issue_detail (화면정의서 UI-DA01-004-P01) 재난발령 상세 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* gis_issue_detail (화면정의서 UI-DA01-007) 재난발령 상세 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['gis_issue_detail'] = function (location, dlg) {
   /* GIS상황판 지방정부발령 [상세보기]에서 쿼리로 발령 정보를 넘겨받는다(목업). 단독 실행 시 기본 샘플 */
   var Q = new URLSearchParams(location.search),

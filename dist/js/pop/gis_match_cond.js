@@ -1,4 +1,4 @@
-/* gis_match_cond (화면정의서 UI-DA01-004-P02) 연관 발령 변경 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* gis_match_cond (화면정의서 UI-DA01-008) 연관 발령 변경 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['gis_match_cond'] = function (location, dlg) {
   var Q = new URLSearchParams(location.search),
     baseType = Q.get('type') || '호우',

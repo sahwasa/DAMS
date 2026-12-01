@@ -1,4 +1,4 @@
-/* log_privacy_detail (화면정의서 UI-DA01-034-P01) 개인정보 접근이력 상세 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* log_privacy_detail (화면정의서 UI-DA01-055) 개인정보 접근이력 상세 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['log_privacy_detail'] = function (location, dlg) {
   var Q = new URLSearchParams(location.search),
     $id = function (i) {

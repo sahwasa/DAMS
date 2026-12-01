@@ -1,4 +1,4 @@
-/* sys_disaster_form (화면정의서 UI-DA01-024-P01) 상세 재난코드 등록 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* sys_disaster_form (화면정의서 UI-DA01-040) 상세 재난코드 등록 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['sys_disaster_form'] = function (location, dlg) {
   var Q = new URLSearchParams(location.search),
     edit = Q.get('mode') === 'edit',

@@ -1,6 +1,6 @@
-/* cert_check_result (화면정의서 UI-DA01-036-P02) 연계 점검 부적합 결과서 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* cert_check_result (화면정의서 UI-DA01-060) 연계 점검 부적합 결과서 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['cert_check_result'] = function (location, dlg) {
-  /* 점검실행(UI-DA01-036)·발급대상기관(UI-DA01-035)에서 쿼리 d(JSON)로 점검 결과를 넘겨받는다(목업). 단독 실행 시 청주시 샘플 */
+  /* 점검실행(UI-DA01-058)·발급대상기관(UI-DA01-056)에서 쿼리 d(JSON)로 점검 결과를 넘겨받는다(목업). 단독 실행 시 청주시 샘플 */
   var $ = function (i) {
       return document.getElementById(i);
     },

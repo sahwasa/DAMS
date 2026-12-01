@@ -1,5 +1,5 @@
 @use "../abstracts" as *;
-// warn_issue_report (화면정의서 UI-DA01-007-P02) 재난발령 보고서 — dialog 안으로 한정
+// warn_issue_report (화면정의서 UI-DA01-013) 재난발령 보고서 — dialog 안으로 한정
 .pop-dlg[data-pop="warn_issue_report"] {
   .rpt {
     padding: $sp-28 $sp-32 $sp-24;

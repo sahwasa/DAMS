@@ -7,22 +7,22 @@ var FN = {
 };
 // prettier-ignore
 var FNM = {
-  'UI-DA01-008':'EDT',
-  'UI-DA01-009':'EDT',
-  'UI-DA01-010':'DWN',
-  'UI-DA01-007':'DWN',
+  'UI-DA01-014':'EDT',
+  'UI-DA01-017':'EDT',
+  'UI-DA01-020':'DWN',
   'UI-DA01-011':'DWN',
-  'UI-DA01-012':'DWN',
-  'UI-DA01-013':'EDT',
-  'UI-DA01-016':'EDT',
-  'UI-DA01-019':'EDT',
-  'UI-DA01-021':'EDT',
-  'UI-DA01-022':'EDT',
-  'UI-DA01-023':'EDT',
+  'UI-DA01-022':'DWN',
+  'UI-DA01-023':'DWN',
   'UI-DA01-024':'EDT',
-  'UI-DA01-025':'EDT',
-  'UI-DA01-026':'EDT',
   'UI-DA01-027':'EDT',
   'UI-DA01-030':'EDT',
-  'UI-DA01-031':'EDT'
+  'UI-DA01-032':'EDT',
+  'UI-DA01-034':'EDT',
+  'UI-DA01-036':'EDT',
+  'UI-DA01-039':'EDT',
+  'UI-DA01-041':'EDT',
+  'UI-DA01-042':'EDT',
+  'UI-DA01-043':'EDT',
+  'UI-DA01-047':'EDT',
+  'UI-DA01-049':'EDT'
 };

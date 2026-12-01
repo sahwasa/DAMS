@@ -1,4 +1,4 @@
-/* plat_account_edit (화면정의서 UI-DA01-009-P02) 통합플랫폼 계정 수정 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* plat_account_edit (화면정의서 UI-DA01-019) 통합플랫폼 계정 수정 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['plat_account_edit'] = function (location, dlg) {
   /* 계정관리 [수정] 전용(2026-12-01 — 연계기관 등록/수정 팝업과 분리): 연계 계정(IP·ID·Password)·사용여부만 수정 */
   var Q = new URLSearchParams(location.search),

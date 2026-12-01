@@ -1,4 +1,4 @@
-/* plat_org_cert (화면정의서 UI-DA01-008-P02) 연계확인서 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* plat_org_cert (화면정의서 UI-DA01-016) 연계확인서 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['plat_org_cert'] = function (location, dlg) {
   /* 연계기관현황 [연계확인서]에서 기관명(nm)·발급일(iss)·운영시작일(op)·구분(lv: sido|sgg)을 넘겨받는다(목업). */
   var Q = new URLSearchParams(location.search),

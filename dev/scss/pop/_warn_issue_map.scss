@@ -1,5 +1,5 @@
 @use "../abstracts" as *;
-// warn_issue_map (화면정의서 UI-DA01-007-P01) 단말기 위치 — dialog 안으로 한정
+// warn_issue_map (화면정의서 UI-DA01-012) 단말기 위치 — dialog 안으로 한정
 .pop-dlg[data-pop="warn_issue_map"] {
   .pop.wfull {
     width: 100%;

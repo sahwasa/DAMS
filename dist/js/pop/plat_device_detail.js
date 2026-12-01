@@ -1,4 +1,4 @@
-/* plat_device_detail (화면정의서 UI-DA01-010-P01) 단말기 상세정보 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* plat_device_detail (화면정의서 UI-DA01-021) 단말기 상세정보 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['plat_device_detail'] = function (location, dlg) {
   var Q = new URLSearchParams(location.search),
     $ = function (i) {
