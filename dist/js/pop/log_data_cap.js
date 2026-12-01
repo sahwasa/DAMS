@@ -1,4 +1,4 @@
-/* log_data_cap (화면정의서 UI-DA08-006-P01) CAP 전문보기 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* log_data_cap (화면정의서 UI-DA01-033-P01) CAP 전문보기 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['log_data_cap'] = function (location, dlg) {
   var Q = new URLSearchParams(location.search),
     $id = function (i) {
@@ -15,16 +15,17 @@ DAMS_POP['log_data_cap'] = function (location, dlg) {
   $id('v_se').textContent = se;
   $id('v_dt').textContent = dt;
   $id('v_id').textContent = id;
+  /* 실패 사유 = 연동 가이드라인 v1.5.3 CAP 응답 코드(000 수신확인·200 유효성확인·300 중복확인·400 인증확인·600 리소스인증확인·800 경보서비스확인 / 010 수신오류·210 유효성오류·220 프로파일해석오류·410 인증오류·610 리소스인증오류·810 경보서비스오류) */
+  var ERR =
+    se === '통보문'
+      ? '210 유효성오류: info/area 필수항목 누락'
+      : se === '단말기제원'
+        ? '220 프로파일해석오류: 좌표값 형식'
+        : '810 경보서비스오류: 단말기 응답 시간 초과';
   $id('v_rs').innerHTML =
     rs === '성공'
       ? '<span class="badge sc">성공</span>'
-      : '<span class="badge dg">실패</span> <span class="c-dg u-fs13px">' +
-        (se === '통보문'
-          ? '(E102 필수항목 누락: info/area)'
-          : se === '단말기제원'
-            ? '(E201 좌표값 형식 오류)'
-            : '(E301 응답 시간 초과)') +
-        '</span>';
+      : '<span class="badge dg">실패</span> <span class="c-dg u-fs13px">' + '(' + ERR + ')' + '</span>';
   var iso = dt.replace(/\//g, '-').replace(' ', 'T') + '+09:00';
   var X = {
     통보문:
@@ -55,7 +56,7 @@ DAMS_POP['log_data_cap'] = function (location, dlg) {
       '</lat><lon>127.0018</lon><useYn>Y</useYn></device>\n    <device><devId>DV-0413</devId><devSe>자동음성통보</devSe><devNm>온천천 수위국</devNm><lat>36.7812</lat><lon>127.0102</lon><useYn>Y</useYn></device>\n  </deviceList>\n</data>',
     단말기통보결과:
       '<?xml version="1.0" encoding="UTF-8"?>\n<data>\n  <resultCode>' +
-      (rs === '성공' ? '200' : '504') +
+      (rs === '성공' ? '000' : '810') +
       '</resultCode>\n  <result>\n    <capId>' +
       id +
       '</capId>\n    <orgNm>' +

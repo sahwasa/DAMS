@@ -22,14 +22,11 @@
       <div class="lg-opt"><label class="chk"><input type="checkbox" id="remember" name="remember" value="Y"><span>아이디 저장</span></label><span id="failInfo">5회 실패 시 계정 잠금</span></div>
       <button type="submit" class="btn-login" id="btnLogin"><i class="ri-login-circle-line" aria-hidden="true"></i>로그인</button>
       <div class="lg-lock" id="lockNotice" hidden><i class="ri-lock-line"></i><span>비밀번호 5회 연속 오류로 계정이 잠겼습니다. 시스템 관리자에게 잠금 해제를 요청하세요.</span></div>
-      <p class="lg-note">※ 계정이 없거나 권한이 필요하면 <button type="button" id="lnkAuthGuide" onclick="openPop('pop/login_auth_guide.html',540)">NDMS 권한신청 안내</button>를 확인하세요.</p>
     </form>
   </main>
   <footer class="lg-foot"><a href="privacy.html">개인정보처리방침</a><span>|</span>SERVICE DESK : 000-0000-0000<p>© Ministry of the Interior and Safety. All rights reserved.</p></footer>
 </div>
-@@include('../inc/pop/login_auth_guide.html')
 @@include('../inc/script.html')
-<script src="js/pop/login_auth_guide.js"></script>
 <script src="js/pages/login.js"></script>
 </body>
 </html>

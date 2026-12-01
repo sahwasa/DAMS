@@ -66,6 +66,26 @@
     overflow: auto;
   }
 }
+.st-disp {
+  @include flex-c($jc: flex-end, $gap: $sp-8);
+  margin: -6px 0 10px;
+  flex-wrap: wrap;
+  .lb {
+    font-size: $fs-s;
+    @include txt-strong;
+    white-space: nowrap;
+  }
+  .sel {
+    min-width: 100px;
+  }
+}
+/* 표출방식(검색영역 밖, 2026-12-01): 기간 단위·지역 단위 */
+@include tablet-down {
+  html:not(.pc-pop) .st-disp .st-calc {
+    flex-basis: 100%;
+    order: -1;
+  }
+}
 .st-cond {
   flex: 0 0 auto;
   margin-left: $sp-8;

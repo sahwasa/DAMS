@@ -130,6 +130,84 @@
       y.nameTextStyle.padding = i ? [0, -Math.round(8 + w), 0, 0] : [0, 0, 0, -Math.round(8 + w)];
     });
   }
+  /* 표출방식(2026-12-01): 검색 기간(연간·월간·연도 범위·직접설정 — 연도 범위는 집계된 연도(STY 이하)만, 2026-12-01 분기 삭제) → 월 목록 → 표출 단위(y 연도별 · m 월별 · d 일별)로 x축 점 생성
+   점 {lb:라벨, y, m(월별·일별), d·dd(일별: 일·그 달 일수), ms(연도별: 그 해에 포함된 월 목록)} */
+  var STY = 2026; /* 집계된 마지막 연도(목업: DAMS 운영 시작 2026 — 이후 연도는 아직 자료 없음) */
+  window.stMonths = function (f) {
+    var t = f.selPeriodType.value,
+      yy = parseInt(f.selYear.value),
+      M = [];
+    if (t === 'month') M.push([yy, parseInt(f.selMonth.value)]);
+    else if (t === 'yrange') {
+      for (var y = +f.selYearFrom.value; y <= Math.min(+f.selYearTo.value, STY); y++)
+        for (var i = 1; i <= 12; i++) M.push([y, i]);
+    } else if (t === 'custom') {
+      var a = f.startDate.value.split('-'),
+        b = f.endDate.value.split('-'),
+        cy = +a[0],
+        cm = +a[1];
+      while (cy < +b[0] || (cy === +b[0] && cm <= +b[1])) {
+        M.push([cy, cm]);
+        cm++;
+        if (cm > 12) {
+          cm = 1;
+          cy++;
+        }
+        if (M.length >= 24) break;
+      }
+    } else for (var k = 1; k <= 12; k++) M.push([yy, k]);
+    return M;
+  };
+  window.stPts = function (f, G) {
+    var M = stMonths(f),
+      P = [],
+      yrs = M.map(function (x) {
+        return x[0];
+      }).filter(function (v, i, a) {
+        return a.indexOf(v) === i;
+      }),
+      multi = yrs.length > 1;
+    if (G === 'y')
+      yrs.forEach(function (y) {
+        P.push({
+          lb: y + '년',
+          y: y,
+          ms: M.filter(function (x) {
+            return x[0] === y;
+          }).map(function (x) {
+            return x[1];
+          })
+        });
+      });
+    else if (G === 'd')
+      M.forEach(function (x) {
+        var dd = new Date(x[0], x[1], 0).getDate();
+        for (var d = 1; d <= dd; d++)
+          P.push({ lb: M.length > 1 ? x[1] + '/' + d : d + '일', y: x[0], m: x[1], d: d, dd: dd });
+      });
+    else
+      M.forEach(function (x) {
+        P.push({ lb: (multi ? String(x[0]).slice(2) + '.' : '') + x[1] + '월', y: x[0], m: x[1] });
+      });
+    return P;
+  };
+  /* x축 라벨 간격: 16개 이하 모두, 일별 한 달은 5일마다, 여러 달은 매월 1일 */
+  window.stIv = function (P) {
+    if (P.length <= 16) return 0;
+    if (P[0].d)
+      return P[P.length - 1].m === P[0].m && P[P.length - 1].y === P[0].y
+        ? function (i) {
+            return i === 0 || (i + 1) % 5 === 0;
+          }
+        : function (i) {
+            return P[i].d === 1;
+          };
+    return 'auto';
+  };
+  window.stGran = function () {
+    var e = document.getElementById('dispPer');
+    return e ? e.value : 'm';
+  };
   window.ecNar = function (el) {
     return el && el.offsetWidth < 500;
   };

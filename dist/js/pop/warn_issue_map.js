@@ -1,4 +1,4 @@
-/* warn_issue_map (화면정의서 UI-DA03-003-P01) 단말기 위치 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* warn_issue_map (화면정의서 UI-DA01-007-P01) 단말기 위치 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['warn_issue_map'] = function (location, dlg) {
   /* 재난발령현황 > 단말기 발령이력 [전체화면 보기]: 쿼리 t=발령제목, rg=발령지역, d=단말기 JSON [[매체,단말기명,설치지역,결과],...] */
   var Q = new URLSearchParams(location.search),

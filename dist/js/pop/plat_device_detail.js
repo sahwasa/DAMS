@@ -1,4 +1,4 @@
-/* plat_device_detail (화면정의서 UI-DA04-003-P01) 단말기 상세정보 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* plat_device_detail (화면정의서 UI-DA01-010-P01) 단말기 상세정보 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['plat_device_detail'] = function (location, dlg) {
   var Q = new URLSearchParams(location.search),
     $ = function (i) {
@@ -38,6 +38,18 @@ DAMS_POP['plat_device_detail'] = function (location, dlg) {
     충청남도: '10.44.15.',
     전라남도: '10.46.'
   };
+  // 관리기관 = 연동 가이드라인 sender(kmdip@지자체 도메인, 별첨7) — 연계기관 구분 키
+  var SND = [
+    ['울산', '울산광역시', 'ulsan.go.kr'],
+    ['경상북도 군위군', '대구광역시 군위군', 'gunwi.go.kr'],
+    ['경기도 안성시', '경기도 안성시', 'anseong.go.kr'],
+    ['강원특별자치도 철원군', '강원특별자치도 철원군', 'cwg.go.kr'],
+    ['충청북도 청주시', '충청북도 청주시', 'cheongju.go.kr'],
+    ['충청남도 공주시', '충청남도 공주시', 'gongju.go.kr'],
+    ['전라남도 구례군', '전남광주통합특별시 구례군', 'gurye.go.kr'],
+    ['전라남도 보성군', '전남광주통합특별시 보성군', 'boseong.go.kr'],
+    ['전라남도 함평군', '전남광주통합특별시 함평군', 'hampyeong.go.kr']
+  ];
   function fx(v) {
     return (+v).toFixed(5);
   }
@@ -61,6 +73,10 @@ DAMS_POP['plat_device_detail'] = function (location, dlg) {
     $('device_id').textContent = Q.get('id');
     $('device_address').textContent = addr;
     $('device_bjdong').textContent = BJD[k3] || BJD[city] || '-';
+    var sd = SND.filter(function (x) {
+      return addr.indexOf(x[0]) === 0;
+    })[0];
+    $('sender').innerHTML = sd ? sd[1] + ' <span class="c-dis">(kmdip@' + sd[2] + ')</span>' : '-';
     $('device_lat').textContent = fx(Q.get('lat') || (city.indexOf('충청남도') === 0 ? 36.8151 : 35.5384));
     $('device_lon').textContent = fx(Q.get('lng') || (city.indexOf('충청남도') === 0 ? 127.1139 : 129.3114));
     [

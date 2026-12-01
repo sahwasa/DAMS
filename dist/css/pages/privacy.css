@@ -203,3 +203,22 @@ body {
     padding: 16px;
   }
 }
+.pp-chk {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 2px;
+  background: #fff8e9;
+  border: 1px solid #ffb724;
+  color: #66490e;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  vertical-align: 1px;
+}
+
+.pp .note {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #505050;
+}

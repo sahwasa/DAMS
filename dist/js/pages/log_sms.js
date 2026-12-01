@@ -24,7 +24,12 @@ window.onSearch = function (f) {
     var ok =
       (!k || tr.textContent.indexOf(k) > -1) &&
       ss.every(function (s) {
-        var v = tr.cells[+s.dataset.f].textContent.trim();
+        var v = String(s.dataset.f)
+          .split(',')
+          .map(function (c) {
+            return tr.cells[+c].textContent.trim();
+          })
+          .join(' ');
         var w = s.value.trim();
         return !w || (s.tagName === 'INPUT' || s.dataset.m === 'has' ? v.indexOf(w) > -1 : v === w);
       });

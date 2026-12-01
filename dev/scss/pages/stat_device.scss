@@ -86,7 +86,7 @@
 
 /* 산정기준: 검색영역 아래 한 번(모든 탭 공통) */
 .st-calc {
-  margin: -6px 0 12px;
+  margin: 0 auto 0 0;
 }
 /* 차트 우선·페이지 스크롤(2026-11-11, 재난발령통계와 같은 방식) */
 .dm-cat {
@@ -208,10 +208,25 @@
     }
   }
 }
-#tabType > .tbl-acc,
 #tabStatus > .tbl-acc {
   margin-top: $sp-16;
 }
+#tabType {
+  > .dv-tbls {
+    margin-top: $sp-16;
+    align-items: start;
+  }
+  > .dv-tbls > .tbl-acc {
+    margin-top: 0;
+  }
+}
+@include pc {
+  #tabRegion > .st-lr > .card > .card-b {
+    max-height: calc(100vh - 449px);
+    overflow: auto;
+  }
+}
+/* 전국 시군구별처럼 지역이 많으면 차트 카드 안 스크롤(2026-12-01) */
 
 /* 시군구별: 시도 묶음 행(시도 소계) + 시군구 행 들여쓰기 */
 .grid {
@@ -234,7 +249,7 @@
     }
   }
 }
-/* 지역별: 오른쪽 표 영역을 차트 카드 높이에 맞추고 안에서 스크롤(헤더 고정), (시도·시군구 × 매체구분 수신율 히트맵은 2026-11-12 사용자 결정으로 삭제) */
+/* 지역별: 오른쪽 표 영역을 차트 카드 높이에 맞추고 안에서 스크롤(헤더 고정), (시도·시군구 × 매체구분 접속률 히트맵은 2026-11-12 사용자 결정으로 삭제) */
 @include pc {
   #tabRegion > .col-lr {
     align-items: stretch;
@@ -257,6 +272,37 @@
     }
     .rg-lgd2 {
       flex: 0 0 auto;
+    }
+  }
+}
+/* 매체별: 태블릿·모바일은 차트1 → 표1 → 차트2 → 표2 순(2026-12-01) */
+@include tablet-down {
+  html {
+    &:not(.pc-pop) {
+      #tabType {
+        &:not([hidden]) {
+          @include flex-col;
+          gap: $sp-16;
+        }
+        > .col-lr {
+          display: contents;
+        }
+        > .col-lr > * {
+          margin: 0;
+        }
+        > .col-lr:first-child > :first-child {
+          order: 1;
+        }
+        > .dv-tbls > :first-child {
+          order: 2;
+        }
+        > .col-lr:first-child > :last-child {
+          order: 3;
+        }
+        > .dv-tbls > :last-child {
+          order: 4;
+        }
+      }
     }
   }
 }

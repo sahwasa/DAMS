@@ -73,17 +73,14 @@
         <div id="pnlIssue">
         <table class="tbl" id="issue-summary">
           <caption class="blind">발령정보 상세</caption>
-          <colgroup><col class="u-w100px"><col class="u-w22pct"><col class="u-w100px"><col class="u-w24pct"><col class="u-w100px"><col></colgroup>
+          <colgroup><col class="u-w90px"><col><col class="u-w90px"><col><col class="u-w90px"><col><col class="u-w90px"><col></colgroup>
           <tbody>
-            <tr><th>연계시스템</th><td data-k="sys"></td><th>재난분류</th><td data-k="cat">자연재난 &gt; 강풍 &gt; 강풍주의보</td><th>발령매체</th><td data-k="med"></td></tr>
-            <tr><th>발령시각</th><td data-k="tm">2026-10-30 15:00:30</td><th>종료시각</th><td data-k="end"></td><th>발령지역</th><td data-k="rgn">울산 동구</td></tr>
+            <tr><th>연계시스템</th><td data-k="sys"></td><th>재난분류</th><td data-k="cat">자연재난 &gt; 강풍 &gt; 강풍주의보</td><th>발령시각</th><td data-k="tm">2026-10-30 15:00:30</td><th>종료시각</th><td data-k="end"></td></tr>
+            <tr><th>발령지역</th><td colspan="3" data-k="rgn">울산 동구</td><th>발령매체</th><td colspan="3"><div class="md-chips" id="medChips"></div></td></tr>
+            <tr><th>통보구분</th><td data-k="msg"></td><th>발령범위</th><td data-k="scope"></td><th>우선순위</th><td data-k="pri"></td><th>상황구분</th><td data-k="st"></td></tr>
           </tbody>
         </table>
-        <div class="col3 mt16" id="issue-message">
-          <div class="card"><div class="card-h"><i class="ri-tv-2-line"></i>재해문자전광판</div><div class="card-b pre" id="msgBoard"></div></div>
-          <div class="card"><div class="card-h" title="마을방송 / 자동음성 통보 / 자동 우량경보"><i class="ri-volume-up-line"></i>마을방송·자동음성·우량경보</div><div class="card-b pre" id="msgVoice"></div></div>
-          <div class="card"><div class="card-h"><i class="ri-message-2-line"></i>문자방송</div><div class="card-b pre" id="msgSms"></div></div>
-        </div>
+        <div class="mt16" id="issue-message"></div>
         </div>
 
         <!-- [탭2] 단말기 발령이력 -->

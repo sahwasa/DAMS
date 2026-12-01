@@ -92,8 +92,23 @@
     height: 32px;
   }
 }
+#issue-message {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 12px;
+}
 #issue-message .card-h {
   height: 34px;
+  gap: 6px;
+}
+#issue-message .card-h small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 400;
+  color: #505050;
 }
 #issue-message .card-b {
   padding: 10px 14px;
@@ -104,6 +119,18 @@
   overflow: auto;
   font-size: 13px;
   line-height: 1.5;
+}
+
+.md-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+@media (max-width: 1279px) {
+  html:not(.pc-pop) #issue-message {
+    grid-template-columns: 1fr;
+  }
 }
 #issue-message .chart-box {
   height: 50px !important;

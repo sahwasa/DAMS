@@ -6,9 +6,11 @@ function hzi(lv, ic, cls, alt) {
     '<i class="hz-ico lv-' +
     lv +
     (cls ? ' ' + cls : '') +
-    '">' +
-    (ic ? '<img src="' + hz(ic) + '" alt="' + (alt || '') + '">' : '') +
-    '</i>'
+    '"><img src="' +
+    hz(ic || 'default') +
+    '" alt="' +
+    (alt || '') +
+    '" onerror="this.onerror=null;this.src=\'images/hazard_icon/default.png\'"></i>'
   );
 }
 var MD = {
@@ -16,6 +18,7 @@ var MD = {
   LDB: ['재해문자전광판(지자체)', 'ri-tv-2-line', '전광판', 0],
   CDB: ['재해문자전광판(행안부)', 'ri-tv-2-line', '재해문자전광판', 0],
   VBS: ['마을방송', 'ri-broadcast-line', '마을방송', 800],
+  RAS: ['자동우량경보', 'ri-rainy-line', '우량경보', 800],
   BIS: ['버스정보시스템', 'ri-bus-line', '버스정보안내기', 0]
 };
 /* 단말기 발령 실패사유(샘플) */
@@ -41,6 +44,7 @@ var S = {
   tab: 'occur',
   ev: null,
   is: null,
+  match: null,
   mode: 1,
   rng: true,
   media: {},
@@ -113,7 +117,7 @@ function evCard(e) {
     e.c.join(' &gt; ') +
     '</span><span>' +
     e.tm +
-    '</span><span class="r">매칭 발령 <b class="c-pri">' +
+    '</span><span class="r">연관 발령 <b class="c-pri">' +
     e.iss.length +
     '</b>건</span></div><div class="gc-t">' +
     hzi(e.lv, e.ic, 's', e.c[1]) +
@@ -122,9 +126,27 @@ function evCard(e) {
     '">' +
     e.tit +
     '</span></div>' +
+    eqTxt(e) +
     chips(e.rg, 3) +
     '</li>'
   );
+}
+/* 지진 상세(연동 가이드라인 v1.5.3 지진 파라미터 Magnitude·Latitude·Longitude·Location·Depth) */
+function eqTxt(e) {
+  var q = e.eq;
+  return q && e.epi
+    ? '<div class="gc-eq" title="발생위치: ' +
+        q.loc +
+        '">규모 <b>' +
+        q.mag.toFixed(1) +
+        '</b> · 깊이 ' +
+        q.dep +
+        'km · 북위 ' +
+        e.epi[1].toFixed(2) +
+        '° 동경 ' +
+        e.epi[0].toFixed(2) +
+        '°</div>'
+    : '';
 }
 function isCard(id) {
   var i = IS[id],
@@ -236,6 +258,26 @@ function drawOccur() {
   $('cntOccur').textContent = S.evList.length;
 }
 var SEEN = {};
+function matchConditionText() {
+  if (!S.ev) return '';
+  var e = EVM[S.ev],
+    m = S.match || { before: 3, after: 3, types: [{ main: e.c[0], mid: e.c[1] }], area: 'event' },
+    a = { event: '발생지역', neighbor: '인접시도', nation: '전국' };
+  return (
+    '발생시각 -' +
+    m.before +
+    '시간 / +' +
+    m.after +
+    '시간 · ' +
+    m.types
+      .map(function (x) {
+        return x.main + ' > ' + x.mid;
+      })
+      .join(', ') +
+    ' · ' +
+    a[m.area]
+  );
+}
 function drawMatch() {
   $('gisResultList').innerHTML =
     S.mList
@@ -245,12 +287,13 @@ function drawMatch() {
         return h;
       })
       .join('') ||
-    '<li class="gis-empty">매칭되는 재난발령이 없습니다.' +
+    '<li class="gis-empty">연관된 재난발령이 없습니다.' +
       (S.ev && !EVM[S.ev].iss.length
         ? '<br><small>재난발생지역 중 연계지역은 지도에 미발령지역으로 표시됩니다.</small>'
         : '') +
       '</li>';
   $('cntMatch').textContent = S.mList.length + '건';
+  $('matchCondition').textContent = matchConditionText();
   if (S.ev) {
     var m = (SEEN[S.ev] = SEEN[S.ev] || {});
     S.mList.forEach(function (k) {
@@ -276,6 +319,7 @@ var MAP = $('gisMap'),
   MODE_NM = ['기본', '2D', '위성'];
 var SH = {
   충청남도: '충남',
+  충청북도: '충북',
   울산광역시: '울산',
   경상북도: '경북',
   강원특별자치도: '강원',
@@ -355,7 +399,7 @@ function ncF(all) {
 function lkF() {
   return S.ly.lk ? lkAll() : [];
 }
-/* 미발령지역 = 재난발생지역 ∩ 연계지역 중 매칭 발령이 나가지 않은 읍면동(전국 재난은 시군구) — 점무늬 */
+/* 미발령지역 = 재난발생지역 ∩ 연계지역 중 연관 발령이 나가지 않은 읍면동(전국 재난은 시군구) — 점무늬 */
 function unF(ev, hl) {
   if (!ev || !S.ly.un) return [];
   var m = hl.map(function (f) {
@@ -826,7 +870,7 @@ function legend(kind, area, only) {
     ex = sel
       ? '<ul class="ar">' +
         (area ? '<li><i class="lg-a"></i>' + area + '</li>' : '') +
-        (S.tab === 'occur' && S.ev ? '<li><i class="lg-a lt"></i>매칭 발령지역</li>' : '') +
+        (S.tab === 'occur' && S.ev ? '<li><i class="lg-a lt"></i>연관 발령지역</li>' : '') +
         (S.tab === 'occur' && S.ev
           ? '<li><i class="lg-a ev"></i>재난발생지역</li>'
           : '<li><i class="lg-a dim"></i>발령지역 외</li>') +
@@ -870,9 +914,9 @@ function render(symOnly) {
   } else if (ev) {
     ids = S.mList;
     keep = ev.fs;
-    lb = ev.nm + ' · 재난발생지역 · ' + (ids.length ? '매칭 발령 ' + ids.length + '건 단말기' : '매칭 발령 없음');
+    lb = ev.nm + ' · 재난발생지역 · ' + (ids.length ? '연관 발령 ' + ids.length + '건 단말기' : '연관 발령 없음');
   }
-  /* 재난 선택 시 매칭 발령지역 전체 연한 노랑(선택 발령은 진한 노랑) */
+  /* 재난 선택 시 연관 발령지역 전체 연한 노랑(선택 발령은 진한 노랑) */
   if (ev)
     hl2 = uniqF(
       [].concat.apply(
@@ -922,7 +966,9 @@ function render(symOnly) {
       ev.epi[1] +
       'N, ' +
       ev.epi[0] +
-      'E">' +
+      'E' +
+      (ev.eq ? ' · 규모 ' + ev.eq.mag.toFixed(1) + ' · 깊이 ' + ev.eq.dep + 'km' : '') +
+      '">' +
       hzi(ev.lv, ev.ic, 'l', ev.nm) +
       '<em>진앙</em></span>';
   $('lySym').innerHTML = h;
@@ -1010,18 +1056,19 @@ function sumBox(a) {
 
 /* ---------- 동작 ---------- */
 function selectGroup(id) {
+  var changed = S.ev !== id;
   S.ev = id;
   S.is = null;
   $('asideDetail').hidden = false;
   GIS.classList.add('dtl-on');
   var e = EVM[id];
+  if (changed || !S.match) S.match = { before: 3, after: 3, types: [{ main: e.c[0], mid: e.c[1] }], area: 'event' };
   $('dtlCtx').innerHTML = '선택한 재난발생정보<b>' + e.c.join(' &gt; ') + ' · ' + e.tit + '</b>';
   $('fMatch').reset();
-  $('selGisPlatform2').innerHTML = '<option value="">시군구 전체</option>';
   applyDetailFilter();
   drawOccur();
   render();
-  msg('[' + e.nm + '] 재난과 매칭되는 재난발령 ' + S.mList.length + '건을 조회하였습니다.');
+  msg('[' + e.nm + '] 재난과 연관된 재난발령 ' + S.mList.length + '건을 조회하였습니다.');
 }
 function selectIssue(id) {
   S.is = S.is === id ? null : id;
@@ -1039,7 +1086,7 @@ function selectIssue(id) {
     );
   } else msg('발령 선택을 해제했습니다.');
 }
-/* 모바일: 매칭 재난발령만 보이는 상태에서 재난발생현황 목록으로 돌아가기(선택·지도 유지) */
+/* 모바일: 연관 재난발령만 보이는 상태에서 재난발생현황 목록으로 돌아가기(선택·지도 유지) */
 function backList() {
   GIS.classList.remove('dtl-on');
   var c = document.querySelector('#gisDisasterList .on');
@@ -1095,31 +1142,252 @@ function loadEvents() {
   render();
   msg('재난발생정보 ' + S.evList.length + '건을 조회하였습니다.');
 }
+/* 샘플 데이터 REGION_ADJ → gis.data.js */
+function regionShort(v) {
+  var alias = {
+    서울특별시: '서울',
+    부산광역시: '부산',
+    대구광역시: '대구',
+    인천광역시: '인천',
+    광주광역시: '광주',
+    대전광역시: '대전',
+    울산광역시: '울산',
+    세종특별자치시: '세종',
+    경기도: '경기',
+    강원특별자치도: '강원',
+    충청북도: '충북',
+    충청남도: '충남',
+    전라북도: '전북',
+    전북특별자치도: '전북',
+    전라남도: '전남',
+    경상북도: '경북',
+    경상남도: '경남',
+    제주특별자치도: '제주',
+    전남광주통합특별시: '전남광주'
+  };
+  v = alias[v] || String(v || '');
+  var a = [
+    '전남광주',
+    '서울',
+    '부산',
+    '대구',
+    '인천',
+    '광주',
+    '대전',
+    '울산',
+    '세종',
+    '경기',
+    '강원',
+    '충북',
+    '충남',
+    '전북',
+    '전남',
+    '경북',
+    '경남',
+    '제주'
+  ];
+  for (var j = 0; j < a.length; j++) if (v.indexOf(a[j]) === 0) return a[j];
+  return '';
+}
+function issueInEventArea(i, e) {
+  return e.rg.some(function (a) {
+    var r = regionShort(a),
+      rest = r ? a.slice(a.indexOf(r) + r.length).trim() : a,
+      city = rest.split(/\s+/)[0];
+    return (
+      i.rg.some(function (x) {
+        return x.indexOf(a) === 0 || a.indexOf(x) === 0;
+      }) ||
+      (city &&
+        (i.sgg === city ||
+          i.rg.some(function (x) {
+            return x.indexOf(city) > -1;
+          }))) ||
+      (!city && r && regionShort(i.sido) === r)
+    );
+  });
+}
+function issueInMatchArea(i, e, area) {
+  if (area === 'nation') return true;
+  var regs = e.rg.map(regionShort).filter(Boolean),
+    ir = regionShort(i.sido);
+  if (area === 'neighbor') {
+    var allow = {};
+    regs.forEach(function (r) {
+      allow[r] = 1;
+      (REGION_ADJ[r] || []).forEach(function (n) {
+        allow[n] = 1;
+      });
+    });
+    return !!allow[ir];
+  }
+  return issueInEventArea(i, e);
+}
+/* 연관 재난발령 검색조건: 선택상자에는 연관 발령 조건(시간·재난유형·지역)에 드는 항목만 표시(2026-12-01) */
+function matchBase() {
+  var e = EVM[S.ev],
+    mt = S.match || { before: 3, after: 3, types: [{ main: e.c[0], mid: e.c[1] }], area: 'event' },
+    et = new Date(e.tm.replace(' ', 'T')).getTime(),
+    tk = mt.types.map(function (x) {
+      return x.main + '|' + x.mid;
+    });
+  return Object.keys(IS).filter(function (k) {
+    var i = IS[k],
+      h = HZ[i.ev] || [],
+      it = i.t || new Date(i.tm.replace(' ', 'T')).getTime();
+    return (
+      isFinite(it) &&
+      it >= et - mt.before * 3600000 &&
+      it <= et + mt.after * 3600000 &&
+      tk.indexOf(h[3] + '|' + h[4]) > -1 &&
+      issueInMatchArea(i, e, mt.area)
+    );
+  });
+}
+function setOpts(id, all, list) {
+  var el = $(id),
+    v = el.value;
+  el.innerHTML =
+    '<option value="">' +
+    all +
+    '</option>' +
+    list
+      .map(function (x) {
+        return '<option>' + x + '</option>';
+      })
+      .join('');
+  el.value = list.indexOf(v) > -1 ? v : '';
+  el.disabled = !list.length;
+}
+function uniq(a) {
+  return a.filter(function (x, i) {
+    return x && a.indexOf(x) === i;
+  });
+}
+function matchOpts() {
+  if (!S.ev) return;
+  var base = matchBase(),
+    T = (S.match && S.match.types) || [{ main: EVM[S.ev].c[0], mid: EVM[S.ev].c[1] }],
+    order = Object.keys(SGG);
+  setOpts(
+    'selMatchLclsf',
+    '대분류 전체',
+    uniq(
+      T.map(function (x) {
+        return x.main;
+      })
+    )
+  );
+  var ml = $('selMatchLclsf').value;
+  setOpts(
+    'selMatchCategory',
+    '중분류 전체',
+    ml
+      ? uniq(
+          T.filter(function (x) {
+            return x.main === ml;
+          }).map(function (x) {
+            return x.mid;
+          })
+        )
+      : []
+  );
+  var sds = uniq(
+    base.map(function (k) {
+      return IS[k].sido;
+    })
+  ).sort(function (a, b) {
+    return order.indexOf(a) - order.indexOf(b);
+  });
+  setOpts('selGisPlatform', '시도 전체', sds);
+  var sd = $('selGisPlatform').value;
+  var sg = uniq(
+      base
+        .filter(function (k) {
+          return IS[k].sido === sd;
+        })
+        .map(function (k) {
+          return IS[k].sgg;
+        })
+    ),
+    so = SGG[sd] || [];
+  setOpts(
+    'selGisPlatform2',
+    '시군구 전체',
+    sd
+      ? sg.sort(function (a, b) {
+          return so.indexOf(a) - so.indexOf(b);
+        })
+      : []
+  );
+  return base;
+}
 function applyDetailFilter(m) {
-  var sd = $('selGisPlatform').value,
+  var base = matchOpts(),
+    ml = $('selMatchLclsf').value,
+    mc = $('selMatchCategory').value,
+    sd = $('selGisPlatform').value,
     sg = $('selGisPlatform2').value,
     kw = $('keywordGisArea').value.trim();
-  S.mList = EVM[S.ev].iss.filter(function (k) {
-    var i = IS[k];
-    return (!sd || i.sido === sd) && (!sg || i.sgg === sg) && (!kw || (i.sys + i.rg.join(' ')).indexOf(kw) > -1);
-  });
+  S.mList = base
+    .filter(function (k) {
+      var i = IS[k],
+        h = HZ[i.ev] || [];
+      return (
+        (!ml || h[3] === ml) &&
+        (!mc || h[4] === mc) &&
+        (!sd || i.sido === sd) &&
+        (!sg || i.sgg === sg) &&
+        (!kw || ((i.tit || '') + ' ' + i.rg.join(' ')).indexOf(kw) > -1)
+      );
+    })
+    .sort(function (a, b) {
+      return (
+        (IS[b].t || new Date(IS[b].tm.replace(' ', 'T')).getTime()) -
+        (IS[a].t || new Date(IS[a].tm.replace(' ', 'T')).getTime())
+      );
+    });
   if (S.is && S.mList.indexOf(S.is) < 0) S.is = null;
   drawMatch();
   if (m) {
     render();
-    msg('매칭 재난발령 ' + S.mList.length + '건으로 필터링하였습니다.');
+    msg('연관 재난발령 ' + S.mList.length + '건으로 필터링하였습니다.');
   }
 }
+function openMatchSettings() {
+  if (!S.ev) return;
+  var e = EVM[S.ev],
+    m = S.match || { before: 3, after: 3, types: [{ main: e.c[0], mid: e.c[1] }], area: 'event' },
+    q = new URLSearchParams({
+      type: e.c[1],
+      main: e.c[0],
+      before: m.before,
+      after: m.after,
+      area: m.area,
+      types: JSON.stringify(m.types)
+    }).toString();
+  openPop('pop/gis_match_cond.html?' + q, 540);
+}
+window.onPopOk = function (key, data) {
+  if (key !== 'gisMatch' || !data || !S.ev) return;
+  S.match = { before: data.before, after: data.after, types: data.types, area: data.area };
+  applyDetailFilter(true);
+};
 function loadLocalIssues() {
   if (badRange('dtLocalFr', 'dtLocalTo')) return;
-  var sd = $('selLocalSido').value,
+  var l = $('selLocalLclsf').value,
+    c = $('selLocalCategory').value,
+    sd = $('selLocalSido').value,
     sg = $('selLocalSgg').value,
     kw = $('keywordLocal').value.trim(),
     fr = $('dtLocalFr').value,
     to = $('dtLocalTo').value;
   S.lList = LOCAL.filter(function (k) {
-    var i = IS[k];
+    var i = IS[k],
+      h = HZ[i.ev] || [];
     return (
+      (!l || h[3] === l) &&
+      (!c || h[4] === c) &&
       (!sd || i.sido === sd) &&
       (!sg || i.sgg === sg) &&
       inRange(i.tm, fr, to) &&
@@ -1134,6 +1402,16 @@ function loadLocalIssues() {
 function fillCategory() {
   var a = CAT[$('selGisLclsf').value] || [];
   $('selGisCategory').innerHTML =
+    '<option value="">중분류 전체</option>' +
+    a
+      .map(function (x) {
+        return '<option>' + x + '</option>';
+      })
+      .join('');
+}
+function fillLocalCategory() {
+  var a = CAT[$('selLocalLclsf').value] || [];
+  $('selLocalCategory').innerHTML =
     '<option value="">중분류 전체</option>' +
     a
       .map(function (x) {
@@ -1546,7 +1824,7 @@ window.scnFocus = function (f) {
   var c = document.querySelector('#gisDisasterList [data-ev="' + f.ev + '"]');
   c && c.scrollIntoView({ block: 'nearest' });
 };
-/* 보고 있는 재난에 매칭되는 발령이 새로 들어오면(토스트를 누르지 않아도) 매칭 발령 목록·재난발령현황 건수·지도에 바로 반영(2026-11-19) */
+/* 보고 있는 재난에 연관된 발령이 새로 들어오면(토스트를 누르지 않아도) 연관 발령 목록·재난발령현황 건수·지도에 바로 반영(2026-11-19) */
 window.onScnFire = function (k) {
   var st = SCN.steps.filter(function (x) {
     return x.k === k;
@@ -1566,7 +1844,7 @@ window.onScnFire = function (k) {
   void c.offsetWidth;
   c.classList.add('flash');
   msg(
-    '보고 있는 재난에 매칭되는 재난발령 ' +
+    '보고 있는 재난에 연관된 재난발령 ' +
       (st.next ? 2 : 1) +
       '건이 추가되었습니다. (관련 발령 ' +
       S.mList.length +
@@ -1598,7 +1876,7 @@ setInterval(function () {
       ch = true;
     }
   });
-  if (S.ev === 'SD' && F.D) {
+  if ((S.ev === 'SD' || S.ev === 'SD2') && F.D) {
     var n = TY.filter(function (r, k) {
       return (DT || F.D) + tyOff(k) <= now;
     }).length;

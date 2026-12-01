@@ -1,4 +1,4 @@
-/* gis_issue_detail (화면정의서 UI-DA02-001-P01) 재난발령 상세 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* gis_issue_detail (화면정의서 UI-DA01-004-P01) 재난발령 상세 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['gis_issue_detail'] = function (location, dlg) {
   /* GIS상황판 지방정부발령 [상세보기]에서 쿼리로 발령 정보를 넘겨받는다(목업). 단독 실행 시 기본 샘플 */
   var Q = new URLSearchParams(location.search),
@@ -41,6 +41,25 @@ DAMS_POP['gis_issue_detail'] = function (location, dlg) {
   $('pOrg').textContent = D.org;
   $('pTit').textContent = D.tit;
   $('popTit').textContent = '재난발령 상세 — ' + D.org;
+  /* CAP 발령 속성(연동 가이드라인 v1.5.3): msgType Alert/Update/Cancel=신규/갱신/취소, scope Public/Restricted/Private=지역/매체/개별 단말, priority 4~0=심각/경계/주의/관심/테스트, status Actual/Exercise/Test=실제/훈련/시험 — 샘플은 재난분류·제목으로 정함 */
+  function capAttr(cat, tit, upd) {
+    var tr = /훈련/.test(tit),
+      p = tr
+        ? ['테스트', 'ter']
+        : /대피|지진/.test(tit + cat)
+          ? ['심각', 'dg']
+          : /경보$/.test(cat)
+            ? ['경계', 'wn']
+            : /주의보$/.test(cat)
+              ? ['주의', 'in']
+              : ['관심', 'sc'];
+    return {
+      msg: upd ? '<span class="badge wn">갱신</span>' : '<span class="badge in">신규</span>',
+      scope: '지역',
+      pri: '<span class="badge ' + p[1] + '">' + p[0] + '</span>',
+      st: tr ? '훈련' : '실제'
+    };
+  }
   var t = $('issue-summary'),
     set = function (k, v) {
       t.querySelector('[data-k=' + k + ']').textContent = v;
@@ -48,22 +67,38 @@ DAMS_POP['gis_issue_detail'] = function (location, dlg) {
   var med = D.md.map(function (m) {
     return (MDN[m[0]] || [m[0]])[0];
   });
+  var ca = capAttr(D.cat, D.tit, Q.get('upd') === '1');
+  ['msg', 'scope', 'pri'].forEach(function (k) {
+    t.querySelector('[data-k=' + k + ']').innerHTML = ca[k];
+  });
   set('sys', D.sys);
   set('cat', D.cat);
-  set('med', med.concat('문자방송').join(', '));
   set('tm', D.tm);
   set('end', D.end);
   set('rgn', D.rg);
-  var has = function (c) {
-      return D.md.some(function (m) {
-        return m[0] === c;
-      });
+  /* 발령매체: 매체마다 칩 하나(줄바꿈), 문자방송은 항상 포함 */
+  $('medChips').innerHTML =
+    D.md
+      .map(function (m) {
+        return '<span class="badge sec">' + esc((MDN[m[0]] || [m[0]])[0]) + '</span>';
+      })
+      .join('') + '<span class="badge sec">문자방송</span>';
+  /* 발령 문구: 실제 발령된 문구 유형만 표시(전광판·음성·문자), 왼쪽에 그 문구를 쓴 매체 */
+  var pick = function (cs) {
+      return D.md
+        .filter(function (m) {
+          return cs.indexOf(m[0]) >= 0;
+        })
+        .map(function (m) {
+          return (MDN[m[0]] || [m[0]])[0];
+        });
     },
-    none = '<span class="c-dis">해당 매체로 발령되지 않았습니다.</span>';
-  $('msgBoard').innerHTML = has('LDB') || has('CDB') ? esc('[' + D.org + '] ' + nm + ' 발령\n' + D.tit) : none;
-  var v = has('VNO') || has('VBS') || has('RAS');
-  $('msgVoice').innerHTML = v
-    ? esc(
+    MS = [
+      ['ri-tv-2-line', '전광판 표출 문구', pick(['LDB', 'CDB']), '[' + D.org + '] ' + nm + ' 발령\n' + D.tit],
+      [
+        'ri-volume-up-line',
+        '음성 방송 문구',
+        pick(['VBS', 'VNO', 'RAS']),
         '주민 여러분께 알려드립니다. ' +
           D.org +
           ' 지역에 ' +
@@ -71,11 +106,29 @@ DAMS_POP['gis_issue_detail'] = function (location, dlg) {
           '이(가) 발령되었습니다. ' +
           D.tit +
           '. 안전에 유의하여 주시기 바랍니다.'
-      )
-    : none;
-  $('msgSms').innerHTML = esc(
-    '[' + D.org + '] ' + D.tm.slice(11, 16) + ' ' + nm + ' 발령. ' + D.tit + '. 행동요령을 확인 바랍니다.'
-  );
+      ],
+      [
+        'ri-message-2-line',
+        '문자방송 문구',
+        ['문자방송'],
+        '[' + D.org + '] ' + D.tm.slice(11, 16) + ' ' + nm + ' 발령. ' + D.tit + '. 행동요령을 확인 바랍니다.'
+      ]
+    ];
+  $('issue-message').innerHTML = MS.filter(function (x) {
+    return x[2].length;
+  })
+    .map(function (x) {
+      return (
+        '<div class="mr"><div class="mh"><span>' +
+        x[1] +
+        '</span>' +
+        (x[2][0] === '문자방송' ? '' : '<small>' + esc(x[2].join(' · ')) + '</small>') +
+        '</div><div class="mb">' +
+        esc(x[3]) +
+        '</div></div>'
+      );
+    })
+    .join('');
   /* 단말기 목록: 매체별 [전체,성공,실패,미수신] 건수로 생성 */
   var DEV = [],
     REASON = ['단말기 응답 시간 초과(30초)', '통신 모듈 오류', '전원 차단 상태'];
@@ -187,6 +240,9 @@ DAMS_POP['gis_issue_detail'] = function (location, dlg) {
   window.onTab = function () {
     popResize();
   };
-  return { drawDev: typeof drawDev === 'function' ? drawDev : undefined };
+  return {
+    capAttr: typeof capAttr === 'function' ? capAttr : undefined,
+    drawDev: typeof drawDev === 'function' ? drawDev : undefined
+  };
 };
-DAMS_POP['gis_issue_detail'].names = ['drawDev', 'onSearch', 'onTab'];
+DAMS_POP['gis_issue_detail'].names = ['capAttr', 'drawDev', 'onSearch', 'onTab'];

@@ -1,4 +1,4 @@
-/* log_dsblty_form (화면정의서 UI-DA08-004-P01) 장애 접수 및 조치 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* log_dsblty_form (화면정의서 UI-DA01-031-P01) 장애 접수 및 조치 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['log_dsblty_form'] = function (location, dlg) {
   var Q = new URLSearchParams(location.search),
     $id = function (i) {
@@ -16,7 +16,6 @@ DAMS_POP['log_dsblty_form'] = function (location, dlg) {
     $id('popTit').textContent = '장애 접수 및 조치 (수정)';
     $id('m_srvr_cd').value = Q.get('srv') || '';
     if (Q.get('org')) $id('m_inst_cd').value = Q.get('org');
-    if (Q.get('ds')) $id('m_data_se_cd').value = Q.get('ds');
     $id('m_dsblty_se_cd').value = Q.get('se') || '';
     var a = (Q.get('oc') || '').split(' '),
       b = (Q.get('rs') || '').split(' ');

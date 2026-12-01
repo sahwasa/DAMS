@@ -3,13 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>시스템 소개 | 재난 예경보 통합관리시스템</title>
+<title>사용이력 | 재난 예경보 통합관리시스템</title>
 <link rel="icon" href="images/favicon.ico" type="image/x-icon">
 <link rel="stylesheet" href="font/pretendard-gov/pretendardvariable-gov.css">
 <link rel="stylesheet" href="font/remixicon/remixicon.css">
 <link rel="stylesheet" href="css/main.css">
-
-<link rel="stylesheet" href="css/pages/guide_intro.css">
 
 </head>
 
@@ -26,7 +24,7 @@
       <li><a href="warn_monitor.html">재난 예경보 현황</a></li>
       <li><a href="plat_org.html">통합플랫폼관리</a></li>
       <li><a href="stat_event.html">통계</a></li>
-      <li><a href="guide_intro.html">이용안내</a></li>
+      <li><a href="guide_manual.html">이용안내</a></li>
       <li><a href="sys_user.html">시스템관리</a></li>
       <li><a href="log_sms.html">시스템 이력</a></li>
     </ul>
@@ -44,16 +42,20 @@
 
   <div class="body">
     <!-- LNB -->
-    <!-- LNB 이용안내: 현재 메뉴 .on은 common.js markOn()이 표시 -->
+    <!-- LNB 시스템 이력: 현재 메뉴 .on은 common.js markOn()이 표시 -->
     <nav class="lnb">
       <div class="lnb-tab"><button type="button" class="on" data-lnb="menu">메뉴</button><button type="button" data-lnb="fav">즐겨찾기</button><button type="button" data-lnb="recent">최근접속</button></div>
-      <div class="lnb-tit">이용안내</div>
+      <div class="lnb-tit">시스템 이력</div>
       <div class="lnb-menu" id="lnbMenu" tabindex="-1">
         <ul class="d2">
-          <li><a href="guide_intro.html">시스템 소개</a></li>
-          <li><a href="guide_manual.html">시스템 매뉴얼</a></li>
-          <li><a href="guide_notice.html">공지사항</a></li>
-          <li><a href="guide_faq.html">FAQ</a></li>
+          <li><a href="log_sms.html">문자전송이력</a></li>
+          <li><a href="log_access.html">접속이력</a></li>
+          <li><a href="log_use.html">사용이력</a></li>
+          <li><a href="log_job.html">작업이력</a></li>
+          <li><a href="log_dsblty.html">장애이력</a></li>
+          <li><a href="log_syslog.html">시스템 로그</a></li>
+          <li><a href="log_data.html">데이터송수신이력</a></li>
+          <li><a href="log_privacy.html">개인정보 접근이력</a></li>
         </ul>
       </div>
       <button type="button" class="lnb-fold" data-fold title="메뉴 접기/펼치기"><i class="ri-arrow-left-s-line"></i></button>
@@ -65,69 +67,60 @@
       <main class="work" id="content" tabindex="-1">
         <div class="page-head">
           <div>
-            <h2 class="tit">시스템 소개<button type="button" class="star" title="즐겨찾기" data-star><i class="ri-star-line"></i></button></h2>
-            <ul class="bread"><li><a href="gis.html" title="홈"><i class="ri-home-4-line home"></i></a></li><li><a href="guide_intro.html">이용안내</a></li><li><a href="guide_intro.html">시스템 소개</a></li></ul>
+            <h2 class="tit">사용이력<button type="button" class="star" title="즐겨찾기" data-star><i class="ri-star-line"></i></button></h2>
+            <ul class="bread"><li><a href="gis.html" title="홈"><i class="ri-home-4-line home"></i></a></li><li><a href="log_sms.html">시스템 이력</a></li><li><a href="log_use.html">사용이력</a></li></ul>
           </div>
         </div>
 
         <!-- ===== 업무영역 (화면별 교체) ===== -->
-<div class="intro-hero">
-  <div class="tx">
-    <span class="eyebrow">국가재난안전 표준연계망</span>
-    <h3>재난 예경보 통합관리시스템<small>DAMS · Disaster Alert Management System</small></h3>
-    <p>DAMS는 행정안전부와 지방정부가 운영하는 재난 예경보 시스템(자동음성통보, 재해문자전광판, 마을방송, 자동우량경보 등)을 표준 규격으로 연계하여, 재난 발생 시 신속하고 누락 없는 예경보 발령과 전국 단말기의 실시간 가동 상태를 통합 관제하는 플랫폼입니다.</p>
-  </div>
-  <dl class="kpis">
-    <div class="kpi"><dt>연계 지방정부</dt><dd class="c-pri">243<small>개 기관</small></dd></div>
-    <div class="kpi"><dt>운영 단말기</dt><dd>1,452<small>대</small></dd></div>
-    <div class="kpi"><dt>2026년 재난발령</dt><dd>326<small>건</small></dd></div>
-  </dl>
-</div>
-
-<div class="sub-head"><h3>주요 기능</h3></div>
-<div class="col4 feat">
-  <div class="card"><div class="card-b"><span class="ic"><i class="ri-broadcast-line"></i></span><div><b>신속한 전파</b><p>재난 발령 즉시 관할 지방정부 통합플랫폼을 거쳐 단말기까지 발령 통보문을 전파하고 결과를 수신합니다.</p></div></div></div>
-  <div class="card"><div class="card-b"><span class="ic"><i class="ri-map-2-line"></i></span><div><b>GIS 기반 상황판</b><p>전국 단말기 위치와 가청반경, 발령 지역·경보 단계를 지도에서 한눈에 확인합니다.</p></div></div></div>
-  <div class="card"><div class="card-b"><span class="ic"><i class="ri-shield-check-line"></i></span><div><b>표준 연계검증</b><p>신규 연계 시 통보문·단말 제원·상태정보를 자동 점검하고 연계확인서를 발급합니다.</p></div></div></div>
-  <div class="card"><div class="card-b"><span class="ic"><i class="ri-bar-chart-box-line"></i></span><div><b>통계·이력 관리</b><p>재난발령·단말기 통계와 문자전송·송수신·장애 이력을 조회하고 품질을 관리합니다.</p></div></div></div>
-</div>
-
-<div class="sub-head"><h3>연계 구성</h3></div>
-<div class="flow">
-  <div class="nd"><b>NDMS · 재난 발령기관</b><ul><li>행정안전부 상황실</li><li>기상청·산림청 등 특보 정보</li></ul></div><i class="ri-arrow-right-line"></i>
-  <div class="nd on"><b>DAMS (중앙)</b><ul><li>발령 통보문(CAP) 송수신</li><li>단말 제원·상태정보 수집</li><li>연계현황 모니터링·통계</li></ul></div><i class="ri-arrow-left-right-line"></i>
-  <div class="nd"><b>지방정부 통합플랫폼</b><ul><li>17개 시도 · 226개 시군구</li><li>표준 인터페이스 연계</li></ul></div><i class="ri-arrow-right-line"></i>
-  <div class="nd"><b>예경보 단말기</b><ul><li>자동음성통보 · 재해문자전광판</li><li>마을방송 · 자동우량경보</li></ul></div>
-</div>
-
-<div class="col2">
-  <div>
-    <div class="sub-head mt24"><h3>메뉴 안내</h3></div>
-    <table class="tbl"><caption class="blind">메뉴 안내</caption>
-      <colgroup><col class="u-w160px"><col></colgroup>
-      <tbody>
-        <tr><th><a href="gis.html" class="c-pri">GIS상황판</a></th><td>재난 발령·발생 현황과 단말기 상태를 지도 기반으로 표출</td></tr>
-        <tr><th><a href="warn_monitor.html" class="c-pri">재난 예경보 현황</a></th><td>연계현황 모니터링, 재난발생현황, 재난발령현황 조회</td></tr>
-        <tr><th><a href="plat_org.html" class="c-pri">통합플랫폼관리</a></th><td>연계기관, 계정, 단말기 현황 관리</td></tr>
-        <tr><th><a href="stat_event.html" class="c-pri">통계</a></th><td>재난발령통계, 단말기통계</td></tr>
-        <tr><th><a href="guide_manual.html" class="c-pri">이용안내</a></th><td>시스템 매뉴얼, 공지사항, FAQ</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div>
-    <div class="sub-head mt24"><h3>운영 안내</h3></div>
-    <table class="tbl"><caption class="blind">운영 안내</caption>
-      <colgroup><col class="u-w160px"><col></colgroup>
-      <tbody>
-        <tr><th>운영기관</th><td>행정안전부 재난정보통신과</td></tr>
-        <tr><th>운영시간</th><td>24시간 365일 (정기점검: 매월 셋째 주 수요일 02:00~04:00)</td></tr>
-        <tr><th>문의</th><td>재난예경보 통합상황실 044-205-1234 · <a href="guide_faq.html" class="c-pri">자주 묻는 질문(FAQ)</a></td></tr>
-        <tr><th>권장 환경</th><td>Chrome · Edge 최신 버전, 해상도 1600×900 이상</td></tr>
-        <tr><th>시스템 버전</th><td>v1.0.0 (2026-10-30)</td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
+        <!-- 사용이력 (2026-12-01 시스템 사용이력을 접속이력·사용이력 메뉴로 분리) -->
+      <form class="sch-box one" id="useForm">
+        <div class="rows">
+          <div class="it c2"><span class="lb req">기간</span>
+            <div class="range"><span class="inp-ico inp-date"><input type="date" class="inp" id="useFr" name="useFr" value="2026-09-30" title="시작일" required data-label="기간 시작일"></span><span>~</span><span class="inp-ico inp-date"><input type="date" class="inp" id="useTo" name="useTo" value="2026-10-30" title="종료일" required data-label="기간 종료일"></span></div>
+          </div>
+          <div class="it"><label for="useSe">구분</label><select class="sel" id="useSe" name="useSe" data-f="4"><option value="">전체</option><option>조회</option><option>등록</option><option>수정</option><option>삭제</option><option>다운로드</option></select></div>
+          <div class="it"><label for="useWrd">검색어</label>
+            <div class="flex"><select class="sel" id="useType" name="searchType" title="검색 유형"><option value="2,3">전체</option><option value="2">접속 ID</option><option value="2">사용자명</option><option value="3">메뉴명</option></select><input class="inp" id="useWrd" name="srchWrd" maxlength="100" placeholder="검색어 입력" title="검색어" data-f="2"></div></div>
+        </div>
+        <div class="ctrl">
+          <button type="reset" class="btn btn-rst"><i class="ri-refresh-line"></i>초기화</button>
+          <button type="submit" class="btn btn-sch"><i class="ri-search-line"></i>검색</button>
+        </div>
+      </form>
+      <div class="sub-head">
+        <h3>사용이력 목록</h3><span class="cnt">전체<b id="useCnt">1,284</b>건</span>
+        <div class="grid-top">
+          <select class="sel" id="useSize" name="pageSize" title="목록노출건수"><option value="15">15개</option><option value="30">30개</option><option value="50">50개</option><option value="100">100개</option></select>
+          <button type="button" class="btn s btn-line" onclick="applySize('use')">적용</button>
+        </div>
+      </div>
+      <div class="grid-wrap">
+        <table class="grid">
+          <caption class="blind">사용이력 목록</caption>
+          <colgroup><col class="u-w80px"><col class="u-w170px"><col class="u-w180px"><col class="u-w280px"><col class="u-w100px"><col></colgroup>
+          <thead><tr><th>번호</th><th class="sort desc">일시</th><th class="sort">사용자</th><th class="sort">메뉴</th><th class="sort">구분</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>1,284</td><td>2026-10-30 14:22:05</td><td class="t-l">admin(홍*동)</td><td class="t-l">시스템관리 &gt; 사용자관리</td><td><span class="badge in">조회</span></td><td class="t-l">사용자 상세 조회(mois_dr02)</td></tr>
+            <tr><td>1,283</td><td>2026-10-30 14:18:40</td><td class="t-l">admin(홍*동)</td><td class="t-l">시스템관리 &gt; 사용자관리</td><td><span class="badge wn">수정</span></td><td class="t-l">사용자 권한 변경(mois_dr02 : 사용자 → 운영자)</td></tr>
+            <tr><td>1,282</td><td>2026-10-30 14:10:41</td><td class="t-l">admin(홍*동)</td><td class="t-l">시스템관리 &gt; 사용자관리</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
+            <tr><td>1,281</td><td>2026-10-30 11:52:19</td><td class="t-l">mois_sit01(이*황)</td><td class="t-l">통계 &gt; 재난발령통계</td><td><span class="badge sc">다운로드</span></td><td class="t-l">재난별 통계 엑셀 다운로드</td></tr>
+            <tr><td>1,280</td><td>2026-10-30 11:47:03</td><td class="t-l">mois_sit01(이*황)</td><td class="t-l">통합플랫폼관리 &gt; 계정관리</td><td><span class="badge pri">등록</span></td><td class="t-l">연계 계정 등록(울산광역시)</td></tr>
+            <tr><td>1,279</td><td>2026-10-30 11:40:26</td><td class="t-l">mois_sit01(이*황)</td><td class="t-l">재난 예경보 현황 &gt; 재난발령현황</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
+            <tr><td>1,278</td><td>2026-10-30 10:05:12</td><td class="t-l">mois_opr01(박*영)</td><td class="t-l">시스템 이력 &gt; 작업이력</td><td><span class="badge pri">등록</span></td><td class="t-l">작업이력 등록(정기점검)</td></tr>
+            <tr><td>1,277</td><td>2026-10-30 09:20:17</td><td class="t-l">mois_opr01(박*영)</td><td class="t-l">시스템 이력 &gt; 장애이력</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
+            <tr><td>1,276</td><td>2026-10-30 09:15:30</td><td class="t-l">mois_opr01(박*영)</td><td class="t-l">시스템관리 &gt; 시스템 자원 모니터링</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
+            <tr><td>1,275</td><td>2026-10-29 17:40:02</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">재난 예경보 현황 &gt; 재난발령현황</td><td><span class="badge sc">다운로드</span></td><td class="t-l">CAP파일 다운로드(울산광역시 동구 강풍주의보)</td></tr>
+            <tr><td>1,274</td><td>2026-10-29 17:12:48</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">이용안내 &gt; 공지사항</td><td><span class="badge dg">삭제</span></td><td class="t-l">공지사항 삭제(시스템 점검 안내)</td></tr>
+            <tr><td>1,273</td><td>2026-10-29 16:58:31</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">통합플랫폼관리 &gt; 연계기관현황</td><td><span class="badge wn">수정</span></td><td class="t-l">연계기관 수정(충청북도 청주시)</td></tr>
+            <tr><td>1,272</td><td>2026-10-29 16:42:05</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">GIS상황판</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
+            <tr><td>1,271</td><td>2026-10-29 16:40:31</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">통합플랫폼관리 &gt; 단말기현황</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
+            <tr><td>1,270</td><td>2026-10-29 16:40:20</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">통계 &gt; 단말기통계</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
+            <tr class="nodata" hidden><td colspan="6">검색된 결과가 없습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="paging" id="usePg" data-total="86" data-page="1"></div>
         <!-- ===== 업무영역 끝 ===== -->
       </main>
     </div>
@@ -196,5 +189,6 @@
 <script src="js/pop/com_myinfo.js"></script>
 <script src="js/pop/com_msg.js"></script>
 
+<script src="js/pages/log_use.js"></script>
 </body>
 </html>

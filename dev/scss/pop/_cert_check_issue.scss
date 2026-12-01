@@ -1,5 +1,5 @@
 @use "../abstracts" as *;
-// cert_check_issue (화면정의서 UI-DA09-002-P01) 연계확인서 발급 승인 — dialog 안으로 한정
+// cert_check_issue (화면정의서 UI-DA01-036-P01) 연계확인서 발급 승인 — dialog 안으로 한정
 .pop-dlg[data-pop="cert_check_issue"] {
   .sgg-hd {
     @include flex-c($gap: $sp-12);

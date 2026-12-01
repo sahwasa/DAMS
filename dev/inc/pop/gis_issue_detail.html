@@ -1,4 +1,4 @@
-<!-- gis_issue_detail (화면정의서 UI-DA02-001-P01) 재난발령 상세 (팝업: openPop으로 dialog에 띄움) -->
+<!-- gis_issue_detail (화면정의서 UI-DA01-004-P01) 재난발령 상세 (팝업: openPop으로 dialog에 띄움) -->
 <template id="pop-gis_issue_detail" data-w="900">
 <div class="pop w900" role="dialog" aria-modal="true" aria-labelledby="popTit">
   <div class="pop-head"><h2 id="popTit">재난발령 상세</h2><button type="button" class="close" title="닫기" onclick="closePop()"><i class="ri-close-line"></i></button></div>
@@ -13,17 +13,17 @@
     <div id="pnlIssue">
       <table class="tbl" id="issue-summary">
         <caption class="blind">발령정보 상세</caption>
-        <colgroup><col class="u-w100px"><col><col class="u-w100px"><col><col class="u-w100px"><col></colgroup>
+        <colgroup><col class="u-w100px"><col><col class="u-w100px"><col></colgroup>
         <tbody>
-          <tr><th>연계시스템</th><td data-k="sys"></td><th>재난분류</th><td data-k="cat"></td><th>발령매체</th><td data-k="med"></td></tr>
-          <tr><th>발령시각</th><td data-k="tm"></td><th>종료시각</th><td data-k="end"></td><th>발령지역</th><td data-k="rgn"></td></tr>
+          <tr><th>연계시스템</th><td data-k="sys"></td><th>재난분류</th><td data-k="cat"></td></tr>
+          <tr><th>발령시각</th><td data-k="tm"></td><th>종료시각</th><td data-k="end"></td></tr>
+          <tr><th>발령지역</th><td data-k="rgn"></td><th>발령범위</th><td data-k="scope"></td></tr>
+          <tr><th>통보구분</th><td data-k="msg"></td><th>우선순위</th><td data-k="pri"></td></tr>
+          <tr><th>발령매체</th><td colspan="3"><div class="md-chips" id="medChips"></div></td></tr>
         </tbody>
       </table>
-      <div class="col3 mt16" id="issue-message">
-        <div class="card"><div class="card-h"><i class="ri-tv-2-line"></i>재해문자전광판</div><div class="card-b pre" id="msgBoard"></div></div>
-        <div class="card"><div class="card-h" title="마을방송 / 자동음성 통보 / 자동 우량경보"><i class="ri-volume-up-line"></i>마을방송·자동음성·우량경보</div><div class="card-b pre" id="msgVoice"></div></div>
-        <div class="card"><div class="card-h"><i class="ri-message-2-line"></i>문자방송</div><div class="card-b pre" id="msgSms"></div></div>
-      </div>
+      <div class="sub-head mt16"><h3 class="h4">발령 문구</h3></div>
+      <div id="issue-message"></div>
     </div>
 
     <!-- [탭2] 단말기 발령이력 (GIS 제외) -->

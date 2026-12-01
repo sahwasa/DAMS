@@ -24,7 +24,7 @@
       <li><a href="warn_monitor.html">재난 예경보 현황</a></li>
       <li><a href="plat_org.html">통합플랫폼관리</a></li>
       <li><a href="stat_event.html">통계</a></li>
-      <li><a href="guide_intro.html">이용안내</a></li>
+      <li><a href="guide_manual.html">이용안내</a></li>
       <li><a href="sys_user.html">시스템관리</a></li>
       <li><a href="log_sms.html">시스템 이력</a></li>
     </ul>
@@ -77,7 +77,7 @@
     <div class="it"><label for="smsRcptnYn">문자수신</label><select class="sel" id="smsRcptnYn" name="smsRcptnYn"><option value="">전체</option><option value="Y">수신</option><option value="N">미수신</option></select></div>
     <div class="it"><label for="acntLckYn">계정잠금</label><select class="sel" id="acntLckYn" name="acntLckYn"><option value="">전체</option><option value="Y">잠김</option><option value="N">정상</option></select></div>
     <div class="it c2"><label for="searchType">검색어</label>
-      <div class="flex w100"><select class="sel" id="searchType" name="searchType" title="검색 유형"><option value="userId">사용자 ID</option><option value="userNm" selected>사용자명</option><option value="instNm">기관명</option></select><input class="inp" id="userSearchKeyword" name="userSearchKeyword" maxlength="100" placeholder="검색어 입력 후 Enter" title="검색어"></div>
+      <div class="flex w100"><select class="sel" id="searchType" name="searchType" title="검색 유형"><option value="">전체</option><option value="userId">사용자 ID</option><option value="userNm">사용자명</option><option value="instNm">기관명</option></select><input class="inp" id="userSearchKeyword" name="userSearchKeyword" maxlength="100" placeholder="검색어 입력 후 Enter" title="검색어"></div>
     </div>
   </div>
   <div class="ctrl">
@@ -176,7 +176,7 @@
 </template>
 
 
-<!-- sys_user_detail (화면정의서 UI-DA07-001-P01) 사용자 상세정보 (팝업: openPop으로 dialog에 띄움) -->
+<!-- sys_user_detail (화면정의서 UI-DA01-021-P01) 사용자 상세정보 (팝업: openPop으로 dialog에 띄움) -->
 <template id="pop-sys_user_detail" data-w="760">
 <div class="pop w760" role="dialog" aria-modal="true" aria-labelledby="popTit">
   <div class="pop-head"><h2 id="popTit">사용자 상세정보</h2><button type="button" class="close" title="닫기" onclick="closeDetail()"><i class="ri-close-line"></i></button></div>

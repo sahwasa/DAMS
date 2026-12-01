@@ -26,7 +26,7 @@
       <li><a href="warn_monitor.html">재난 예경보 현황</a></li>
       <li><a href="plat_org.html">통합플랫폼관리</a></li>
       <li><a href="stat_event.html">통계</a></li>
-      <li><a href="guide_intro.html">이용안내</a></li>
+      <li><a href="guide_manual.html">이용안내</a></li>
       <li><a href="sys_user.html">시스템관리</a></li>
       <li><a href="log_sms.html">시스템 이력</a></li>
     </ul>
@@ -69,60 +69,76 @@
         </div>
 
         <!-- ===== 업무영역 (화면별 교체) ===== -->
+<ul class="tab">
+  <li class="on"><button type="button" data-tab="tabType">매체별 통계</button></li>
+  <li><button type="button" data-tab="tabRegion">지역별 통계</button></li>
+  <li><button type="button" data-tab="tabStatus">접속상태 통계</button></li>
+</ul>
 <form class="sch-box one" id="schForm">
   <div class="rows r1">
     <div class="it c2" id="periodCond"><label for="selPeriodType">기간</label>
       <div class="flex w100">
-        <select class="sel" id="selPeriodType" name="selPeriodType" onchange="changePeriodType(this.value)"><option value="year" selected>연간</option><option value="quarter">분기</option><option value="month">월간</option><option value="custom">사용자지정</option></select>
+        <select class="sel" id="selPeriodType" name="selPeriodType" onchange="changePeriodType(this.value)"><option value="year" selected>연간</option><option value="month">월간</option><option value="yrange">연도 범위</option><option value="custom">직접설정</option></select>
         <select class="sel" id="selYear" name="selYear" title="연도"><option>2026년</option></select>
         <select class="sel" id="selMonth" name="selMonth" title="월" hidden><option>1월</option><option>2월</option><option>3월</option><option>4월</option><option>5월</option><option>6월</option><option>7월</option><option>8월</option><option>9월</option><option selected>10월</option><option>11월</option><option>12월</option></select>
-        <select class="sel" id="selQuarter" name="selQuarter" title="분기" hidden><option>1분기</option><option>2분기</option><option>3분기</option><option selected>4분기</option></select>
+        <div class="range" id="yearRange" hidden><select class="sel" id="selYearFrom" name="selYearFrom" title="시작 연도"><option value="2026">2026년</option><option value="2027">2027년</option><option value="2028">2028년</option><option value="2029">2029년</option><option value="2030">2030년</option></select><span>~</span><select class="sel" id="selYearTo" name="selYearTo" title="끝 연도"><option value="2026">2026년</option><option value="2027">2027년</option><option value="2028">2028년</option><option value="2029">2029년</option><option value="2030">2030년</option></select></div>
         <div class="range" id="periodRange" hidden><span class="inp-ico inp-date"><input type="date" class="inp" id="startDate" name="startDate" value="2026-01-01" title="시작일"></span><span>~</span><span class="inp-ico inp-date"><input type="date" class="inp" id="endDate" name="endDate" value="2026-10-30" title="종료일"></span><span class="f-msg mt0">최대 1년</span></div>
       </div>
     </div>
-    <div class="it c2" id="regionCond"><label for="regionUnit">지역</label><select class="sel" id="regionUnit" name="regionUnit" title="지역 단위" onchange="rgOpts(this.value)"><option value="sido" selected>시도별</option><option value="sgg">시군구별</option></select><select class="sel" id="rgSido" name="rgSido" title="시도" onchange="rgChg()"><option value="">전국</option><option>전남광주통합특별시</option><option>대전광역시</option><option>울산광역시</option><option>경기도</option><option>강원특별자치도</option><option>충청남도</option><option>경상북도</option></select><select class="sel" id="rgSgg" name="rgSgg" title="시군구" hidden><option value="">시군구 전체</option></select>
-    </div>
-    <div class="it"><label for="selDevice">매체구분</label><select class="sel" id="selDevice" name="selDevice"><option value="">전체</option><option value="01">자동음성통보</option><option value="02">재해문자전광판</option><option value="03">마을방송</option><option value="04">자동우량경보</option></select></div>
+    <div class="it c2" id="regionCond"><label for="rgSido">지역</label><div class="flex w100"><select class="sel" id="rgSido" name="rgSido" title="시도" onchange="rgChg()"><option value="">전국</option></select><select class="sel" id="rgSgg" name="rgSgg" title="시군구" disabled><option value="">전체</option></select></div></div>
+    <div class="it" id="devCond" hidden><label for="selDevice">매체구분</label><select class="sel" id="selDevice" name="selDevice"><option value="">전체</option><option value="01">자동음성통보</option><option value="02">재해문자전광판</option><option value="03">마을방송</option><option value="04">자동우량경보</option></select></div>
   </div>
   <div class="ctrl">
     <button type="reset" class="btn btn-rst"><i class="ri-refresh-line"></i>초기화</button>
     <button type="submit" class="btn btn-sch"><i class="ri-search-line"></i>검색</button>
   </div>
 </form>
+<div class="st-disp" id="stDisp"><p class="st-note st-calc" title="설치 대수 = 조회 기간 마지막 일자에 수신된 제원정보 단말기 수 · 연결·끊김 = 일자별 단말기 최종 상태정보(접속 정보) 1건 · 전체 = 연결 + 끊김(설치 대수 × 일수) · 접속률 = 연결 ÷ 전체 × 100"><i class="ri-information-line"></i><span><b>산정기준</b> 설치 대수 = 조회 기간 마지막 일자에 수신된 제원정보 단말기 수 · 연결·끊김 = 일자별 단말기 최종 상태정보 1건 · 접속률 = 연결 ÷ (연결 + 끊김) × 100</span></p><span class="lb">표출방식</span>
+  <select class="sel" id="dispPer" title="기간 표출 단위" onchange="dispChg()"><option value="y">연도별</option><option value="m" selected>월별</option><option value="d">일별</option></select>
+  <select class="sel" id="regionUnit" title="지역 표출 단위" onchange="setUnit(this.value)" hidden><option value="sido" selected>시도별</option><option value="sgg">시군구별</option></select>
+</div>
 
-<ul class="tab">
-  <li class="on"><button type="button" data-tab="tabType">매체별 통계</button></li>
-  <li><button type="button" data-tab="tabRegion">지역별 통계</button></li>
-  <li><button type="button" data-tab="tabStatus">상태별 통계</button></li>
-</ul>
-<p class="st-note st-calc"><i class="ri-information-line"></i><span><b>산정기준</b> 설치 대수 = 조회 종료일 기준 운영중인 단말기 수(사용중지 제외) · 전체(기대 수신) = 운영 단말기 수 × 운영 시간(1시간 1회 상태 수신) · 수신율 = 연결 ÷ 전체 × 100</span></p>
 
 
 <!-- [탭1] 매체별 -->
 <div id="tabType">
   <div class="col-lr u-cols-5-5">
-    <div class="card"><div class="card-h" title="설치 대수(막대)와 수신율(보조)">매체구분별 단말기 설치 현황<span class="sub">(설치 대수 · 수신율)</span><span class="st-cond" data-cond></span>
+    <div class="card"><div class="card-h">매체구분별 단말기 설치 현황<span class="st-cond" data-cond></span>
       <div class="btns" id="dmMode" role="group" aria-label="차트 종류"><button type="button" class="btn s ico btn-pri" title="가로 막대" aria-label="가로 막대" onclick="dmMode(this,'h')"><i class="ri-bar-chart-horizontal-line"></i></button><button type="button" class="btn s ico btn-line" title="세로 막대" aria-label="세로 막대" onclick="dmMode(this,'v')"><i class="ri-bar-chart-line"></i></button><button type="button" class="btn s ico btn-line" title="비율" aria-label="비율" onclick="dmMode(this,'d')"><i class="ri-donut-chart-line"></i></button></div><button type="button" class="btn s btn-line ico img-dn" title="차트 이미지 다운로드(PNG)" onclick="chartPng('매체구분별 단말기 설치 현황',this)"><i class="ri-image-line"></i></button></div>
       <div class="card-b"><div class="dm-cat" id="deviceTypeChart"></div></div></div>
-    <div class="card"><div class="card-h"><span id="dmTrTit">설치 대수·수신율 추이</span><span class="st-cond" data-cond></span><button type="button" class="btn s btn-line ico img-dn" title="차트 이미지 다운로드(PNG)" onclick="chartPng(document.getElementById('dmTrTit').textContent,this)"><i class="ri-image-line"></i></button></div>
+    <div class="card"><div class="card-h"><span id="dmTrTit">설치 대수·접속률 추이</span><span class="st-cond" data-cond></span><button type="button" class="btn s btn-line ico img-dn" title="차트 이미지 다운로드(PNG)" onclick="chartPng(document.getElementById('dmTrTit').textContent,this)"><i class="ri-image-line"></i></button></div>
       <div class="card-b"><div class="md-tr" id="dmTrend"></div></div></div>
   </div>
+  <!-- 표: 차트 아래 각각(2026-12-01) — 설치 현황(전체 열 삭제) / 접속률 추이(표출방식 단위) -->
+  <div class="col-lr dv-tbls u-cols-5-5">
   <div class="tbl-acc" id="dvTblWrapAcc">
-  <div class="sub-head" onclick="tglTbl(event,'dvTblWrap')" title="표 펼치기/접기"><i class="ri-arrow-right-s-line acc-ico"></i><h3>매체별 통계</h3><span class="cnt">전체<b>4</b>건</span>
-    <div class="grid-top"><span class="acc-lb">표 펼치기</span><button type="button" class="btn s btn-dark" onclick="doExcel('단말기 매체별 통계')"><i class="ri-file-excel-2-line"></i>엑셀다운로드</button></div>
+  <div class="sub-head" onclick="tglTbl(event,'dvTblWrap')" title="표 펼치기/접기"><i class="ri-arrow-right-s-line acc-ico"></i><h3>단말기 설치 현황</h3><span class="cnt">전체<b>4</b>건</span>
+    <div class="grid-top"><span class="acc-lb">표 펼치기</span><button type="button" class="btn s btn-dark" onclick="doExcel('단말기 설치 현황')"><i class="ri-file-excel-2-line"></i>엑셀다운로드</button></div>
   </div>
   <div class="grid-wrap" id="dvTblWrap" hidden>
-    <table class="grid"><caption class="blind">매체별 통계</caption>
-      <colgroup><col><col class="u-w100px"><col class="u-w140px"><col class="u-w130px"><col class="u-w100px"><col class="u-w84px"></colgroup>
-      <thead><tr><th>매체구분</th><th class="sort">설치(대)</th><th class="sort" data-tip="운영 단말기 수 × 운영 시간">전체(기대 수신)</th><th class="sort">연결(건)</th><th class="sort">끊김(건)</th><th class="sort">수신율</th></tr></thead>
+    <table class="grid"><caption class="blind">매체구분별 단말기 설치 현황</caption>
+      <colgroup><col><col class="u-w80px"><col class="u-w110px"><col class="u-w90px"><col class="u-w76px"></colgroup>
+      <thead><tr><th>매체구분</th><th class="sort">설치(대)</th><th class="sort">연결(건)</th><th class="sort">끊김(건)</th><th class="sort">접속률</th></tr></thead>
       <tbody id="deviceStatTbody">
-<tr><td class="t-l">자동음성통보</td><td class="t-r">580</td><td class="t-r">4,217,760</td><td class="t-r">4,141,885</td><td class="t-r">75,875</td><td class="t-r">98.2%</td></tr>
-<tr><td class="t-l">재해문자전광판</td><td class="t-r">360</td><td class="t-r">2,617,920</td><td class="t-r">2,581,402</td><td class="t-r">36,518</td><td class="t-r">98.6%</td></tr>
-<tr><td class="t-l">마을방송</td><td class="t-r">412</td><td class="t-r">2,996,064</td><td class="t-r">2,921,993</td><td class="t-r">74,071</td><td class="t-r">97.5%</td></tr>
-<tr><td class="t-l">자동우량경보</td><td class="t-r">100</td><td class="t-r">727,200</td><td class="t-r">710,072</td><td class="t-r">17,128</td><td class="t-r">97.6%</td></tr>
-<tr class="tot"><td>합계</td><td class="t-r">1,452</td><td class="t-r">10,558,944</td><td class="t-r">10,355,352</td><td class="t-r">203,592</td><td class="t-r">98.1%</td></tr>
+<tr><td class="t-l">자동음성통보</td><td class="t-r">580</td><td class="t-r">172,579</td><td class="t-r">3,161</td><td class="t-r">98.2%</td></tr>
+<tr><td class="t-l">재해문자전광판</td><td class="t-r">360</td><td class="t-r">107,558</td><td class="t-r">1,522</td><td class="t-r">98.6%</td></tr>
+<tr><td class="t-l">마을방송</td><td class="t-r">412</td><td class="t-r">121,750</td><td class="t-r">3,086</td><td class="t-r">97.5%</td></tr>
+<tr><td class="t-l">자동우량경보</td><td class="t-r">100</td><td class="t-r">29,586</td><td class="t-r">714</td><td class="t-r">97.6%</td></tr>
+<tr class="tot"><td>합계</td><td class="t-r">1,452</td><td class="t-r">431,473</td><td class="t-r">8,483</td><td class="t-r">98.1%</td></tr>
       </tbody>
     </table>
+  </div>
+  </div>
+  <div class="tbl-acc" id="dvTrWrapAcc">
+  <div class="sub-head" onclick="tglTbl(event,'dvTrWrap')" title="표 펼치기/접기"><i class="ri-arrow-right-s-line acc-ico"></i><h3>접속률 추이</h3><span class="cnt">전체<b id="dvTrCnt">0</b>건</span>
+    <div class="grid-top"><span class="acc-lb">표 펼치기</span><button type="button" class="btn s btn-dark" onclick="doExcel('접속률 추이')"><i class="ri-file-excel-2-line"></i>엑셀다운로드</button></div>
+  </div>
+  <div class="grid-wrap" id="dvTrWrap" hidden>
+    <table class="grid"><caption class="blind">매체구분별 접속률 추이</caption>
+      <thead><tr><th id="dvTrTh">월</th><th>자동음성통보</th><th>재해문자전광판</th><th>마을방송</th><th>자동우량경보</th><th>전체</th></tr></thead>
+      <tbody id="dvTrTbody"></tbody>
+    </table>
+  </div>
   </div>
   </div>
 </div>
@@ -130,8 +146,8 @@
 <!-- [탭2] 지역별 -->
 <div id="tabRegion" hidden>
   <div class="col-lr st-lr">
-    <div class="card"><div class="card-h"><span id="rgTit2">시도별 설치 현황</span><span class="sub" id="unitSub" hidden>(시도 단위)</span><span class="st-cond" data-cond></span><div class="btns" role="group" aria-label="차트 종류"><button type="button" class="btn s ico btn-pri" title="가로 막대" aria-label="가로 막대" onclick="chMode(this,'RGM','h','drawRg')"><i class="ri-bar-chart-horizontal-line"></i></button><button type="button" class="btn s ico btn-line" title="세로 막대(설치 대수)+선(수신율)" aria-label="세로 막대와 선" onclick="chMode(this,'RGM','v','drawRg')"><i class="ri-bar-chart-line"></i></button><button type="button" class="btn s ico btn-line" title="비율" aria-label="비율" onclick="chMode(this,'RGM','d','drawRg')"><i class="ri-donut-chart-line"></i></button></div><button type="button" class="btn s btn-line ico img-dn" title="차트 이미지 다운로드(PNG)" onclick="chartPng(document.getElementById('rgTit2').textContent,this)"><i class="ri-image-line"></i></button></div>
-      <div class="card-b"><div class="u-h300px" id="rgChart"></div><ul class="hbar hv" id="deviceRegionChart" hidden><li title="전남광주통합특별시 — 연결 1,293,904 · 끊김 29,600"><span class="lb">전남광주통합특별시</span><span class="bar"><span class="cl-sc" style="width:97.76%"></span><span class="cl-dg" style="width:2.24%"></span></span><span class="v">연결 <b class="c-sc">97.8%</b> · 끊김 <b class="c-dg">2.2%</b></span></li><li title="대전광역시 — 연결 602,650 · 끊김 8,198"><span class="lb">대전광역시</span><span class="bar"><span class="cl-sc" style="width:98.66%"></span><span class="cl-dg" style="width:1.34%"></span></span><span class="v">연결 <b class="c-sc">98.7%</b> · 끊김 <b class="c-dg">1.3%</b></span></li><li title="울산광역시 — 연결 845,966 · 끊김 12,130"><span class="lb">울산광역시</span><span class="bar"><span class="cl-sc" style="width:98.59%"></span><span class="cl-dg" style="width:1.41%"></span></span><span class="v">연결 <b class="c-sc">98.6%</b> · 끊김 <b class="c-dg">1.4%</b></span></li><li title="경기도 — 연결 2,100,513 · 끊김 37,455"><span class="lb">경기도</span><span class="bar"><span class="cl-sc" style="width:98.25%"></span><span class="cl-dg" style="width:1.75%"></span></span><span class="v">연결 <b class="c-sc">98.2%</b> · 끊김 <b class="c-dg">1.8%</b></span></li><li title="강원특별자치도 — 연결 1,587,563 · 끊김 41,365"><span class="lb">강원특별자치도</span><span class="bar"><span class="cl-sc" style="width:97.46%"></span><span class="cl-dg" style="width:2.54%"></span></span><span class="v">연결 <b class="c-sc">97.5%</b> · 끊김 <b class="c-dg">2.5%</b></span></li><li title="충청남도 — 연결 1,738,677 · 끊김 35,691"><span class="lb">충청남도</span><span class="bar"><span class="cl-sc" style="width:97.99%"></span><span class="cl-dg" style="width:2.01%"></span></span><span class="v">연결 <b class="c-sc">98.0%</b> · 끊김 <b class="c-dg">2.0%</b></span></li><li title="경상북도 — 연결 1,470,674 · 끊김 27,358"><span class="lb">경상북도</span><span class="bar"><span class="cl-sc" style="width:98.17%"></span><span class="cl-dg" style="width:1.83%"></span></span><span class="v">연결 <b class="c-sc">98.2%</b> · 끊김 <b class="c-dg">1.8%</b></span></li><li title="기타 시도 — 연결 715,405 · 끊김 11,795"><span class="lb">기타 시도</span><span class="bar"><span class="cl-sc" style="width:98.38%"></span><span class="cl-dg" style="width:1.62%"></span></span><span class="v">연결 <b class="c-sc">98.4%</b> · 끊김 <b class="c-dg">1.6%</b></span></li></ul></div></div>
+    <div class="card"><div class="card-h"><span id="rgTit2">시도별 설치 현황</span><span class="sub" id="unitSub" hidden>(시도 단위)</span><span class="st-cond" data-cond></span><div class="btns" role="group" aria-label="차트 종류"><button type="button" class="btn s ico btn-pri" title="가로 막대" aria-label="가로 막대" onclick="chMode(this,'RGM','h','drawRg')"><i class="ri-bar-chart-horizontal-line"></i></button><button type="button" class="btn s ico btn-line" title="세로 막대(설치 대수)+선(접속률)" aria-label="세로 막대와 선" onclick="chMode(this,'RGM','v','drawRg')"><i class="ri-bar-chart-line"></i></button><button type="button" class="btn s ico btn-line" title="비율" aria-label="비율" onclick="chMode(this,'RGM','d','drawRg')"><i class="ri-donut-chart-line"></i></button></div><button type="button" class="btn s btn-line ico img-dn" title="차트 이미지 다운로드(PNG)" onclick="chartPng(document.getElementById('rgTit2').textContent,this)"><i class="ri-image-line"></i></button></div>
+      <div class="card-b"><div class="u-h300px" id="rgChart"></div><ul class="hbar hv" id="deviceRegionChart" hidden><li title="전남광주통합특별시 — 연결 53,913 · 끊김 1,233"><span class="lb">전남광주통합특별시</span><span class="bar"><span class="cl-sc" style="width:97.76%"></span><span class="cl-dg" style="width:2.24%"></span></span><span class="v">연결 <b class="c-sc">97.8%</b> · 끊김 <b class="c-dg">2.2%</b></span></li><li title="대전광역시 — 연결 25,110 · 끊김 342"><span class="lb">대전광역시</span><span class="bar"><span class="cl-sc" style="width:98.66%"></span><span class="cl-dg" style="width:1.34%"></span></span><span class="v">연결 <b class="c-sc">98.7%</b> · 끊김 <b class="c-dg">1.3%</b></span></li><li title="울산광역시 — 연결 35,249 · 끊김 505"><span class="lb">울산광역시</span><span class="bar"><span class="cl-sc" style="width:98.59%"></span><span class="cl-dg" style="width:1.41%"></span></span><span class="v">연결 <b class="c-sc">98.6%</b> · 끊김 <b class="c-dg">1.4%</b></span></li><li title="경기도 — 연결 87,521 · 끊김 1,561"><span class="lb">경기도</span><span class="bar"><span class="cl-sc" style="width:98.25%"></span><span class="cl-dg" style="width:1.75%"></span></span><span class="v">연결 <b class="c-sc">98.2%</b> · 끊김 <b class="c-dg">1.8%</b></span></li><li title="강원특별자치도 — 연결 66,148 · 끊김 1,724"><span class="lb">강원특별자치도</span><span class="bar"><span class="cl-sc" style="width:97.46%"></span><span class="cl-dg" style="width:2.54%"></span></span><span class="v">연결 <b class="c-sc">97.5%</b> · 끊김 <b class="c-dg">2.5%</b></span></li><li title="충청남도 — 연결 72,445 · 끊김 1,487"><span class="lb">충청남도</span><span class="bar"><span class="cl-sc" style="width:97.99%"></span><span class="cl-dg" style="width:2.01%"></span></span><span class="v">연결 <b class="c-sc">98.0%</b> · 끊김 <b class="c-dg">2.0%</b></span></li><li title="경상북도 — 연결 61,278 · 끊김 1,140"><span class="lb">경상북도</span><span class="bar"><span class="cl-sc" style="width:98.17%"></span><span class="cl-dg" style="width:1.83%"></span></span><span class="v">연결 <b class="c-sc">98.2%</b> · 끊김 <b class="c-dg">1.8%</b></span></li><li title="기타 시도 — 연결 29,809 · 끊김 491"><span class="lb">기타 시도</span><span class="bar"><span class="cl-sc" style="width:98.38%"></span><span class="cl-dg" style="width:1.62%"></span></span><span class="v">연결 <b class="c-sc">98.4%</b> · 끊김 <b class="c-dg">1.6%</b></span></li></ul></div></div>
     <div class="rg-right">
       <div class="sub-head mt0">
         <h3 id="regTit">시도별 통계</h3>
@@ -141,17 +157,17 @@
       <div class="grid-wrap">
         <table class="grid fix-head"><caption class="blind">지역별 통계</caption>
           <colgroup><col><col class="u-w90px"><col class="u-w120px"><col class="u-w110px"><col class="u-w100px"><col class="u-w76px"></colgroup>
-          <thead><tr><th id="regionColTh">시도</th><th class="sort">설치(대)</th><th class="sort">전체(기대 수신)</th><th class="sort">연결(건)</th><th class="sort">끊김(건)</th><th class="sort asc">수신율</th></tr></thead>
+          <thead><tr><th id="regionColTh">시도</th><th class="sort">설치(대)</th><th class="sort" data-tip="설치 대수 × 일수(단말기마다 하루 1건, 그날 최종 상태정보)">전체(건)</th><th class="sort">연결(건)</th><th class="sort">끊김(건)</th><th class="sort asc">접속률</th></tr></thead>
           <tbody id="deviceRegionTbody">
-<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">전남광주통합특별시</td><td class="t-r">182</td><td class="t-r">1,323,504</td><td class="t-r">1,293,904</td><td class="t-r">29,600</td><td class="t-r">97.8%</td></tr>
-<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">대전광역시</td><td class="t-r">84</td><td class="t-r">610,848</td><td class="t-r">602,650</td><td class="t-r">8,198</td><td class="t-r">98.7%</td></tr>
-<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">울산광역시</td><td class="t-r">118</td><td class="t-r">858,096</td><td class="t-r">845,966</td><td class="t-r">12,130</td><td class="t-r">98.6%</td></tr>
-<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">경기도</td><td class="t-r">294</td><td class="t-r">2,137,968</td><td class="t-r">2,100,513</td><td class="t-r">37,455</td><td class="t-r">98.2%</td></tr>
-<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">강원특별자치도</td><td class="t-r">224</td><td class="t-r">1,628,928</td><td class="t-r">1,587,563</td><td class="t-r">41,365</td><td class="t-r">97.5%</td></tr>
-<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">충청남도</td><td class="t-r">244</td><td class="t-r">1,774,368</td><td class="t-r">1,738,677</td><td class="t-r">35,691</td><td class="t-r">98.0%</td></tr>
-<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">경상북도</td><td class="t-r">206</td><td class="t-r">1,498,032</td><td class="t-r">1,470,674</td><td class="t-r">27,358</td><td class="t-r">98.2%</td></tr>
-<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">기타 시도</td><td class="t-r">100</td><td class="t-r">727,200</td><td class="t-r">715,405</td><td class="t-r">11,795</td><td class="t-r">98.4%</td></tr>
-<tr class="tot"><td>합계</td><td class="t-r">1,452</td><td class="t-r">10,558,944</td><td class="t-r">10,355,352</td><td class="t-r">203,592</td><td class="t-r">98.1%</td></tr>
+<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">전남광주통합특별시</td><td class="t-r">182</td><td class="t-r">55,146</td><td class="t-r">53,913</td><td class="t-r">1,233</td><td class="t-r">97.8%</td></tr>
+<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">대전광역시</td><td class="t-r">84</td><td class="t-r">25,452</td><td class="t-r">25,110</td><td class="t-r">342</td><td class="t-r">98.7%</td></tr>
+<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">울산광역시</td><td class="t-r">118</td><td class="t-r">35,754</td><td class="t-r">35,249</td><td class="t-r">505</td><td class="t-r">98.6%</td></tr>
+<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">경기도</td><td class="t-r">294</td><td class="t-r">89,082</td><td class="t-r">87,521</td><td class="t-r">1,561</td><td class="t-r">98.2%</td></tr>
+<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">강원특별자치도</td><td class="t-r">224</td><td class="t-r">67,872</td><td class="t-r">66,148</td><td class="t-r">1,724</td><td class="t-r">97.5%</td></tr>
+<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">충청남도</td><td class="t-r">244</td><td class="t-r">73,932</td><td class="t-r">72,445</td><td class="t-r">1,487</td><td class="t-r">98.0%</td></tr>
+<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">경상북도</td><td class="t-r">206</td><td class="t-r">62,418</td><td class="t-r">61,278</td><td class="t-r">1,140</td><td class="t-r">98.2%</td></tr>
+<tr class="clk" onclick="showRegionDetail(this)"><td class="t-l">기타 시도</td><td class="t-r">100</td><td class="t-r">30,300</td><td class="t-r">29,809</td><td class="t-r">491</td><td class="t-r">98.4%</td></tr>
+<tr class="tot"><td>합계</td><td class="t-r">1,452</td><td class="t-r">439,956</td><td class="t-r">431,473</td><td class="t-r">8,483</td><td class="t-r">98.1%</td></tr>
           </tbody>
         </table>
       </div>
@@ -160,18 +176,18 @@
   </div>
 </div>
 
-<!-- [탭3] 상태별 -->
+<!-- [탭3] 접속상태 -->
 <div id="tabStatus" hidden>
-  <div class="card"><div class="card-h"><span id="dsTit">연결·끊김 추이</span><span class="st-cond" data-cond></span><div class="btns" role="group" aria-label="차트 종류"><button type="button" class="btn s ico btn-pri" title="막대+선" aria-label="막대+선" onclick="chMode(this,'DSM','c','drawStatus')"><i class="ri-bar-chart-2-line"></i></button><button type="button" class="btn s ico btn-line" title="누적 막대" aria-label="누적 막대" onclick="chMode(this,'DSM','s','drawStatus')"><i class="ri-bar-chart-box-line"></i></button><button type="button" class="btn s ico btn-line" title="수신율 꺾은선" aria-label="수신율 꺾은선" onclick="chMode(this,'DSM','l','drawStatus')"><i class="ri-line-chart-line"></i></button></div><button type="button" class="btn s btn-line ico img-dn" title="차트 이미지 다운로드(PNG)" onclick="chartPng('일자별 연결·끊김 추이',this)"><i class="ri-image-line"></i></button></div>
+  <div class="card"><div class="card-h"><span id="dsTit">연결·끊김 추이</span><span class="st-cond" data-cond></span><div class="btns" role="group" aria-label="차트 종류"><button type="button" class="btn s ico btn-pri" title="막대+선" aria-label="막대+선" onclick="chMode(this,'DSM','c','drawStatus')"><i class="ri-bar-chart-2-line"></i></button><button type="button" class="btn s ico btn-line" title="누적 막대" aria-label="누적 막대" onclick="chMode(this,'DSM','s','drawStatus')"><i class="ri-bar-chart-box-line"></i></button><button type="button" class="btn s ico btn-line" title="접속률 꺾은선" aria-label="접속률 꺾은선" onclick="chMode(this,'DSM','l','drawStatus')"><i class="ri-line-chart-line"></i></button></div><button type="button" class="btn s btn-line ico img-dn" title="차트 이미지 다운로드(PNG)" onclick="chartPng('일자별 연결·끊김 추이',this)"><i class="ri-image-line"></i></button></div>
     <div class="card-b"><div class="ds-tr" id="deviceStatusChart"></div></div></div>
   <div class="tbl-acc" id="dsTblWrapAcc">
-  <div class="sub-head" onclick="tglTbl(event,'dsTblWrap')" title="표 펼치기/접기"><i class="ri-arrow-right-s-line acc-ico"></i><h3>상태별 통계</h3><span class="cnt">전체<b id="dsCnt">11</b>건</span>
-    <div class="grid-top"><span class="acc-lb">표 펼치기</span><button type="button" class="btn s btn-dark" onclick="doExcel('단말기 상태별 통계')"><i class="ri-file-excel-2-line"></i>엑셀다운로드</button></div>
+  <div class="sub-head" onclick="tglTbl(event,'dsTblWrap')" title="표 펼치기/접기"><i class="ri-arrow-right-s-line acc-ico"></i><h3>접속상태 통계</h3><span class="cnt">전체<b id="dsCnt">11</b>건</span>
+    <div class="grid-top"><span class="acc-lb">표 펼치기</span><button type="button" class="btn s btn-dark" onclick="doExcel('단말기 접속상태 통계')"><i class="ri-file-excel-2-line"></i>엑셀다운로드</button></div>
   </div>
   <div class="grid-wrap" id="dsTblWrap" hidden>
-    <table class="grid"><caption class="blind">상태별 통계</caption>
+    <table class="grid"><caption class="blind">접속상태 통계</caption>
       <colgroup><col class="u-w120px"><col><col><col><col class="u-w90px"></colgroup>
-      <thead><tr><th class="sort desc" id="dsTh">월</th><th>전체(기대 수신 건수)</th><th>연결(건)</th><th>끊김(건)</th><th>수신율(%)</th></tr></thead>
+      <thead><tr><th class="sort desc" id="dsTh">월</th><th>전체(건)</th><th>연결(건)</th><th>끊김(건)</th><th>접속률(%)</th></tr></thead>
       <tbody id="deviceStatusTbody">
 <tr><td>2026-10-16</td><td class="t-r">34,848</td><td class="t-r">34,206</td><td class="t-r">642</td><td class="t-r">98.2%</td></tr>
 <tr><td>2026-10-17</td><td class="t-r">34,848</td><td class="t-r">34,111</td><td class="t-r">737</td><td class="t-r">97.9%</td></tr>
@@ -187,7 +203,7 @@
 <tr><td>2026-10-27</td><td class="t-r">34,848</td><td class="t-r">34,181</td><td class="t-r">667</td><td class="t-r">98.1%</td></tr>
 <tr><td>2026-10-28</td><td class="t-r">34,848</td><td class="t-r">34,277</td><td class="t-r">571</td><td class="t-r">98.4%</td></tr>
 <tr><td>2026-10-29</td><td class="t-r">34,848</td><td class="t-r">34,158</td><td class="t-r">690</td><td class="t-r">98.0%</td></tr>
-<tr class="tot"><td>합계</td><td class="t-r">487,872</td><td class="t-r">478,723</td><td class="t-r">9,149</td><td class="t-r">98.1%</td></tr>
+<tr class="tot"><td>합계</td><td class="t-r">487,872</td><td class="t-r">19,947</td><td class="t-r">381</td><td class="t-r">98.1%</td></tr>
       </tbody>
     </table>
   </div>

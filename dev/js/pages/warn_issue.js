@@ -25,6 +25,25 @@ function esc(t) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
   });
 }
+/* CAP 발령 속성(연동 가이드라인 v1.5.3): msgType Alert/Update/Cancel=신규/갱신/취소, scope Public/Restricted/Private=지역/매체/개별 단말, priority 4~0=심각/경계/주의/관심/테스트, status Actual/Exercise/Test=실제/훈련/시험 — 샘플은 재난분류·제목으로 정함 */
+function capAttr(cat, tit, upd) {
+  var tr = /훈련/.test(tit),
+    p = tr
+      ? ['테스트', 'ter']
+      : /대피|지진/.test(tit + cat)
+        ? ['심각', 'dg']
+        : /경보$/.test(cat)
+          ? ['경계', 'wn']
+          : /주의보$/.test(cat)
+            ? ['주의', 'in']
+            : ['관심', 'sc'];
+  return {
+    msg: upd ? '<span class="badge wn">갱신</span>' : '<span class="badge in">신규</span>',
+    scope: '지역',
+    pri: '<span class="badge ' + p[1] + '">' + p[0] + '</span>',
+    st: tr ? '훈련' : '실제'
+  };
+}
 function render(i) {
   var r = ROWS[i],
     d = DET[i],
@@ -36,18 +55,46 @@ function render(i) {
   $('dtlTitle').textContent = r[2];
   t.querySelector('[data-k=sys]').textContent = d.sys;
   t.querySelector('[data-k=cat]').textContent = r[1].split('>').join(' > ');
-  t.querySelector('[data-k=med]').textContent = d.med.join(', ');
   t.querySelector('[data-k=tm]').textContent = r[3];
   t.querySelector('[data-k=end]').textContent = d.end;
   t.querySelector('[data-k=rgn]').textContent = r[4];
-  var has = function (m) {
-      return d.med.indexOf(m) > -1;
+  var ca = capAttr(r[1], r[2], i === 1);
+  ['msg', 'scope', 'pri', 'st'].forEach(function (k) {
+    t.querySelector('[data-k=' + k + ']').innerHTML = ca[k];
+  });
+  /* 발령매체 칩 + 발령 문구(실제 발령된 문구 유형만, 제목 옆에 그 문구를 쓴 매체) */
+  $('medChips').innerHTML = d.med
+    .map(function (m) {
+      return '<span class="badge sec">' + esc(m) + '</span>';
+    })
+    .join('');
+  var pick = function (a) {
+      return d.med.filter(function (m) {
+        return a.indexOf(m) > -1;
+      });
     },
-    none = '<span class="c-dis">해당 매체로 발령되지 않았습니다.</span>';
-  $('msgBoard').innerHTML = has('재해문자전광판') ? esc(d.board) : none;
-  var v = has('마을방송') || has('자동음성통보') || has('자동우량경보');
-  $('msgVoice').innerHTML = v ? esc(d.voice) : none;
-  $('msgSms').innerHTML = has('문자방송') ? esc(d.sms) : none;
+    ms = [
+      ['ri-tv-2-line', '전광판 표출 문구', pick(['재해문자전광판']), d.board],
+      ['ri-volume-up-line', '음성 방송 문구', pick(['마을방송', '자동음성통보', '자동우량경보']), d.voice],
+      ['ri-message-2-line', '문자방송 문구', pick(['문자방송']), d.sms]
+    ].filter(function (x) {
+      return x[2].length;
+    });
+  $('issue-message').style.setProperty('--n', ms.length || 1);
+  $('issue-message').innerHTML =
+    ms
+      .map(function (x) {
+        var sub = x[2][0] === '문자방송' ? '' : x[2].join(' · ');
+        return (
+          '<div class="card"><div class="card-h">' +
+          x[1] +
+          (sub ? '<small title="' + esc(sub) + '">' + esc(sub) + '</small>' : '') +
+          '</div><div class="card-b pre">' +
+          esc(x[3]) +
+          '</div></div>'
+        );
+      })
+      .join('') || '<p class="c-dis">발령 문구가 없습니다.</p>';
   /* 단말기 발령이력 */
   var h = '',
     g = '',

@@ -50,13 +50,13 @@
       <table class="grid fix-head">
         <caption class="blind">연계확인서 발급대상기관 목록</caption>
         <colgroup><col class="u-w46px"><col class="u-w72px"><col class="u-w60px"><col><col class="u-w60px"><col class="u-w70px"><col class="u-w68px"><col class="u-w136px"><col class="u-w136px"><col class="u-w98px"><col class="u-w98px"><col class="u-w100px"><col class="u-w140px"></colgroup>
-        <thead><tr><th rowspan="2">번호</th><th rowspan="2" class="sort">상태</th><th rowspan="2">구분</th><th rowspan="2" class="sort">연계기관</th><th colspan="3" data-tip="금일 기준 최근 2주간(14일) 수신 건수">최근 2주 수신 건수</th><th rowspan="2" data-tip="행정안전부와 직접 연계된 기관(계정관리 등록 9곳)만 해당 — 그 밖의 기관은 -">최근 접속<br>시작 시각</th><th rowspan="2" class="sort">최종수신시각</th><th rowspan="2" class="sort" data-tip="마지막 점검(점검시작·재점검)을 수행한 일자 — 부적합 기관은 이후 수신된 통보문이 3건 이상이어야 재점검 가능">최종 점검일</th><th rowspan="2">발급일자</th><th rowspan="2" data-tip="시도: 연계확인서로 함께 발급한 시군구 수(통합 n) · 시군구: 시도 통합 발급(시도 통합) · 연계기관현황에서 연계확인서 발급 취소(발급취소) 또는 시도 통합 해제(통합 해제 — 자체 플랫폼 전환)">통합 발급</th><th rowspan="2">관리</th></tr><tr><th>통보문</th><th>상태정보</th><th>제원정보</th></tr></thead>
+        <thead><tr><th rowspan="2">번호</th><th rowspan="2" class="sort">상태</th><th rowspan="2">구분</th><th rowspan="2">연계기관</th><th colspan="3" data-tip="금일 기준 최근 2주간(14일) 수신 건수">최근 2주 수신 건수</th><th rowspan="2" data-tip="행정안전부와 직접 연계된 기관(계정관리 등록 9곳)만 해당 — 그 밖의 기관은 -">최근 접속<br>시작 시각</th><th rowspan="2" class="sort">최종수신시각</th><th rowspan="2" class="sort" data-tip="마지막 점검(점검시작·재점검)을 수행한 일자 — 부적합 기관은 이후 수신된 통보문이 3건 이상이어야 재점검 가능">최종 점검일</th><th rowspan="2">발급일자</th><th rowspan="2" data-tip="시도: 연계확인서로 함께 발급한 시군구 수(통합 n) · 시군구: 시도 통합 발급(시도 통합) · 연계기관현황에서 연계확인서 발급 취소(발급취소) 또는 시도 통합 해제(통합 해제 — 자체 플랫폼 전환)">통합 발급</th><th rowspan="2">관리</th></tr><tr><th>통보문</th><th>상태정보</th><th>제원정보</th></tr></thead>
         <tbody id="tbody"></tbody>
       </table>
     </div>
   </main>
 </div>
-<!-- plat_org_cert (화면정의서 UI-DA04-001-P02) 연계확인서 (팝업: openPop으로 dialog에 띄움) -->
+<!-- plat_org_cert (화면정의서 UI-DA01-008-P02) 연계확인서 (팝업: openPop으로 dialog에 띄움) -->
 <template id="pop-plat_org_cert" data-w="900">
 <div class="pop w900" role="dialog" aria-modal="true" aria-labelledby="popTit">
   <div class="pop-head"><h2 id="popTit">연계확인서</h2><button type="button" class="close" title="닫기" onclick="closePop()"><i class="ri-close-line"></i></button></div>
@@ -71,7 +71,7 @@
 </div>
 </template>
 
-<!-- cert_request_hist (화면정의서 UI-DA09-001-P01) 연계확인서 발급 이력 (팝업: openPop으로 dialog에 띄움) -->
+<!-- cert_request_hist (화면정의서 UI-DA01-035-P01) 연계확인서 발급 이력 (팝업: openPop으로 dialog에 띄움) -->
 <template id="pop-cert_request_hist" data-w="760">
 <div class="pop w760" role="dialog" aria-modal="true" aria-labelledby="popTit">
   <div class="pop-head"><h2 id="popTit">연계확인서 발급 이력</h2><button type="button" class="close" title="닫기" onclick="closePop()"><i class="ri-close-line"></i></button></div>
@@ -105,7 +105,7 @@
 </div>
 </template>
 
-<!-- cert_check_result (화면정의서 UI-DA09-002-P02) 연계 점검 부적합 결과서 (팝업: openPop으로 dialog에 띄움) -->
+<!-- cert_check_result (화면정의서 UI-DA01-036-P02) 연계 점검 부적합 결과서 (팝업: openPop으로 dialog에 띄움) -->
 <template id="pop-cert_check_result" data-w="900">
 <div class="pop w900" role="dialog" aria-modal="true" aria-labelledby="popTit">
   <div class="pop-head"><h2 id="popTit">부적합 결과서</h2><button type="button" class="close" title="닫기" onclick="closePop()"><i class="ri-close-line"></i></button></div>

@@ -1,0 +1,24 @@
+// 장애이력 | 재난 예경보 통합관리시스템 화면 전용
+@use "../abstracts" as *;
+@include pc {
+  #schForm {
+    &.one {
+      .rows {
+        flex-wrap: wrap;
+        gap: $sp-8 $sp-12;
+      }
+      .it {
+        flex-shrink: 0;
+      }
+      .inp-date {
+        width: 120px;
+      }
+      .it > .inp {
+        flex: 0 0 120px;
+        width: 120px;
+        min-width: 0;
+      }
+    }
+  }
+}
+/* 장애이력: 검색 5개 한 줄(폭이 모자라면 줄바꿈) */

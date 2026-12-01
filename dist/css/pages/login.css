@@ -187,17 +187,6 @@ body {
   color: #d50136;
 }
 
-.lg-note {
-  margin-top: 12px;
-  font-size: 13px;
-  color: #404040;
-  word-break: keep-all;
-}
-.lg-note button {
-  color: #3e55e1;
-  text-decoration: underline;
-}
-
 .lg-foot {
   margin-top: 20px;
   text-align: center;

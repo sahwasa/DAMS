@@ -66,8 +66,6 @@ function openDetail(i) {
       menu: r[4],
       se: r[5],
       subj: r[6],
-      rsn: r[7],
-      cnt: r[8],
       ip: r[9]
     }),
     540

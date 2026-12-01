@@ -889,10 +889,6 @@ img {
   justify-content: center !important;
 }
 
-.u-mauto-l {
-  margin: 0 0 0 auto !important;
-}
-
 .u-maxh420px {
   max-height: 420px !important;
 }
@@ -1045,6 +1041,10 @@ img {
   width: 34% !important;
 }
 
+.u-w34px {
+  width: 34px !important;
+}
+
 .u-w35pct {
   width: 35% !important;
 }
@@ -1059,6 +1059,10 @@ img {
 
 .u-w41pct {
   width: 41% !important;
+}
+
+.u-w42px {
+  width: 42px !important;
 }
 
 .u-w44px {
@@ -1085,8 +1089,8 @@ img {
   width: 50px !important;
 }
 
-.u-w52px {
-  width: 52px !important;
+.u-w54px {
+  width: 54px !important;
 }
 
 .u-w56px {
@@ -1141,10 +1145,6 @@ img {
   width: 80px !important;
 }
 
-.u-w82px {
-  width: 82px !important;
-}
-
 .u-w84px {
   width: 84px !important;
 }
@@ -1153,8 +1153,8 @@ img {
   width: 86% !important;
 }
 
-.u-w86px {
-  width: 86px !important;
+.u-w88px {
+  width: 88px !important;
 }
 
 .u-w90px {
@@ -1237,6 +1237,10 @@ img {
   width: 160px !important;
 }
 
+.u-w162px {
+  width: 162px !important;
+}
+
 .u-w164px {
   width: 164px !important;
 }
@@ -1275,6 +1279,10 @@ img {
 
 .u-w260px {
   width: 260px !important;
+}
+
+.u-w280px {
+  width: 280px !important;
 }
 
 .u-w320px {
@@ -2044,11 +2052,6 @@ img {
   }
 }
 /* 검색 항목 4개 미만(.one): 한 줄(줄바꿈 없음) — 항목은 내용 폭·간격 20(조건명 옆 6, 날짜 130), 입력은 200 고정(늘리지 않음, 폭이 모자라면 선택상자가 최소 72까지 줄어듦), 버튼은 같은 줄 오른쪽(태블릿·모바일은 격자·아래 줄) */
-.sch-box #rgSido,
-.sch-box #rgSgg {
-  margin-left: 6px;
-}
-
 .sch-more {
   display: none;
 }
@@ -5696,6 +5699,31 @@ body.win-body {
     overflow: auto;
   }
 }
+.st-disp {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: -6px 0 10px;
+  flex-wrap: wrap;
+}
+.st-disp .lb {
+  font-size: 14px;
+  font-weight: 700;
+  color: #101010;
+  white-space: nowrap;
+}
+.st-disp .sel {
+  min-width: 100px;
+}
+
+/* 표출방식(검색영역 밖, 2026-12-01): 기간 단위·지역 단위 */
+@media (max-width: 1279px) {
+  html:not(.pc-pop) .st-disp .st-calc {
+    flex-basis: 100%;
+    order: -1;
+  }
+}
 .st-cond {
   flex: 0 0 auto;
   margin-left: 8px;
@@ -5857,37 +5885,6 @@ body.win-body {
   width: 100%;
 }
 
-.pop-dlg[data-pop=login_auth_guide] .step-list {
-  counter-reset: s;
-}
-.pop-dlg[data-pop=login_auth_guide] .step-list li {
-  position: relative;
-  padding: 8px 0 8px 36px;
-  border-bottom: 1px dashed #d8d8d8;
-  font-size: 14px;
-  color: #202020;
-}
-.pop-dlg[data-pop=login_auth_guide] .step-list li:last-child {
-  border-bottom: 0;
-}
-.pop-dlg[data-pop=login_auth_guide] .step-list li::before {
-  counter-increment: s;
-  content: counter(s);
-  position: absolute;
-  left: 0;
-  top: 8px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #3e55e1;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .pop-dlg[data-pop=gis_issue_detail] .is-tit {
   display: flex;
   align-items: center;
@@ -5897,18 +5894,56 @@ body.win-body {
   font-weight: 700;
   color: #101010;
 }
-.pop-dlg[data-pop=gis_issue_detail] #issue-message .card-h {
-  height: 34px;
+.pop-dlg[data-pop=gis_issue_detail] .md-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
 }
-.pop-dlg[data-pop=gis_issue_detail] #issue-message .card-b {
+.pop-dlg[data-pop=gis_issue_detail] #issue-message {
+  border-top: 1px solid #d8d8d8;
+}
+.pop-dlg[data-pop=gis_issue_detail] #issue-message .mr {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  border-bottom: 1px solid #d8d8d8;
+}
+.pop-dlg[data-pop=gis_issue_detail] #issue-message .mh {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  background: #f8f8f8;
+  border-right: 1px solid #d8d8d8;
+  font-size: 14px;
+  font-weight: 700;
+  color: #202020;
+}
+.pop-dlg[data-pop=gis_issue_detail] #issue-message .mh small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #505050;
+  line-height: 1.4;
+}
+.pop-dlg[data-pop=gis_issue_detail] #issue-message .mb {
   padding: 10px 14px;
-}
-.pop-dlg[data-pop=gis_issue_detail] #issue-message .card-b.pre {
-  height: 96px;
-  overflow: auto;
   font-size: 13px;
   line-height: 1.5;
   white-space: pre-line;
+  max-height: 92px;
+  overflow: auto;
+}
+
+@media (max-width: 767px) {
+  html:not(.pc-pop) .pop-dlg[data-pop=gis_issue_detail] #issue-message .mr {
+    grid-template-columns: 1fr;
+  }
+  html:not(.pc-pop) .pop-dlg[data-pop=gis_issue_detail] #issue-message .mh {
+    border-right: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+  }
 }
 .pop-dlg[data-pop=gis_issue_detail] .pop-body .grid-wrap {
   max-height: 330px;
@@ -5952,6 +5987,149 @@ html.pc-pop .pop-dlg[data-pop=gis_issue_detail] #devSch .sel {
   width: 180px;
 }
 
+.pop-dlg[data-pop=gis_match_cond] .match-desc {
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: #505050;
+  line-height: 1.5;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-row {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  align-items: start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e4e4e4;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-row:first-child {
+  border-top: 1px solid #e4e4e4;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-label {
+  padding-top: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #202020;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-control {
+  min-width: 0;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-time .inp {
+  width: 90px;
+  text-align: right;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-help {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #707070;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-add .sel {
+  width: 100%;
+  min-width: 0;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-add .btn {
+  white-space: nowrap;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-multi {
+  position: relative;
+  min-width: 0;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-multi-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  height: 32px;
+  padding: 0 9px;
+  text-align: left;
+  background: #fff;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-multi-list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 3px);
+  left: 0;
+  right: 0;
+  max-height: 160px;
+  overflow: auto;
+  padding: 5px 0;
+  border: 1px solid #bdbdbd;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.pop-dlg[data-pop=gis_match_cond] .match-multi-list[hidden] {
+  display: none;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-multi-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-multi-option:hover {
+  background: #f3f5ff;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-multi-option input {
+  margin: 0;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid #cbd5ff;
+  border-radius: 3px;
+  background: #f5f7ff;
+  font-size: 12px;
+  color: #263baf;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-type button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: #505050;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-type.base {
+  border-color: #d8d8d8;
+  background: #f8f8f8;
+  color: #202020;
+}
+.pop-dlg[data-pop=gis_match_cond] .match-type.base button {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .pop-dlg[data-pop=gis_match_cond] .match-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .pop-dlg[data-pop=gis_match_cond] .match-label {
+    padding-top: 0;
+  }
+}
 .pop-dlg[data-pop=warn_issue_map] .pop.wfull {
   width: 100%;
 }

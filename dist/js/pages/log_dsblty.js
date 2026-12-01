@@ -80,7 +80,7 @@ function popUrl(u, o) {
     'afterbegin',
     '<tr class="clk warn"><td>' +
       TOTAL +
-      '</td><td>네트워크</td><td class="t-l">강원 철원군 연계서버</td><td>강원 철원군</td><td>연계상태</td><td class="t-l">' +
+      '</td><td>네트워크</td><td class="t-l">강원 철원군 연계서버</td><td>강원 철원군</td><td class="t-l">' +
       cn +
       '</td><td>' +
       t +
@@ -109,7 +109,6 @@ function openEdit(i) {
       se: r[0],
       srv: r[1],
       org: tds[3].textContent,
-      ds: tds[4].textContent,
       cn: r[2],
       oc: r[3],
       rs: r[4],

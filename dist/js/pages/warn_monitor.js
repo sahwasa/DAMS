@@ -7,6 +7,7 @@ function p2(n) {
 }
 function refreshDashboard() {
   T = new Date(T.getTime() + 30000);
+  drawNdms();
   document.getElementById('lastUpdateTime').textContent =
     T.getFullYear() +
     '-' +
@@ -143,41 +144,79 @@ document.addEventListener('keydown', function (e) {
     t && t.remove();
   }
 });
-/* 연계기관 현황: 세션 체크 결과(정상/끊김)만 세로 한 줄씩 */
-function drawTiles() {
-  document.getElementById('monTiles').innerHTML = SD.map(function (d, i) {
-    var st = ST[d[1]];
+/* 재난정보 연계현황(2026-12-01 종류 확정: 기상특보·홍수 예경보·산불·산사태 예보·지진 5종): 연계로 받는 재난정보 데이터(NDMS 직접 수신 대신 우회 수신 예정, 2026-12-01) 종류 — [데이터, 제공기관, 연계주기, 주기(초, 최종 수신시각 계산용 — 0이면 매일 정해진 시각), 매일 수신시각, 상태 ok|wn(지연)] — ref/데이터셋연계현황표_20261116.xlsx */
+var NDMS = [
+  ['기상특보', '기상청', '10분', 600, '', 'ok'],
+  ['홍수 예경보', '홍수통제소', '10초', 10, '', 'wn'],
+  ['산불', '산림청', '1분', 60, '', 'ok'],
+  ['산사태 예보', '산림청', '1일', 0, '02:40:00', 'ok'],
+  ['지진', '기상청', '10초', 10, '', 'ok']
+];
+function ndmsTm(d) {
+  if (!d[3]) return d[4];
+  var t = new Date(T.getTime() - (d[5] === 'wn' ? d[3] * 3 : 0)),
+    q = d[3] * 1000;
+  t = new Date(Math.floor(t.getTime() / q) * q + ((d[3] % 7) + 2) * 1000);
+  return p2(t.getHours()) + ':' + p2(t.getMinutes()) + ':' + p2(t.getSeconds());
+}
+function drawNdms() {
+  document.getElementById('monNdms').innerHTML = NDMS.map(function (d) {
+    var w = d[5] === 'wn';
     return (
       '<li class="' +
+      d[5] +
+      '" title="' +
+      d[0] +
+      ' — 제공: ' +
       d[1] +
-      '"><i class="dot"></i><b>' +
-      d[0].replace(/청$/, '') +
-      '</b><button type="button" class="n" title="시도·시군구별 발령 건수 보기" onclick="orgTip(event,' +
-      i +
-      ')">발령 <b>' +
+      ' · 연계주기: ' +
       d[2] +
-      '</b>건</button><span class="badge ' +
-      st[1] +
+      (w ? ' · 수신 지연(연계주기 2회 이상 미수신)' : '') +
+      '"><i class="dot"></i><div class="nm"><b>' +
+      d[0] +
+      '</b><small>' +
+      d[1] +
+      ' · ' +
+      d[2] +
+      ' 주기</small></div><div class="rt"><span class="badge ' +
+      (w ? 'wn' : 'sc') +
       '">' +
-      st[0] +
-      '</span></li>'
+      (w ? '지연' : '정상') +
+      '</span><span class="tm" title="최종 수신시각">' +
+      ndmsTm(d) +
+      '</span></div></li>'
     );
   }).join('');
-  var ok = SD.filter(function (d) {
-    return d[1] === 'ok';
+  var ok = NDMS.filter(function (d) {
+    return d[5] === 'ok';
   }).length;
-  document.getElementById('orgSum').innerHTML =
+  document.getElementById('ndmsSum').innerHTML =
     '<span>정상<b class="c-sc">' +
     ok +
-    '</b>· 끊김<b class="c-dg">' +
-    (SD.length - ok) +
-    '</b></span><span>금일 발령 <b class="c-pri">' +
-    SD.reduce(function (a, d) {
-      return a + d[2];
-    }, 0) +
-    '</b>건</span>';
+    '</b>· 지연<b class="c-wn">' +
+    (NDMS.length - ok) +
+    '</b></span><span>데이터 <b class="c-pri">' +
+    NDMS.length +
+    '</b>종</span>';
 }
-/* 단말기 수신정보(상태정보+제원정보 통합) */
+/* 연계기관 현황(세션·금일 발령 + 단말기 상태정보·제원정보 통합) */
+/* 최종 수신 일시: 한 줄 YYYY-MM-DD HH:MM(초는 title), 현재 시각보다 늦은 시각이면 전날(2026-12-01) */
+function rcvTm(tm) {
+  var d = new Date(T.getTime()),
+    n = p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds());
+  if (tm > n) d.setDate(d.getDate() - 1);
+  return (
+    '<span class="rcv-tm" title="' +
+    dt(d.getTime()).slice(0, 10) +
+    ' ' +
+    tm +
+    '">' +
+    dt(d.getTime()).slice(0, 10) +
+    ' ' +
+    tm.slice(0, 5) +
+    '</span>'
+  );
+}
 function drawTerm() {
   var t = [0, 0, 0, 0];
   document.querySelector('#rcvTerminal tbody').innerHTML = SD.map(function (d) {
@@ -193,10 +232,18 @@ function drawTerm() {
       (d[1] === 'dg' ? ' class="ng"' : '') +
       '><td class="t-l">' +
       d[0].replace(/청$/, '') +
-      '</td><td' +
+      '</td><td><span class="badge ' +
+      ST[d[1]][1] +
+      '">' +
+      ST[d[1]][0] +
+      '</span></td><td><button type="button" class="mon-n" title="시도·시군구별 발령 건수 보기" onclick="orgTip(event,' +
+      SD.indexOf(d) +
+      ')"><b>' +
+      d[2] +
+      '</b>건</button></td><td' +
       (d[1] === 'dg' ? ' class="c-dg"' : '') +
       '>' +
-      d[9] +
+      rcvTm(d[9]) +
       '</td><td class="t-r">' +
       d[6] +
       '</td><td class="t-r' +
@@ -204,7 +251,7 @@ function drawTerm() {
       '">' +
       d[7] +
       '</td><td>' +
-      d[3] +
+      rcvTm(d[3]) +
       '</td><td class="t-r">' +
       d[5] +
       '</td><td class="t-r">' +
@@ -212,8 +259,22 @@ function drawTerm() {
       '</td></tr>'
     );
   }).join('');
-  document.getElementById('termCnt').innerHTML =
-    '전체<b>' + t[0] + '</b>대 / 연결 <b class="c-sc">' + t[2] + '</b>대 / 끊김 <b class="c-dg">' + t[3] + '</b>대';
+  var ok = SD.filter(function (d) {
+      return d[1] === 'ok';
+    }).length,
+    is = SD.reduce(function (a, d) {
+      return a + d[2];
+    }, 0);
+  document.getElementById('termCnt').innerHTML = '기관<b>' + SD.length + '</b>곳 / 단말기<b>' + t[0] + '</b>대';
+  document.getElementById('sumSes').innerHTML =
+    '<span class="c-sc">' +
+    ok +
+    '</span>' +
+    (SD.length - ok ? ' · <span class="c-dg">' + (SD.length - ok) + '</span>' : '');
+  document.getElementById('sumIss').textContent = is + '건';
+  document.getElementById('sumCon').textContent = t[2];
+  document.getElementById('sumBad').innerHTML = t[3] ? '<span class="c-dg">' + t[3] + '</span>' : '0';
+  document.getElementById('sumRcv').textContent = t[1];
 }
 /* 금일 수신 현황(재난정보·발령정보 통합, 최신순) */
 /* 샘플 데이터 FEED·FK → warn_monitor.data.js */
@@ -273,7 +334,7 @@ document.getElementById('lastUpdateTime').textContent = dt(Date.now(), 1);
 window.onScnFire = function (k) {
   if (k !== 'E') return;
   scnApply();
-  drawTiles();
+  drawNdms();
   drawTerm();
   drawFeed();
   kpi();
@@ -330,7 +391,17 @@ function drawFeed() {
 }
 /* 종합 상태 */
 function kpi() {
-  var N = SD.length,
+  var nOk = NDMS.filter(function (d) {
+      return d[5] === 'ok';
+    }).length,
+    nLate = NDMS.filter(function (d) {
+      return d[5] !== 'ok';
+    })
+      .map(function (d) {
+        return d[0];
+      })
+      .join(', '),
+    N = SD.length,
     ok = SD.filter(function (d) {
       return d[1] === 'ok';
     }).length,
@@ -368,8 +439,20 @@ function kpi() {
     dl += CHG[k][1];
   });
   document.getElementById('monKpi').innerHTML =
-    '<div><dl><dt>NDMS 메인포털</dt><dd>정상</dd><dd class="s">' +
-    document.getElementById('lastUpdateTime').textContent.slice(11) +
+    '<div class="' +
+    (nOk < NDMS.length ? 'wn' : '') +
+    '"><dl><dt>재난정보 연계현황</dt><dd title="재난정보 수신 데이터 ' +
+    NDMS.length +
+    '종 중 정상 ' +
+    nOk +
+    '종' +
+    (nLate ? ' · 지연: ' + nLate : '') +
+    '">' +
+    nOk +
+    '<small>/ ' +
+    NDMS.length +
+    '</small></dd><dd class="s">' +
+    (nLate ? '<span class="c-wn">지연 ' + (NDMS.length - nOk) + '</span>' : '전 데이터 정상') +
     '</dd></dl></div>' +
     '<div class="' +
     (ok < N ? 'dg' : '') +
@@ -410,7 +493,7 @@ function kpi() {
     '</dd></dl></div>';
 }
 kpi();
-drawTiles();
+drawNdms();
 drawFeed();
 drawTerm();
 

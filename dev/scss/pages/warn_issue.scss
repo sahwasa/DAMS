@@ -95,8 +95,19 @@
   }
 }
 #issue-message {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: $sp-12;
   .card-h {
     height: 34px;
+    gap: $sp-6;
+    small {
+      min-width: 0;
+      @include ell;
+      font-size: $fs-2xs;
+      font-weight: 400;
+      color: $c-body;
+    }
   }
   .card-b {
     padding: $sp-10 $sp-14;
@@ -108,9 +119,19 @@
       line-height: 1.5;
     }
   }
-  .chart-box {
-    height: 50px !important;
+}
+.md-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $sp-4 $sp-6;
+}
+@include tablet-down {
+  html:not(.pc-pop) #issue-message {
+    grid-template-columns: 1fr;
   }
+}
+#issue-message .chart-box {
+  height: 50px !important;
 }
 .page-head {
   margin-bottom: $sp-12;

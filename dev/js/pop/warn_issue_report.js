@@ -1,4 +1,4 @@
-/* warn_issue_report (화면정의서 UI-DA03-003-P02) 재난발령 보고서 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* warn_issue_report (화면정의서 UI-DA01-007-P02) 재난발령 보고서 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['warn_issue_report'] = function (location, dlg) {
   /* 재난발령현황에서 선택한 발령(목록 행 r + 상세 d)을 쿼리 d로 넘겨받는다(목업). 단독 실행 시 기본 샘플 */
   var $ = function (i) {

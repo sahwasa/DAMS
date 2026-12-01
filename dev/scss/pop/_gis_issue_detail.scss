@@ -1,5 +1,5 @@
 @use "../abstracts" as *;
-// gis_issue_detail (화면정의서 UI-DA02-001-P01) 재난발령 상세 — dialog 안으로 한정
+// gis_issue_detail (화면정의서 UI-DA01-004-P01) 재난발령 상세 — dialog 안으로 한정
 .pop-dlg[data-pop="gis_issue_detail"] {
   .is-tit {
     @include flex-c($gap: $sp-8);
@@ -7,21 +7,65 @@
     font-size: $fs-m;
     @include txt-strong;
   }
+  .md-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $sp-4 $sp-6;
+  }
   #issue-message {
-    .card-h {
-      height: 34px;
+    border-top: 1px solid $g30;
+    .mr {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      border-bottom: 1px solid $g30;
     }
-    .card-b {
+    .mh {
+      @include flex-col;
+      gap: $sp-2;
+      padding: $sp-10 $sp-12;
+      background: $g5;
+      border-right: 1px solid $g30;
+      font-size: $fs-s;
+      font-weight: 700;
+      color: $g80;
+      small {
+        font-size: $fs-2xs;
+        font-weight: 400;
+        color: $c-body;
+        line-height: 1.4;
+      }
+    }
+    .mb {
       padding: $sp-10 $sp-14;
-      &.pre {
-        height: 96px;
-        overflow: auto;
-        font-size: $fs-xs;
-        line-height: 1.5;
-        white-space: pre-line;
+      font-size: $fs-xs;
+      line-height: 1.5;
+      white-space: pre-line;
+      max-height: 92px;
+      overflow: auto;
+    }
+  }
+}
+@include mobile {
+  html {
+    &:not(.pc-pop) {
+      .pop-dlg[data-pop="gis_issue_detail"] {
+        #issue-message {
+          .mr {
+            grid-template-columns: 1fr;
+          }
+          .mh {
+            border-right: 0;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: $sp-4 $sp-8;
+          }
+        }
       }
     }
   }
+}
+.pop-dlg[data-pop="gis_issue_detail"] {
   .pop-body {
     .grid-wrap {
       max-height: 330px;

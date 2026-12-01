@@ -1,8 +1,7 @@
-/* plat_org_form (화면정의서 UI-DA04-001-P01) 연계기관 등록/수정 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
+/* plat_org_form (화면정의서 UI-DA01-008-P01) 연계기관 등록/수정 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['plat_org_form'] = function (location, dlg) {
   var Q = new URLSearchParams(location.search),
     mode = Q.get('mode') || 'edit',
-    acnt = Q.get('acnt') === '1',
     $ = function (i) {
       return document.getElementById(i);
     };
@@ -618,6 +617,50 @@ DAMS_POP['plat_org_form'] = function (location, dlg) {
       });
     });
   }
+  /* 연계상태(2026-12-01, 읽기 — 목록 쿼리 lst): 운영이면 연계완료, 미운영이면 원래 상태(연계완료였으면 연계중 — 데이터는 계속 수신), 신규 등록은 미연계. 운영여부 표시가 바뀔 때마다 다시 계산 */
+  var LSTC = {
+    연계완료: ['sc', '연계확인서 발급이 완료되어 운영 중'],
+    부적합: ['dg', '연계확인 점검 결과 부적합'],
+    미연계: ['', '연계되지 않음(수신 데이터 없음)'],
+    연계중: ['in', '데이터는 수신 중이나 미운영(연계확인서 발급 전)']
+  };
+  function lstSet() {
+    var b = mode === 'new' ? '미연계' : Q.get('lst') || '연계완료',
+      v = $('m_dest_oper').checked ? '연계완료' : b === '연계완료' ? '연계중' : b,
+      e = $('m_dest_lnk_st');
+    e.textContent = v;
+    e.className = 'badge' + (LSTC[v][0] ? ' ' + LSTC[v][0] : '');
+    e.title = LSTC[v][1];
+  }
+  /* 삭제: 연계된 데이터(수신 데이터·연계 계정·연계확인서 발급 이력·시도 통합)가 하나도 없을 때(연계상태 미연계)만 가능(2026-12-01) */
+  function delDest() {
+    var nm = $('m_dest_nm').value,
+      why = [],
+      st = Q.get('lst') || '';
+    if (st && st !== '미연계') why.push('수신 데이터 (연계상태: ' + st + ')');
+    if (Q.get('ac') === '1') why.push('연계 계정 (계정관리 등록)');
+    if (Q.get('iss') || Q.get('hist')) why.push('연계확인서 발급 이력');
+    if (INTEG.length) why.push('통합 발급 시군구 ' + INTEG.length + '곳');
+    if (VIA) why.push(VIA + ' 시도 통합 발급');
+    if (why.length) {
+      alertMsg(
+        '[' +
+          nm +
+          ']은(는) 연계된 데이터가 있어 삭제할 수 없습니다.\n- ' +
+          why.join('\n- ') +
+          '\n연계된 데이터가 없는 기관(연계상태: 미연계)만 삭제할 수 있습니다.',
+        { ico: 'wn' }
+      );
+      return;
+    }
+    confirmMsg(
+      '삭제한 연계기관은 복구할 수 없습니다.\n[' + nm + '] 연계기관을 삭제하시겠습니까?',
+      function () {
+        popOk('destDel', { nm: nm });
+      },
+      { ico: 'wn', danger: true }
+    );
+  }
   /* 모드: new(등록) / edit(수정) / view(사용자 권한 상세보기) */
   ['cd', 'ip'].forEach(function (k) {
     if (Q.get(k)) $('m_dest_' + k).value = Q.get(k);
@@ -645,51 +688,16 @@ DAMS_POP['plat_org_form'] = function (location, dlg) {
     setNm();
     var nm = $('m_dest_nm').value;
     $('m_dest_desc').value = nm + ' 예경보 통합 연동';
-    $('m_dest_id').value = 'dams_' + Q.get('cd');
   } else setNm();
   (function () {
     var r = $('acntInfo'),
       e = $('m_dest_acnt');
-    if (acnt) {
-      r.hidden = true;
-      return;
-    }
     if (Q.get('ac') === '1') {
       e.textContent = '등록됨';
       e.className = 'badge in';
       e.title = '계정관리에 등록된 연계기관 — DAMS 직접 연계(연계 프로그램 설치)';
     }
   })();
-  if (acnt)
-    document.querySelectorAll('.acnt-only').forEach(function (r) {
-      r.hidden = false;
-      r.querySelectorAll('.inp').forEach(function (e) {
-        e.required = true;
-      });
-    });
-  /* 비밀번호 자동생성: 입력란에 채우고 보이게(저장 시 반영) / 초기화: 확인 후 임시 비밀번호 즉시 발급(기존 비밀번호 접속 불가) */
-  function genPw() {
-    var p = $('m_dest_pw');
-    p.value = pwGen(12);
-    pwEye(p.nextElementSibling, true);
-    $('pwMsg').textContent = '자동생성된 비밀번호입니다. [저장]을 눌러야 반영됩니다.';
-    $('pwMsg').className = 'f-msg c-pri';
-    msg('비밀번호가 자동생성되었습니다.');
-  }
-  function resetPw() {
-    confirmMsg(
-      '초기화하면 기존 비밀번호로는 연계 접속이 되지 않습니다.\n비밀번호를 초기화하시겠습니까?',
-      function () {
-        var p = $('m_dest_pw');
-        p.value = pwGen(12);
-        pwEye(p.nextElementSibling, true);
-        $('pwMsg').textContent = '임시 비밀번호가 발급되었습니다. 연계기관 담당자에게 전달하세요.';
-        $('pwMsg').className = 'f-msg c-sc';
-        alertMsg('비밀번호가 초기화되었습니다.\n임시 비밀번호를 연계기관 담당자에게 전달하세요.', { ico: 'sc' });
-      },
-      { danger: true }
-    );
-  }
   if (Q.get('use') === 'N') {
     $('m_dest_use').checked = false;
     $('m_dest_use').nextElementSibling.textContent = '미사용';
@@ -728,6 +736,7 @@ DAMS_POP['plat_org_form'] = function (location, dlg) {
   }
   if (mode === 'new') {
     $('popTit').textContent = '연계기관 등록';
+    $('btnDel').hidden = true;
     $('btnSave').innerHTML = '<i class="ri-add-line"></i>등록';
     ['m_dest_cd', 'm_dest_desc'].forEach(function (i) {
       $(i).value = '';
@@ -756,16 +765,25 @@ DAMS_POP['plat_org_form'] = function (location, dlg) {
       e.classList.remove('req');
     });
     $('btnSave').hidden = true;
+    $('btnDel').hidden = true;
     $('btnCancel').textContent = '닫기';
   }
+  /* [삭제]는 연계상태가 미연계(연계된 데이터 없음)일 때만 표시 */
+  if ((Q.get('lst') || '') !== '미연계') $('btnDel').hidden = true;
+  new MutationObserver(lstSet).observe($('m_dest_oper').nextElementSibling, {
+    childList: true,
+    characterData: true,
+    subtree: true
+  });
+  lstSet();
   return {
+    delDest: typeof delDest === 'function' ? delDest : undefined,
     fillDestSigungu: typeof fillDestSigungu === 'function' ? fillDestSigungu : undefined,
-    genPw: typeof genPw === 'function' ? genPw : undefined,
+    lstSet: typeof lstSet === 'function' ? lstSet : undefined,
     operChg: typeof operChg === 'function' ? operChg : undefined,
-    resetPw: typeof resetPw === 'function' ? resetPw : undefined,
     saveDest: typeof saveDest === 'function' ? saveDest : undefined,
     setNm: typeof setNm === 'function' ? setNm : undefined,
     viewCert: typeof viewCert === 'function' ? viewCert : undefined
   };
 };
-DAMS_POP['plat_org_form'].names = ['fillDestSigungu', 'genPw', 'operChg', 'resetPw', 'saveDest', 'setNm', 'viewCert'];
+DAMS_POP['plat_org_form'].names = ['delDest', 'fillDestSigungu', 'lstSet', 'operChg', 'saveDest', 'setNm', 'viewCert'];

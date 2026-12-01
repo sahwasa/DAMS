@@ -15,7 +15,7 @@ function fillSigungu(v) {
 document.querySelector('.sch-box').addEventListener('reset', function () {
   setTimeout(function () {
     fillSigungu('');
-    FIL = ORG.slice();
+    FIL = ORG.filter(useDef);
     PG = 1;
     render();
   });
@@ -157,11 +157,9 @@ function rowHtml(o) {
     o[0] +
     '</td><td class="t-l">' +
     o[1] +
-    '</td><td class="lm"></td><td><span class="badge' +
-    (run ? ' sc' : '') +
-    '">' +
-    (run ? '운영' : '미운영') +
-    '</span></td><td>' +
+    '</td><td class="lm"></td><td>' +
+    stBadge(o) +
+    '</td><td>' +
     (run ? o[6] : '-') +
     '</td><td>' +
     certCell(o) +
@@ -180,7 +178,7 @@ function rowHtml(o) {
     '</span></td>' +
     '<td><span class="op-btns flex u-jc-center"><button type="button" class="btn s btn-line" name="btnDestEdit" onclick="openDest(\'edit\',\'' +
     q +
-    '\')"><i class="ri-edit-line"></i>수정</button><button type="button" class="btn s btn-dg-o" name="btnDestDelete" onclick="delDest(this)"><i class="ri-delete-bin-line"></i>삭제</button></span><button type="button" class="btn s btn-line usr-btn" onclick="openDest(\'view\',\'' +
+    '\')"><i class="ri-edit-line"></i>수정</button></span><button type="button" class="btn s btn-line usr-btn" onclick="openDest(\'view\',\'' +
     q +
     '\')" hidden><i class="ri-file-list-3-line"></i>상세보기</button></td></tr>'
   );
@@ -207,13 +205,41 @@ function drawMethod(tr) {
     );
   tr.cells[2].innerHTML = h.length ? h.join('<i class="lm-dot">·</i>') : '<span class="c-dis">-</span>';
 }
+/* 연계상태(2026-12-01 사용자 요청): 연계완료 = 연계확인서 발급·운영 중 / 부적합 = 연계확인 점검 부적합(UI-DA01-035과 같은 기관) / 미연계 = 연계 안 됨(수신 데이터 없음) / 연계중 = 데이터는 받지만 미운영 */
+var NG = {},
+  NOLNK = {};
+'서울특별시 중구,서울특별시 노원구,서울특별시 구로구,서울특별시 강남구,전남광주통합특별시 순천시,인천광역시 영종구,인천광역시 부평구,인천광역시 계양구,경기도 안양시,강원특별자치도 인제군,충청북도 청주시,충청북도 제천시,충청남도 보령시,충청남도 아산시,충청남도 서산시,경상북도 김천시,경상북도 영천시,경상북도 울진군,경상남도 통영시'
+  .split(',')
+  .forEach(function (n) {
+    NG[n] = 1;
+  });
+'서울특별시 관악구,전남광주통합특별시 완도군,부산광역시 기장군,대구광역시 서구,대전광역시 중구,경기도 파주시,전북특별자치도 임실군,경상북도 성주군,경상남도 함양군,경상남도 합천군'
+  .split(',')
+  .forEach(function (n) {
+    NOLNK[n] = 1;
+  });
+var LST = {
+  ok: ['연계완료', 'sc', '연계확인서 발급이 완료되어 운영 중'],
+  ng: ['부적합', 'dg', '연계확인 점검 결과 부적합'],
+  no: ['미연계', '', '연계되지 않음(수신 데이터 없음)'],
+  ing: ['연계중', 'in', '데이터는 수신 중이나 미운영(연계확인서 발급 전)']
+};
+function lnkSt(o) {
+  return o[5] === 'Y' ? 'ok' : NG[o[1]] ? 'ng' : NOLNK[o[1]] ? 'no' : 'ing';
+}
+function stBadge(o) {
+  var v = LST[lnkSt(o)];
+  return '<span class="badge' + (v[1] ? ' ' + v[1] : '') + '" title="' + v[2] + '">' + v[0] + '</span>';
+}
 function counts() {
-  var op = FIL.filter(function (o) {
-    return o[5] === 'Y';
-  }).length;
+  var c = { ok: 0, ng: 0, no: 0, ing: 0 };
+  FIL.forEach(function (o) {
+    c[lnkSt(o)]++;
+  });
   document.getElementById('cntAll').textContent = FIL.length;
-  document.getElementById('cntOp').textContent = op;
-  document.getElementById('cntNo').textContent = FIL.length - op;
+  Object.keys(c).forEach(function (k) {
+    document.getElementById('cnt_' + k).textContent = c[k];
+  });
 }
 function render() {
   var a = FIL,
@@ -356,6 +382,7 @@ function openDest(mode, q) {
   if (c) q += '&iss=' + c.textContent;
   else if (tr) q += '&cert=N';
   if (tr && tr.dataset.acnt) q += '&ac=1';
+  if (tr) q += '&lst=' + encodeURIComponent(LST[lnkSt(byNm(nmOf(tr)))][0]) + (byNm(nmOf(tr))[7] && !c ? '&hist=1' : '');
   if (tr && tr.cells[4].textContent.trim() !== '-') q += '&opdt=' + tr.cells[4].textContent.trim();
   if (tr) {
     var n0 = nmOf(tr);
@@ -364,23 +391,7 @@ function openDest(mode, q) {
   }
   openPop('pop/plat_org_form.html?mode=' + mode + (q ? '&' + q : ''), 760);
 }
-function delDest(b) {
-  var tr = b.closest('tr'),
-    o = byNm(nmOf(tr));
-  confirmMsg(
-    '연계 계정 정보도 함께 삭제되며 복구할 수 없습니다.\n' + '[' + nmOf(tr) + '] 연계기관을 삭제하시겠습니까?',
-    function () {
-      ORG.splice(ORG.indexOf(o), 1);
-      FIL = FIL.filter(function (x) {
-        return x !== o;
-      });
-      render();
-      msg('삭제가 완료되었습니다.');
-    },
-    { ico: 'wn', danger: true }
-  );
-}
-/* 연계확인서 발급 취소 → 연계확인서 발급(발급대상기관, 새 창 UI-DA09-001)에서 해당 기관을 발급완료 → 발급대기로(목업: localStorage damsCertCancel 공유) */
+/* 연계확인서 발급 취소 → 연계확인서 발급(발급대상기관, 새 창 UI-DA01-035)에서 해당 기관을 발급완료 → 발급대기로(목업: localStorage damsCertCancel 공유) */
 function certCancelSave(nm, integ) {
   try {
     var m = JSON.parse(localStorage.getItem('damsCertCancel') || '{}'),
@@ -394,6 +405,16 @@ function certCancelSave(nm, integ) {
 }
 /* 등록/수정 팝업 저장 → 데이터 반영 후 목록 다시 그림(운영여부·운영시작일자·연계확인서 발급 취소·통합 해제·사용여부) */
 window.onPopOk = function (k, d) {
+  if (k === 'destDel' && CUR) {
+    var o = byNm(nmOf(CUR));
+    ORG.splice(ORG.indexOf(o), 1);
+    FIL = FIL.filter(function (x) {
+      return x !== o;
+    });
+    render();
+    msg('삭제가 완료되었습니다.');
+    return;
+  }
   if (k !== 'dest') return;
   if (d && d.mode !== 'new' && CUR) {
     var o = byNm(nmOf(CUR));
@@ -457,12 +478,19 @@ window.onSearch = function (f) {
     sdT = sd.value ? sd.options[sd.selectedIndex].text : '',
     sg = f.sgg_select.value,
     op = f.oper_select.value,
+    us = f.use_select.value,
     w = f.srch_pic_nm.value.trim();
   var hit = function (o) {
     return !w || (o[10] || '').indexOf(w) > -1;
   };
   FIL = ORG.filter(function (o) {
-    return (!sdT || o[1].indexOf(sdT) === 0) && (!sg || o[3] === sg) && (!op || o[5] === op) && hit(o);
+    return (
+      (!sdT || o[1].indexOf(sdT) === 0) &&
+      (!sg || o[3] === sg) &&
+      (!op || lnkSt(o) === op) &&
+      (!us || o[8] === us) &&
+      hit(o)
+    );
   });
   PG = 1;
   render();
@@ -473,5 +501,10 @@ window.onSearch = function (f) {
 ORG.forEach(function (o) {
   if (o[5] === 'Y' && /^\d{4}-/.test(o[7])) o[6] = o[7];
 });
+/* 사용여부 기본값 = 사용(2026-12-01): 처음·초기화 시 사용 기관만 */
+function useDef(o) {
+  return o[8] === 'Y';
+}
 applySaved();
+FIL = ORG.filter(useDef);
 render();

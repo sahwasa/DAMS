@@ -1,5 +1,5 @@
 /* 작업이력 | 재난 예경보 통합관리시스템 */
-var TOTAL = 47;
+var TOTAL = 50;
 function setCnt(n, pages) {
   document.getElementById('totCnt').textContent = n.toLocaleString();
   var p = document.getElementById('pgBtns');
@@ -61,7 +61,17 @@ function openEdit(i) {
     return;
   }
   var r = ROWS[i];
-  openPop(popUrl('pop/log_job_form.html', { mode: 'edit', dt: r[0], se: r[1], cn: r[2], issue: r[3], nm: r[4] }), 540);
+  /* 자동 등록(이중화 처리이력, SFR-11)은 상세 보기만 — 수정·삭제 불가 */ openPop(
+    popUrl('pop/log_job_form.html', {
+      mode: r[5] === '자동' ? 'auto' : 'edit',
+      dt: r[0],
+      se: r[1],
+      cn: r[2],
+      issue: r[3],
+      nm: r[4]
+    }),
+    540
+  );
 }
 window.onPopOk = function (k) {
   msg(

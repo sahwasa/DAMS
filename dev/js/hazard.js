@@ -164,10 +164,10 @@ var HZ = {
   DEC: ['감염병 경보 해제', 'soc_DE', 'i', '사회재난', '감염병'],
   LDW: ['가축질병 경계/심각단계', 'soc_LD', 'd', '사회재난', '가축질병'],
   LDA: ['가축질병 주의단계', 'soc_LD', 'a', '사회재난', '가축질병'],
-  POA: ['전력부족 경계단계', 'soc_GA', 'a', '사회재난', '에너지'],
-  POW: ['전력부족 심각단계', 'soc_GA', 'd', '사회재난', '에너지'],
-  POS: ['전력부족 안내정보', 'soc_GA', 'i', '사회재난', '에너지'],
-  POD: ['전력 사고', 'soc_GA', 'a', '사회재난', '에너지'],
+  POA: ['전력부족 경계단계', 'soc_PO', 'a', '사회재난', '에너지'],
+  POW: ['전력부족 심각단계', 'soc_PO', 'd', '사회재난', '에너지'],
+  POS: ['전력부족 안내정보', 'soc_PO', 'i', '사회재난', '에너지'],
+  POD: ['전력 사고', 'soc_POD', 'a', '사회재난', '에너지'],
   GAD: ['가스 수급 및 누출사고', 'soc_GA', 'd', '사회재난', '에너지'],
   COD: ['원유수급 사고', 'soc_CO', 'a', '사회재난', '에너지'],
   RWD: ['고속철도 대형사고', 'soc_SW', 'd', '사회재난', '철도 사고'],
@@ -228,7 +228,7 @@ var HZ = {
 };
 // 재난 심볼: hzIco('HRW','s') → <i class="hz-ico lv-d s"><img ...></i>
 function hzIco(cd, sz, on) {
-  var h = HZ[cd] || ['', 'etc_DI', 'i'];
+  var h = HZ[cd] || ['', 'default', 'i'];
   return (
     '<i class="hz-ico lv-' +
     h[2] +
@@ -238,6 +238,6 @@ function hzIco(cd, sz, on) {
     h[1] +
     '.png" alt="' +
     h[0] +
-    '"></i>'
+    '" onerror="this.onerror=null;this.src=\'images/hazard_icon/default.png\'"></i>'
   );
 }

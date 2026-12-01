@@ -1,5 +1,5 @@
 @use "../abstracts" as *;
-// cert_check_result (화면정의서 UI-DA09-002-P02) 연계 점검 부적합 결과서 — dialog 안으로 한정
+// cert_check_result (화면정의서 UI-DA01-036-P02) 연계 점검 부적합 결과서 — dialog 안으로 한정
 .pop-dlg[data-pop="cert_check_result"] {
   .rpt {
     padding: $sp-28 $sp-32 $sp-24;

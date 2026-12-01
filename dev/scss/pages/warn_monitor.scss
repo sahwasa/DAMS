@@ -17,7 +17,7 @@
 /* 본문: 좌(연계기관) · 우(금일 수신 / 단말기 수신정보) 같은 높이, 1600×900에서 화면 안에 맞춤 */
 .mon-main {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr) 420px;
+  grid-template-columns: 260px minmax(0, 1fr) 320px;
   gap: $sp-14;
   min-height: 0;
 }
@@ -74,26 +74,26 @@
       text-overflow: ellipsis;
     }
   }
-  .n {
-    width: 62px;
-    padding: $sp-2 $sp-4;
-    border: 0;
-    border-radius: 2px;
-    background: none;
-    @include txt-sub($fs-xs);
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    cursor: pointer;
-    white-space: nowrap;
-    &:hover {
-      background: #eef2fb;
-      color: $pri;
-    }
-    b {
-      @include txt-pri(700);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
+}
+.mon-n {
+  width: 62px;
+  padding: $sp-2 $sp-4;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  @include txt-sub($fs-xs);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  white-space: nowrap;
+  &:hover {
+    background: #eef2fb;
+    color: $pri;
+  }
+  b {
+    @include txt-pri(700);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 }
 .org-tip {
@@ -332,6 +332,63 @@
     color: $pri;
   }
 }
+.mon-ndms {
+  .nm {
+    @include flex-fill;
+    @include flex-col;
+    gap: 3px;
+    b {
+      font-size: $fs-b;
+      font-weight: 600;
+      color: $c-title;
+    }
+    small {
+      @include txt-sub;
+      white-space: nowrap;
+    }
+  }
+  .rt {
+    @include flex-col;
+    align-items: flex-end;
+    gap: $sp-4;
+  }
+  .tm {
+    @include txt-sub;
+    font-variant-numeric: tabular-nums;
+  }
+  li {
+    &.wn {
+      background: #fffbf2;
+    }
+    &.wn .dot {
+      background: $wn;
+    }
+  }
+}
+#rcvTerminal {
+  td:nth-child(2) {
+    padding: 0 $sp-4;
+    text-overflow: clip;
+  }
+  .mon-n {
+    width: auto;
+    padding: $sp-2 $sp-2;
+    text-align: center;
+  }
+  tfoot td {
+    font-weight: 700;
+    background: #f5f7fb;
+  }
+  td:nth-child(4),
+  td:nth-child(7) {
+    padding: 0 $sp-4;
+    text-overflow: clip;
+  }
+  .rcv-tm {
+    white-space: nowrap;
+    font-size: $fs-2xs;
+  }
+}
 @include pc {
   .mon-box > .grid-wrap {
     flex: 1;
@@ -382,5 +439,11 @@
 @include mobile {
   html:not(.pc-pop) .mon-box {
     padding: $sp-12;
+  }
+}
+@include tablet-down {
+  html:not(.pc-pop) .mon-ndms li {
+    height: auto;
+    padding: $sp-8;
   }
 }

@@ -316,7 +316,7 @@
         '<defs><pattern id="gmNc" patternUnits="userSpaceOnUse" width=".7" height=".7" patternTransform="rotate(-45)"><rect width=".7" height=".7" class="gm-nc-bg"/><line x1="0" y1="0" x2="0" y2=".7" class="gm-nc-ln"/></pattern></defs><path class="gm-nc" d="' +
         path(opt.nc, P, clip) +
         '"/>';
-    /* 미발령지역(재난발생지역 중 매칭 발령 없는 곳): 점무늬 */
+    /* 미발령지역(재난발생지역 중 연관 발령 없는 곳): 점무늬 */
     if (opt.un && opt.un.length)
       h +=
         '<defs><pattern id="gmUn" patternUnits="userSpaceOnUse" width=".55" height=".55"><rect width=".55" height=".55" class="gm-un-bg"/><circle cx=".275" cy=".275" r=".09" class="gm-un-dot"/></pattern></defs><path class="gm-un" d="' +

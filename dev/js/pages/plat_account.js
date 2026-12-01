@@ -23,8 +23,9 @@ document.querySelector('.sch-box').addEventListener('reset', function () {
     fillSgg('');
   });
 });
+/* [수정] = 계정 수정 전용 팝업(plat_account_edit, 2026-12-01 — 연계기관 수정 팝업과 분리) */
 function editAcnt(q) {
-  openPop('pop/plat_org_form.html?mode=edit&acnt=1&' + q, 760);
+  openPop('pop/plat_account_edit.html?' + q, 540);
 }
 function cnt(d) {
   var c = document.getElementById('cntAll');
@@ -46,8 +47,21 @@ function delAcnt(b) {
   );
 }
 window.onPopOk = function (k, d) {
-  if (k === 'dest') {
-    msg('연계기관 정보가 저장되었습니다.');
+  if (k === 'acntEdit' && d) {
+    [].forEach.call(document.getElementById('acntTbody').rows, function (tr) {
+      if (tr.cells[1].textContent !== d.cd) return;
+      tr.cells[3].textContent = d.ip;
+      tr.cells[4].innerHTML = '<span class="badge' + (d.use === 'Y' ? ' sc' : '') + '">' + d.use + '</span>';
+      var b = tr.querySelector('[name=btnAcntEdit]');
+      b.setAttribute(
+        'onclick',
+        "editAcnt('cd=" + d.cd + '&nm=' + d.nm + '&ip=' + d.ip + '&id=' + d.id + '&use=' + d.use + "')"
+      );
+      tr.parentNode.querySelectorAll('tr').forEach(function (x) {
+        x.classList.toggle('on', x === tr);
+      });
+    });
+    msg('[' + d.nm + '] 계정 정보가 저장되었습니다.');
     return;
   }
   if (k !== 'acnt' || !d) return;

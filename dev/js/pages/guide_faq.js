@@ -15,7 +15,12 @@ window.onSearch = function (f) {
     n = 0,
     rows = document.querySelectorAll('#listBody tr[data-sn]');
   rows.forEach(function (tr) {
-    var t = ty === 'writer' ? tr.dataset.w : tr.dataset.t + (ty === 'titleCn' ? ' ' + (tr.dataset.cn || '') : '');
+    var t =
+      ty === 'writer'
+        ? tr.dataset.w
+        : tr.dataset.t +
+          (ty === 'titleCn' || ty === 'all' ? ' ' + (tr.dataset.cn || '') : '') +
+          (ty === 'all' ? ' ' + (tr.dataset.w || '') : '');
     var ok = !k || t.indexOf(k) >= 0;
     tr.hidden = !ok;
     if (tr.nextElementSibling && tr.nextElementSibling.classList.contains('ans')) tr.nextElementSibling.hidden = true;

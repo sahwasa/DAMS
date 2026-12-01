@@ -23,7 +23,7 @@
 /* 본문: 좌(연계기관) · 우(금일 수신 / 단말기 수신정보) 같은 높이, 1600×900에서 화면 안에 맞춤 */
 .mon-main {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr) 420px;
+  grid-template-columns: 260px minmax(0, 1fr) 320px;
   gap: 14px;
   min-height: 0;
 }
@@ -85,7 +85,8 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.mon-orgs .n {
+
+.mon-n {
   width: 62px;
   padding: 2px 4px;
   border: 0;
@@ -98,11 +99,11 @@
   cursor: pointer;
   white-space: nowrap;
 }
-.mon-orgs .n:hover {
+.mon-n:hover {
   background: #eef2fb;
   color: #3e55e1;
 }
-.mon-orgs .n b {
+.mon-n b {
   color: #3e55e1;
   font-weight: 700;
   text-decoration: underline;
@@ -341,6 +342,64 @@
   color: #3e55e1;
 }
 
+.mon-ndms .nm {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mon-ndms .nm b {
+  font-size: 15px;
+  font-weight: 600;
+  color: #101010;
+}
+.mon-ndms .nm small {
+  font-size: 12px;
+  color: #707070;
+  white-space: nowrap;
+}
+.mon-ndms .rt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.mon-ndms .tm {
+  font-size: 12px;
+  color: #707070;
+  font-variant-numeric: tabular-nums;
+}
+.mon-ndms li.wn {
+  background: #fffbf2;
+}
+.mon-ndms li.wn .dot {
+  background: #ffb724;
+}
+
+#rcvTerminal td:nth-child(2) {
+  padding: 0 4px;
+  text-overflow: clip;
+}
+#rcvTerminal .mon-n {
+  width: auto;
+  padding: 2px 2px;
+  text-align: center;
+}
+#rcvTerminal tfoot td {
+  font-weight: 700;
+  background: #f5f7fb;
+}
+#rcvTerminal td:nth-child(4),
+#rcvTerminal td:nth-child(7) {
+  padding: 0 4px;
+  text-overflow: clip;
+}
+#rcvTerminal .rcv-tm {
+  white-space: nowrap;
+  font-size: 12px;
+}
+
 @media (min-width: 1280px) {
   .mon-box > .grid-wrap {
     flex: 1;
@@ -389,5 +448,11 @@
 @media (max-width: 767px) {
   html:not(.pc-pop) .mon-box {
     padding: 12px;
+  }
+}
+@media (max-width: 1279px) {
+  html:not(.pc-pop) .mon-ndms li {
+    height: auto;
+    padding: 8px;
   }
 }

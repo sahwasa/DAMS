@@ -186,3 +186,21 @@ body {
     padding: $sp-16;
   }
 }
+.pp-chk {
+  display: inline-block;
+  margin-left: $sp-6;
+  padding: 0 $sp-6;
+  border-radius: 2px;
+  background: $wn-s;
+  border: 1px solid $wn;
+  color: $wn-t2;
+  font-size: $fs-2xs;
+  font-weight: 600;
+  line-height: 18px;
+  vertical-align: 1px;
+}
+.pp .note {
+  margin-top: $sp-8;
+  font-size: $fs-xs;
+  color: $c-body;
+}

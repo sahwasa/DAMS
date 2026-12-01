@@ -1,12 +1,7 @@
 /* 재난발령통계 | 재난 예경보 통합관리시스템 */
 function changePeriodType(v) {
-  var m = {
-    year: ['selYear'],
-    month: ['selYear', 'selMonth'],
-    quarter: ['selYear', 'selQuarter'],
-    custom: ['periodRange']
-  }[v];
-  ['selYear', 'selMonth', 'selQuarter', 'periodRange'].forEach(function (id) {
+  var m = { year: ['selYear'], month: ['selYear', 'selMonth'], yrange: ['yearRange'], custom: ['periodRange'] }[v];
+  ['selYear', 'selMonth', 'yearRange', 'periodRange'].forEach(function (id) {
     document.getElementById(id).hidden = m.indexOf(id) < 0;
   });
 }
@@ -106,27 +101,27 @@ function sdShort(x) {
   };
   return M[x] || x.replace(/(특별시|광역시)$/, '');
 }
-function rgOpts(u) {
+/* 지역(검색) = [전국|시도] > [전체|시군구] — 시도별·시군구별은 검색 밖 표출방식(#regionUnit)으로 이동(2026-12-01) */
+function rgOpts() {
   var SL = document.getElementById('rgSido'),
     GL = document.getElementById('rgSgg'),
     k = SL.value;
-  if (SL.dataset.u !== u) {
-    var o = u === 'sgg' ? Object.keys(SPLIT) : SIDOS();
+  if (!SL.dataset.u) {
+    var o = SIDOS();
     SL.innerHTML =
-      (u === 'sgg' ? '' : '<option value="">전국</option>') +
+      '<option value="">전국</option>' +
       o
         .map(function (x) {
           return '<option value="' + x + '" title="' + x + '">' + sdShort(x) + '</option>';
         })
         .join('');
-    SL.value = o.indexOf(k) > -1 ? k : u === 'sgg' ? o[0] : '';
-    /* 시군구별은 '전국' 없이 첫 시도 자동 선택(2026-11-19) */ SL.dataset.u = u;
+    SL.value = o.indexOf(k) > -1 ? k : '';
+    SL.dataset.u = 1;
   }
-  GL.hidden = u !== 'sgg';
   var sp = SPLIT[SL.value];
   if (GL.dataset.sd !== SL.value) {
     GL.innerHTML =
-      '<option value="">시군구 전체</option>' +
+      '<option value="">전체</option>' +
       (sp
         ? sp[1]
             .map(function (g) {
@@ -139,22 +134,17 @@ function rgOpts(u) {
   GL.disabled = !sp;
 }
 /* 선택 변경은 선택 목록만 바꾸고, 통계 적용은 [검색](onSearch에서 지역 조건이 바뀌었으면 setUnit) — 2026-11-18 */
+/* 시군구를 고르면 표출은 시군구별 */
 function rUnit() {
-  return document.getElementById('regionUnit').value;
+  return document.getElementById('rgSgg').value ? 'sgg' : document.getElementById('regionUnit').value;
 }
 function rgKey() {
-  return (
-    rUnit() +
-    '|' +
-    document.getElementById('rgSido').value +
-    '|' +
-    (rUnit() === 'sgg' ? document.getElementById('rgSgg').value : '')
-  );
+  return document.getElementById('rgSido').value + '|' + document.getElementById('rgSgg').value;
 }
-var RGKEY = 'sido||';
+var RGKEY = '|';
 function rgChg() {
   document.getElementById('rgSgg').value = '';
-  rgOpts(rUnit());
+  rgOpts();
 }
 function keepRow(h, nm) {
   var t = document.createElement('tbody');
@@ -165,13 +155,13 @@ function keepRow(h, nm) {
   return t.innerHTML;
 }
 function setUnit(u) {
-  UNIT = u;
-  document.getElementById('regionUnit').value = u;
   var SL = document.getElementById('rgSido');
-  rgOpts(u);
+  rgOpts();
   RGKEY = rgKey();
   var SEL = SL.value,
-    SG = u === 'sgg' ? document.getElementById('rgSgg').value : '';
+    SG = document.getElementById('rgSgg').value;
+  if (SG) u = 'sgg';
+  UNIT = u;
   document.getElementById('regionUnit').value = u;
   var tb = document.getElementById('regionStatTbody'),
     hb = document.querySelector('#regionHeatmap tbody');
@@ -319,6 +309,7 @@ function drillTo(u, sd) {
   document.getElementById('rgSgg').value = '';
   if (u === 'sido') SL.value = '';
   if (sd != null) SL.value = sd;
+  rgOpts();
   setUnit(u);
 }
 /* 지도 클릭: 시도 → 그 시도의 시군구 / 시군구 → 행 강조 */
@@ -628,7 +619,7 @@ var MON = { '2026년': [12, 10, 14, 18, 26, 41, 62, 55, 38, 24, 26, null] };
 function days(y, m) {
   return new Date(y, m, 0).getDate();
 }
-/* 매체별 성공률 추이(꺾은선, 매체마다 1개) — 기간 구분은 재난 발령 추이와 같음(연도·분기·기간 = 월별, 월 = 일별). 목업: 매체 기준 성공률 + 월별 변동(7월 장마철 마을방송·자동우량경보 하락) */
+/* 매체별 성공률 추이(꺾은선, 매체마다 1개) — 기간 구분은 재난 발령 추이와 같음(연간·연도 범위·기간 = 월별, 월 = 일별). 목업: 매체 기준 성공률 + 월별 변동(7월 장마철 마을방송·자동우량경보 하락) */
 var MDB = [98.0, 96.5, 97.3, 95.7, 98.1],
   MDV = [
     [0.3, 0.2, -0.1, 0.4, 0.1, -0.6, -1.2, -0.4, 0.2, 0.3, 0.1, 0],
@@ -637,24 +628,27 @@ var MDB = [98.0, 96.5, 97.3, 95.7, 98.1],
     [0.8, 0.6, 0.4, 0.2, -0.5, -1.8, -3.4, -2.1, 0.1, 0.7, 0.9, 0],
     [0.1, 0.1, 0, 0.2, 0.1, -0.3, -0.6, -0.2, 0.1, 0.2, 0.1, 0]
   ];
+function P1(S) {
+  return S.P.length < 2;
+} /* 점 1개(연도별 등)는 가운데 */
 function drawMdTrend() {
   var el = document.getElementById('mdTrend');
   if (!el) return;
   var S = evSeries();
   document.getElementById('mdTrTit').textContent = S.tit.replace('재난 발령', '매체별 성공률');
-  var day = S.unit === '일',
-    f = document.querySelector('.sch-box'),
-    m0 = f.selMonth ? parseInt(f.selMonth.value) : 1,
-    L = S.lb.map(function (x) {
-      return x + S.unit;
-    });
+  var day = S.day,
+    L = S.lb;
   var val = function (k, i) {
-    var lb = S.lb[i],
-      mi = day ? m0 - 1 : (parseInt(String(lb).split('.').pop()) || 1) - 1;
+    var p = S.P[i],
+      mo = p.ms || [p.m],
+      ofs =
+        mo.reduce(function (a, m) {
+          return a + MDV[k][m - 1];
+        }, 0) / mo.length;
     if (S.v[i] == null) return null;
     var r =
       MDB[k] +
-      MDV[k][mi] +
+      ofs +
       (day
         ? Math.sin(i * 1.7 + k * 2.3) * 0.5 + Math.sin(i * 0.45 + k) * 0.35 + (((i * 13 + k * 7) % 5) - 2) * 0.12
         : 0);
@@ -669,18 +663,7 @@ function drawMdTrend() {
     },
     legend: ecLegend({ left: 'center', right: 'auto', icon: 'roundRect', itemHeight: 3, itemWidth: 14 }),
     grid: { left: 44, right: 12, top: 34, bottom: 26 },
-    xAxis: ecCat(L, {
-      boundaryGap: false,
-      axisLabel: {
-        color: STC.tx,
-        fontSize: 11,
-        interval: S.step
-          ? function (i) {
-              return i === 0 || (i + 1) % S.step === 0;
-            }
-          : 0
-      }
-    }),
+    xAxis: ecCat(L, { boundaryGap: P1(S), axisLabel: { color: STC.tx, fontSize: 11, interval: S.iv } }),
     yAxis: ecVal(
       Object.assign(ecAxName('(%)'), { min: 90, max: 100, interval: 2.5, axisLabel: { color: STC.gray, fontSize: 11 } })
     ),
@@ -698,73 +681,68 @@ function drawMdTrend() {
     })
   });
 }
+/* 재난 발령 추이 — 기간(검색) 안을 표출 단위(연도별·월별·일별)로 나눔. 일별 값은 월 값을 날짜에 나눔(합계 유지) */
+var DAYV = {};
+function dayV(y, m) {
+  var k = y + '-' + m;
+  if (DAYV[k]) return DAYV[k];
+  var n = (MON[y + '년'] || MON['2026년'])[m - 1] || 0,
+    d = days(y, m),
+    w = [],
+    i;
+  for (i = 0; i < d; i++) w.push(1 + ((i * 7 + m * 3) % 5) + (i % 9 === 4 ? 6 : 0));
+  var sw = w.reduce(function (a, b) {
+      return a + b;
+    }, 0),
+    v = w.map(function (x) {
+      return Math.floor((n * x) / sw);
+    }),
+    r =
+      n -
+      v.reduce(function (a, b) {
+        return a + b;
+      }, 0);
+  for (i = 0; r > 0; i = (i + 3) % d, r--) v[i]++;
+  return (DAYV[k] = v);
+}
 function evSeries() {
   var f = document.querySelector('.sch-box'),
-    t = f.selPeriodType.value,
-    y = f.selYear.value,
-    M = MON[y] || MON['2026년'],
-    yy = parseInt(y);
-  if (t === 'month') {
-    var m = parseInt(f.selMonth.value),
-      n = M[m - 1] || 0,
-      d = days(yy, m),
-      w = [],
-      k;
-    for (k = 0; k < d; k++) w.push(1 + ((k * 7 + m * 3) % 5) + (k % 9 === 4 ? 6 : 0));
-    var sw = w.reduce(function (a, b) {
-        return a + b;
-      }, 0),
-      v = w.map(function (x) {
-        return Math.floor((n * x) / sw);
-      }),
-      r =
-        n -
-        v.reduce(function (a, b) {
-          return a + b;
-        }, 0);
-    for (k = 0; r > 0; k = (k + 3) % d, r--) v[k]++;
-    return {
-      tit: '재난 발령 추이',
-      lb: v.map(function (_, i) {
-        return i + 1;
-      }),
-      v: v,
-      unit: '일',
-      step: 5
+    G = stGran(),
+    P = stPts(f, G),
+    mv = function (y, m) {
+      return (MON[y + '년'] || MON['2026년'])[m - 1];
     };
-  }
-  if (t === 'quarter') {
-    var q = parseInt(f.selQuarter.value);
-    return {
-      tit: '재난 발령 추이',
-      lb: [1, 2, 3].map(function (i) {
-        return (q - 1) * 3 + i;
-      }),
-      v: M.slice((q - 1) * 3, q * 3),
-      unit: '월'
-    };
-  }
-  if (t === 'custom') {
-    var a = f.startDate.value.split('-'),
-      b = f.endDate.value.split('-'),
-      lb = [],
-      v = [],
-      cy = +a[0],
-      cm = +a[1];
-    while (cy < +b[0] || (cy === +b[0] && cm <= +b[1])) {
-      var Y = MON[cy + '년'] || MON['2026년'];
-      lb.push((cy !== yy || +a[0] !== +b[0] ? String(cy).slice(2) + '.' : '') + cm);
-      v.push(Y[cm - 1]);
-      cm++;
-      if (cm > 12) {
-        cm = 1;
-        cy++;
-      }
-      if (lb.length > 24) break;
+  var v = P.map(function (p) {
+    if (G === 'y') {
+      var a = p.ms
+        .map(function (m) {
+          return mv(p.y, m);
+        })
+        .filter(function (x) {
+          return x != null;
+        });
+      return a.length
+        ? a.reduce(function (s, x) {
+            return s + x;
+          }, 0)
+        : null;
     }
-    return { tit: '재난 발령 추이', lb: lb, v: v, unit: '월' };
-  }
-  return { tit: '재난 발령 추이', lb: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], v: M, unit: '월' };
+    var x = mv(p.y, p.m);
+    if (x == null) return null;
+    return G === 'd' ? dayV(p.y, p.m)[p.d - 1] : x;
+  });
+  return {
+    tit: '재난 발령 추이',
+    P: P,
+    lb: P.map(function (p) {
+      return p.lb;
+    }),
+    v: v,
+    unit: '',
+    iv: stIv(P),
+    day: G === 'd',
+    many: P.length > 16
+  };
 }
 function drawEvTrend() {
   var el = document.getElementById('evTrend');
@@ -774,9 +752,7 @@ function drawEvTrend() {
   var v = S.v.map(function (x) {
       return x == null ? null : Math.round(x * SCOPE_F);
     }),
-    L = S.lb.map(function (x) {
-      return x + S.unit;
-    }),
+    L = S.lb,
     mx = Math.max.apply(
       null,
       v
@@ -795,17 +771,7 @@ function drawEvTrend() {
       }
     },
     grid: { left: 36, right: 10, top: 34, bottom: 26 },
-    xAxis: ecCat(L, {
-      axisLabel: {
-        color: STC.tx,
-        fontSize: 11,
-        interval: S.step
-          ? function (i) {
-              return i === 0 || (i + 1) % S.step === 0;
-            }
-          : 0
-      }
-    }),
+    xAxis: ecCat(L, { axisLabel: { color: STC.tx, fontSize: 11, interval: S.iv } }),
     yAxis: ecVal(Object.assign(ecAxName('(건)'), { minInterval: 1 })),
     series: [
       {
@@ -813,7 +779,7 @@ function drawEvTrend() {
         type: 'bar',
         barMaxWidth: 28,
         itemStyle: { color: STC.pri, borderRadius: [3, 3, 0, 0] },
-        label: { show: !S.step, position: 'top', fontSize: 11, fontWeight: 600, color: STC.tt },
+        label: { show: !S.many, position: 'top', fontSize: 11, fontWeight: 600, color: STC.tt },
         data: v.map(function (x) {
           return x == null
             ? {
@@ -1255,13 +1221,26 @@ function showRegionDetail(tr) {
   }
   msg(tr.cells[0].textContent + ' 지역 상세 통계를 표출합니다.');
 }
-/* 초기화 시 지역·시도 선택도 시도별로 */
+/* 표출방식(검색영역 밖, 바로 적용): 재난별·매체별 탭 = 기간 단위(연도별·월별·일별), 지역별 탭 = 지역 단위(시도별·시군구별) — 2026-12-01 */
+function dispTab(id) {
+  var r = id === 'tabRegion';
+  document.getElementById('dispPer').hidden = r;
+  document.getElementById('regionUnit').hidden = !r;
+}
+function dispChg() {
+  drawEvTrend();
+  drawMdTrend();
+  var e = document.getElementById('dispPer');
+  msg('추이를 ' + e.selectedOptions[0].text + '로 표출합니다.');
+}
+/* 초기화: 검색 조건만(표출방식은 유지) */
 document.querySelector('.sch-box').addEventListener('reset', function () {
   setTimeout(function () {
-    setUnit('sido');
+    setUnit(document.getElementById('regionUnit').value);
   });
 });
 window.onTab = function (id) {
+  dispTab(id);
   if (id === 'tabRegion') drawRegionMap();
   if (id === 'tabEvent') {
     drawEvTrend();
@@ -1284,8 +1263,13 @@ window.onSearch = function (f) {
     p =
       t.value === 'custom'
         ? f.startDate.value + ' ~ ' + f.endDate.value
-        : f.selYear.value +
-          (t.value === 'month' ? ' ' + f.selMonth.value : t.value === 'quarter' ? ' ' + f.selQuarter.value : '');
+        : t.value === 'yrange'
+          ? f.selYearFrom.value + '년 ~ ' + f.selYearTo.value + '년'
+          : f.selYear.value + (t.value === 'month' ? ' ' + f.selMonth.value : '');
+  if (t.value === 'yrange' && +f.selYearFrom.value > +f.selYearTo.value) {
+    alertMsg('시작 연도는 끝 연도보다 늦을 수 없습니다.', { ico: 'wn', focus: f.selYearFrom });
+    return false;
+  }
   var c = (f.selLclsf.value || '전체') + (f.selCategory.value ? ' > ' + f.selCategory.value : ''),
     s = f.selSituation.selectedOptions[0].textContent;
   /* 차트 제목 옆 조회조건: 기간 · 재난분류 · 재난상황(전체면 생략) */
@@ -1306,10 +1290,15 @@ window.onSearch = function (f) {
     e.title = '조회기간: ' + p + ' | 지역: ' + (sd || '전국') + ' | 재난분류: ' + c + ' | 재난상황: ' + s;
   });
 };
-rgOpts('sido');
+rgOpts();
 window.onSearch(document.querySelector('.sch-box'));
 document.querySelector('.sch-box').addEventListener('reset', function () {
   setTimeout(function () {
     window.onSearch(document.querySelector('.sch-box'));
+  });
+});
+document.querySelector('.sch-box').addEventListener('reset', function () {
+  setTimeout(function () {
+    changePeriodType(document.getElementById('selPeriodType').value);
   });
 });

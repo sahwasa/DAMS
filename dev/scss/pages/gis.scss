@@ -92,14 +92,38 @@
   padding: $sp-8 $sp-12;
   border-bottom: 1px solid $g10;
   @include txt-sub;
-  b {
-    display: block;
+}
+.match-setting-bar {
+  padding: $sp-10 $sp-12;
+  border-bottom: 1px solid $g30;
+  background: #fff;
+}
+.match-setting-head {
+  @include flex-c($jc: space-between, $gap: $sp-8);
+  margin-bottom: 7px;
+  strong {
     font-size: $fs-xs;
-    color: $c-title;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-weight: 700;
+    color: $g80;
   }
+}
+.match-setting-bar .f-msg {
+  margin: 0;
+  font-size: $fs-2xs;
+  line-height: 1.45;
+  color: $c-sub;
+  min-width: 0;
+}
+.match-setting-head .btn {
+  flex: 0 0 auto;
+}
+.gis-ctx b {
+  display: block;
+  font-size: $fs-xs;
+  color: $c-title;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .gis-dtl {
   .gis-h {
@@ -162,6 +186,17 @@
   color: $c-title;
   span {
     @include ell;
+  }
+}
+.gc-eq {
+  margin: -2px 0 6px;
+  font-size: $fs-2xs;
+  color: $c-body;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  b {
+    color: $dg-t;
   }
 }
 .chips {

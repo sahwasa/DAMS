@@ -1,12 +1,7 @@
 /* 단말기통계 | 재난 예경보 통합관리시스템 */
 function changePeriodType(v) {
-  var m = {
-    year: ['selYear'],
-    month: ['selYear', 'selMonth'],
-    quarter: ['selYear', 'selQuarter'],
-    custom: ['periodRange']
-  }[v];
-  ['selYear', 'selMonth', 'selQuarter', 'periodRange'].forEach(function (id) {
+  var m = { year: ['selYear'], month: ['selYear', 'selMonth'], yrange: ['yearRange'], custom: ['periodRange'] }[v];
+  ['selYear', 'selMonth', 'yearRange', 'periodRange'].forEach(function (id) {
     document.getElementById(id).hidden = m.indexOf(id) < 0;
   });
 }
@@ -91,27 +86,27 @@ function sdShort(x) {
   };
   return M[x] || x.replace(/(특별시|광역시)$/, '');
 }
-function rgOpts(u) {
+/* 지역(검색) = [전국|시도] > [전체|시군구] — 시도별·시군구별은 검색 밖 표출방식(#regionUnit)으로 이동(2026-12-01) */
+function rgOpts() {
   var SL = document.getElementById('rgSido'),
     GL = document.getElementById('rgSgg'),
     k = SL.value;
-  if (SL.dataset.u !== u) {
-    var o = u === 'sgg' ? Object.keys(SPLIT) : SIDOS();
+  if (!SL.dataset.u) {
+    var o = SIDOS();
     SL.innerHTML =
-      (u === 'sgg' ? '' : '<option value="">전국</option>') +
+      '<option value="">전국</option>' +
       o
         .map(function (x) {
           return '<option value="' + x + '" title="' + x + '">' + sdShort(x) + '</option>';
         })
         .join('');
-    SL.value = o.indexOf(k) > -1 ? k : u === 'sgg' ? o[0] : '';
-    /* 시군구별은 '전국' 없이 첫 시도 자동 선택(2026-11-19) */ SL.dataset.u = u;
+    SL.value = o.indexOf(k) > -1 ? k : '';
+    SL.dataset.u = 1;
   }
-  GL.hidden = u !== 'sgg';
   var sp = SPLIT[SL.value];
   if (GL.dataset.sd !== SL.value) {
     GL.innerHTML =
-      '<option value="">시군구 전체</option>' +
+      '<option value="">전체</option>' +
       (sp
         ? sp[1]
             .map(function (g) {
@@ -124,22 +119,17 @@ function rgOpts(u) {
   GL.disabled = !sp;
 }
 /* 선택 변경은 선택 목록만 바꾸고, 통계 적용은 [검색](onSearch에서 지역 조건이 바뀌었으면 setUnit) — 2026-11-18 */
+/* 시군구를 고르면 표출은 시군구별 */
 function rUnit() {
-  return document.getElementById('regionUnit').value;
+  return document.getElementById('rgSgg').value ? 'sgg' : document.getElementById('regionUnit').value;
 }
 function rgKey() {
-  return (
-    rUnit() +
-    '|' +
-    document.getElementById('rgSido').value +
-    '|' +
-    (rUnit() === 'sgg' ? document.getElementById('rgSgg').value : '')
-  );
+  return document.getElementById('rgSido').value + '|' + document.getElementById('rgSgg').value;
 }
-var RGKEY = 'sido||';
+var RGKEY = '|';
 function rgChg() {
   document.getElementById('rgSgg').value = '';
-  rgOpts(rUnit());
+  rgOpts();
 }
 function keepRow(h, nm) {
   var t = document.createElement('tbody');
@@ -150,13 +140,14 @@ function keepRow(h, nm) {
   return t.innerHTML;
 }
 function setUnit(u) {
-  UNIT = u;
-  document.getElementById('regionUnit').value = u;
   var SL = document.getElementById('rgSido');
-  rgOpts(u);
+  rgOpts();
   RGKEY = rgKey();
   var SEL = SL.value,
-    SG = u === 'sgg' ? document.getElementById('rgSgg').value : '';
+    SG = document.getElementById('rgSgg').value;
+  if (SG) u = 'sgg';
+  UNIT = u;
+  document.getElementById('regionUnit').value = u;
   var tb = document.getElementById('deviceRegionTbody'),
     hb = document.querySelector('#deviceRegionHeatmap tbody'),
     ch = document.getElementById('deviceRegionChart');
@@ -271,7 +262,7 @@ function setUnit(u) {
                 md +
                 ' — 설치 ' +
                 ins +
-                '대 · 수신율 ' +
+                '대 · 접속률 ' +
                 r +
                 '%">' +
                 r +
@@ -333,8 +324,8 @@ function drawRg() {
     }),
     sh = function (n) {
       if (/^기타/.test(n)) return n;
-      if (n.indexOf(' ') > 0) return n.split(' ').pop();
-      return n
+      if (n.indexOf(' ') > 0) return n;
+      /* 시군구는 '울산 중구'처럼 시도 약칭 유지(전국 시군구별에서 같은 이름 구분) */ return n
         .replace(/통합특별시$/, '')
         .replace(/(특별자치도|특별자치시|광역시|특별시|도)$/, '')
         .replace(/^(충청|전라|경상)(남|북)$/, function (m, a, b) {
@@ -350,7 +341,7 @@ function drawRg() {
         d.ok.toLocaleString() +
         ' · 끊김 ' +
         d.ng.toLocaleString() +
-        '<br>수신율 ' +
+        '<br>접속률 ' +
         d.rr +
         '%'
       );
@@ -423,7 +414,7 @@ function drawRg() {
           var d = D.filter(function (x) {
             return x.n === n;
           })[0];
-          return sh(n) + '  ' + ((d.ins / ins) * 100).toFixed(1) + '%  (수신율 ' + d.rr + '%)';
+          return sh(n) + '  ' + ((d.ins / ins) * 100).toFixed(1) + '%  (접속률 ' + d.rr + '%)';
         }
       }),
       series: [
@@ -441,7 +432,7 @@ function drawRg() {
       ]
     });
   }
-  /* 설치 대수가 중심(막대 길이), 수신율은 보조 — 전체 수신율보다 낮은 지역은 빨강으로 표시 */
+  /* 설치 대수가 중심(막대 길이), 접속률은 보조 — 전체 접속률보다 낮은 지역은 빨강으로 표시 */
   var tok = D.reduce(function (s, d) {
       return s + d.ok;
     }, 0),
@@ -457,7 +448,7 @@ function drawRg() {
         type: 'text',
         left: 8,
         bottom: 4,
-        style: { text: '수신율 빨강 = 전체 수신율(' + avg + '%) 미만', fill: STC.gray, fontSize: 11 }
+        style: { text: '접속률 빨강 = 전체 접속률(' + avg + '%) 미만', fill: STC.gray, fontSize: 11 }
       }
     ];
   if (RGM === 'v') {
@@ -477,7 +468,7 @@ function drawRg() {
           return tt(D[ps[0].dataIndex]);
         }
       },
-      legend: ecLegend({ data: ['설치 대수', '수신율'] }),
+      legend: ecLegend({ data: ['설치 대수', '접속률'] }),
       grid: { left: 52, right: 48, top: 46, bottom: D.length > 6 ? 78 : 44 },
       graphic: NOTE,
       xAxis: ecCat(N.map(sh), {
@@ -486,7 +477,7 @@ function drawRg() {
       yAxis: [
         ecVal(Object.assign(ecAxName('설치 대수(대)'), { axisLabel: { color: STC.gray, fontSize: 11 } })),
         ecVal(
-          Object.assign(ecAxName('수신율(%)', 1), {
+          Object.assign(ecAxName('접속률(%)', 1), {
             min: Math.min(95, mn),
             max: 100,
             interval: 1,
@@ -516,7 +507,7 @@ function drawRg() {
           })
         },
         {
-          name: '수신율',
+          name: '접속률',
           type: 'line',
           yAxisIndex: 1,
           symbol: 'circle',
@@ -539,7 +530,7 @@ function drawRg() {
       }
     },
     legend: { show: false },
-    grid: { left: nar ? 64 : 130, right: nar ? 118 : 168, top: 12, bottom: 28 },
+    grid: { left: nar ? 84 : 130, right: nar ? 118 : 168, top: 12, bottom: 28 },
     graphic: NOTE,
     xAxis: ecVal({ splitLine: { show: false }, axisLabel: { show: false } }),
     yAxis: ecCat(nar ? N.map(sh) : N, {
@@ -549,7 +540,7 @@ function drawRg() {
         fontSize: 12,
         fontWeight: 600,
         interval: 0,
-        width: nar ? 56 : 120,
+        width: nar ? 76 : 120,
         overflow: 'truncate'
       }
     }),
@@ -567,7 +558,7 @@ function drawRg() {
           position: 'right',
           formatter: function (p) {
             var d = D[p.dataIndex];
-            return '{b|' + d.ins.toLocaleString() + '대}{a|  수신율 }' + (low(d) ? '{c|' : '{g|') + d.rr + '%}';
+            return '{b|' + d.ins.toLocaleString() + '대}{a|  접속률 }' + (low(d) ? '{c|' : '{g|') + d.rr + '%}';
           },
           rich: {
             a: { color: STC.tx, fontSize: 12 },
@@ -586,7 +577,7 @@ function showRegionDetail(tr) {
   });
   msg(tr.cells[0].textContent + ' 단말기 상태 통계를 표출합니다.');
 }
-/* 매체구분별 단말기 상태 [매체, 설치, 전체(기대 수신), 연결, 끊김] — 매체별 표와 같은 값. DMM(2026-11-12 설치 대수 주요·수신율 보조): h 가로 막대(설치 대수 + 수신율 라벨) · v 세로 막대(설치 대수) + 수신율 선(오른쪽 축) · d 비율(설치 대수 비중 도넛) */
+/* 매체구분별 단말기 상태 [매체, 설치, 전체, 연결, 끊김] — 매체별 표와 같은 값. DMM(2026-11-12 설치 대수 주요·접속률 보조): h 가로 막대(설치 대수 + 접속률 라벨) · v 세로 막대(설치 대수) + 접속률 선(오른쪽 축) · d 비율(설치 대수 비중 도넛) */
 /* 차트 종류 전환(공통): 버튼 그룹 선택 표시 → 모드 변수 저장 → 다시 그림 */
 var RGM = 'h',
   DSM = 'c';
@@ -599,10 +590,10 @@ function chMode(b, v, m, f) {
   msg(b.closest('.card-h').firstChild.textContent.trim() + ' 차트를 ' + b.title + '(으)로 표시합니다.');
 }
 var DM = [
-    ['자동음성통보', 580, 4217760, 4141885, 75875],
-    ['재해문자전광판', 360, 2617920, 2581402, 36518],
-    ['마을방송', 412, 2996064, 2921993, 74071],
-    ['자동우량경보', 100, 727200, 710072, 17128]
+    ['자동음성통보', 580, 175740, 172579, 3161],
+    ['재해문자전광판', 360, 109080, 107558, 1522],
+    ['마을방송', 412, 124836, 121750, 3086],
+    ['자동우량경보', 100, 30300, 29586, 714]
   ],
   DMM = 'h',
   MPAL = ['#3e55e1', '#2b9bd8', '#00a37a', '#f5930b'];
@@ -637,17 +628,20 @@ function drawDm() {
       return (
         d.n +
         '<br>설치 ' +
-        d.ins +
+        d.ins.toLocaleString() +
         '대 · 연결 ' +
         d.ok.toLocaleString() +
         ' · 끊김 ' +
         d.ng.toLocaleString() +
-        '<br>수신율 ' +
+        '<br>접속률 ' +
         d.rr +
         '%'
       );
     };
-  var PN = ecNar(el); /* 도넛: 가운데 합계를 원 중심에 맞춤, 좁은 화면은 범례를 아래로 */
+  var PN =
+    ecNar(
+      el
+    ); /* 설치 대수 + 접속률(2026-12-01 다시 표시). 도넛: 가운데 합계를 원 중심에 맞춤, 좁은 화면은 범례를 아래로 */
   if (DMM === 'd')
     return EC(el, {
       tooltip: {
@@ -678,7 +672,7 @@ function drawDm() {
           var d = D.filter(function (x) {
             return x.n === n;
           })[0];
-          return n + '  ' + ((d.ins / ins) * 100).toFixed(1) + '%  (수신율 ' + d.rr + '%)';
+          return n + '  ' + ((d.ins / ins) * 100).toFixed(1) + '%  (접속률 ' + d.rr + '%)';
         }
       }),
       series: [
@@ -694,7 +688,7 @@ function drawDm() {
         }
       ]
     });
-  /* 주요 지표 = 설치 대수(막대), 보조 지표 = 수신율 — 전체 수신율보다 낮은 매체는 빨강 */
+  /* 주요 지표 = 설치 대수(막대), 보조 지표 = 접속률 — 전체 접속률보다 낮은 매체는 빨강 */
   var tok = D.reduce(function (s, d) {
       return s + d.ok;
     }, 0),
@@ -710,7 +704,7 @@ function drawDm() {
         type: 'text',
         left: 8,
         bottom: 4,
-        style: { text: '수신율 빨강 = 전체 수신율(' + avg + '%) 미만', fill: STC.gray, fontSize: 11 }
+        style: { text: '접속률 빨강 = 전체 접속률(' + avg + '%) 미만', fill: STC.gray, fontSize: 11 }
       }
     ];
   if (DMM === 'v')
@@ -722,14 +716,14 @@ function drawDm() {
           return tt(D[ps[0].dataIndex]);
         }
       },
-      legend: ecLegend({ data: ['설치 대수', '수신율'] }),
+      legend: ecLegend({ data: ['설치 대수', '접속률'] }),
       grid: { left: 52, right: 48, top: 46, bottom: 44 },
       graphic: NOTE,
       xAxis: ecCat(N, { axisLabel: { color: STC.tx, fontSize: 12, interval: 0 } }),
       yAxis: [
         ecVal(Object.assign(ecAxName('설치 대수(대)'), { axisLabel: { color: STC.gray, fontSize: 11 } })),
         ecVal(
-          Object.assign(ecAxName('수신율(%)', 1), {
+          Object.assign(ecAxName('접속률(%)', 1), {
             min: 95,
             max: 100,
             interval: 1,
@@ -759,7 +753,7 @@ function drawDm() {
           })
         },
         {
-          name: '수신율',
+          name: '접속률',
           type: 'line',
           yAxisIndex: 1,
           symbol: 'circle',
@@ -820,7 +814,7 @@ function drawDm() {
           position: 'right',
           formatter: function (p) {
             var d = D[p.dataIndex];
-            return '{b|' + d.ins.toLocaleString() + '대}{a|  수신율 }' + (low(d) ? '{c|' : '{g|') + d.rr + '%}';
+            return '{b|' + d.ins.toLocaleString() + '대}{a|  접속률 }' + (low(d) ? '{c|' : '{g|') + d.rr + '%}';
           },
           rich: {
             a: { color: STC.tx, fontSize: 12 },
@@ -833,84 +827,36 @@ function drawDm() {
     ]
   });
 }
-/* 기간 구분: 연도·분기·기간 = 월별(2026년 12월은 집계 전), 월 = 일별 */
+/* 기간 구분: 연간·연도 범위·기간 = 월별(2026년 12월은 집계 전), 월 = 일별 */
 function days(y, m) {
   return new Date(y, m, 0).getDate();
 }
+/* 표출방식(2026-12-01): 검색 기간 안을 연도별·월별·일별 점으로(stPts) */
+function fut(y, m) {
+  return y > NOW[0] || (y === NOW[0] && m > NOW[1]);
+}
 function stSer() {
   var f = document.getElementById('schForm'),
-    t = f.selPeriodType.value,
-    yy = parseInt(f.selYear.value),
-    fu = function (m) {
-      return yy === 2026 && m >= 12;
-    };
-  if (t === 'month') {
-    var m = parseInt(f.selMonth.value),
-      d = days(yy, m),
-      lb = [];
-    for (var k = 1; k <= d; k++) lb.push(k);
-    return {
-      tit: '일별',
-      lb: lb,
-      mo: lb.map(function () {
-        return m;
-      }),
-      yr: lb.map(function () {
-        return yy;
-      }),
-      unit: '일',
-      step: 5,
-      day: 1,
-      dd: d
-    };
-  }
-  if (t === 'quarter') {
-    var q = parseInt(f.selQuarter.value),
-      a = [1, 2, 3].map(function (i) {
-        return (q - 1) * 3 + i;
+    G = stGran(),
+    P = stPts(f, G);
+  P.forEach(function (p) {
+    if (p.ms) {
+      var v = p.ms.filter(function (m) {
+        return !fut(p.y, m);
       });
-    return {
-      tit: '월별',
-      lb: a,
-      mo: a,
-      yr: a.map(function () {
-        return yy;
-      }),
-      unit: '월',
-      fu: a.map(fu)
-    };
-  }
-  if (t === 'custom') {
-    var A = f.startDate.value.split('-'),
-      B = f.endDate.value.split('-'),
-      lb2 = [],
-      mo = [],
-      yr = [],
-      cy = +A[0],
-      cm = +A[1];
-    while (cy < +B[0] || (cy === +B[0] && cm <= +B[1])) {
-      lb2.push((+A[0] !== +B[0] ? String(cy).slice(2) + '.' : '') + cm);
-      mo.push(cm);
-      yr.push(cy);
-      cm++;
-      if (cm > 12) {
-        cm = 1;
-        cy++;
-      }
-      if (lb2.length > 24) break;
-    }
-    return { tit: '월별', lb: lb2, mo: mo, yr: yr, unit: '월' };
-  }
-  var a2 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+      p.vm = v;
+      p.em = v.length ? v[v.length - 1] : null;
+    } else p.vm = fut(p.y, p.m) ? [] : [p.m];
+  });
   return {
-    tit: '월별',
-    lb: a2,
-    mo: a2,
-    yr: a2.map(function () {
-      return yy;
+    P: P,
+    lb: P.map(function (p) {
+      return p.lb;
     }),
-    unit: '월',
-    fu: a2.map(fu)
+    G: G,
+    day: G === 'd',
+    iv: stIv(P),
+    many: P.length > 16
   };
 }
 /* 설치 대수 추이(2026-11-12): 현재(2026-11 말) 설치 대수에서 이후 월별 신규 설치(TA, 전체)를 비중대로 빼서 과거 값을 만든다 — 매체별·지역별 합계가 같게 */
@@ -931,47 +877,96 @@ function insRem(y, m) {
   return s;
 }
 function insSer(fin, tot, S) {
-  return S.lb.map(function (lb, i) {
-    var y = S.yr[i],
-      m = S.mo[i];
-    if (y > NOW[0] || (y === NOW[0] && m > NOW[1])) return null;
+  return S.P.map(function (p) {
+    var y = p.y,
+      m = p.ms ? p.em : p.m;
+    if (m == null || fut(y, m)) return null;
     var r = insRem(y, m);
-    if (S.day) {
-      var part = TA[m - 1] * (1 - lb / S.dd);
+    if (p.d) {
+      var part = TA[m - 1] * (1 - p.d / p.dd);
       if (y === NOW[0] && m === NOW[1]) part = 0;
       r += part;
     }
     return Math.max(0, Math.round(fin - (r * fin) / tot));
   });
 }
-/* 매체별 수신율 추이(꺾은선) — 수신율 = 100 − (매체 기준 끊김률 + 월별 변동: 여름철 장마·태풍기 하락) */
+/* 매체별 접속률 추이(꺾은선) — 접속률 = 100 − (매체 기준 끊김률 + 월별 변동: 여름철 장마·태풍기 하락) */
 var DMV = [
   [-0.3, -0.3, -0.2, -0.1, 0, 0.3, 0.8, 0.6, 0.2, -0.1, -0.2, 0],
   [-0.2, -0.2, -0.1, 0, 0, 0.2, 0.5, 0.4, 0.1, 0, -0.1, 0],
   [-0.4, -0.3, -0.2, 0, 0.2, 0.6, 1.3, 1, 0.3, -0.1, -0.2, 0],
   [-0.6, -0.5, -0.3, -0.1, 0.3, 0.9, 1.6, 1.2, 0.2, -0.2, -0.3, 0]
 ];
-function drawDmTrend() {
-  var el = document.getElementById('dmTrend');
-  if (!el) return;
-  var S = stSer();
-  var L = S.lb.map(function (x) {
-    return x + S.unit;
-  });
-  var ch = echarts.getInstanceByDom(el);
-  if (ch) ch.clear();
-  var IN = DM.map(function (md) {
+function dmTr() {
+  var S = stSer(),
+    IN = DM.map(function (md) {
       return insSer(md[1], 1452, S);
     }),
     RR = DM.map(function (md, k) {
       var base = (md[4] / md[2]) * 100;
       return S.lb.map(function (lb, i) {
         if (IN[k][i] == null) return null;
-        var v =
-          base + DMV[k][S.mo[i] - 1] + (S.day ? Math.sin(i * 1.7 + k * 2.3) * 0.35 + Math.sin(i * 0.45 + k) * 0.25 : 0);
+        var mm = S.P[i].vm,
+          v =
+            base +
+            mm.reduce(function (a, m) {
+              return a + DMV[k][m - 1];
+            }, 0) /
+              Math.max(1, mm.length) +
+            (S.day ? Math.sin(i * 1.7 + k * 2.3) * 0.35 + Math.sin(i * 0.45 + k) * 0.25 : 0);
         return Math.min(100, Math.round((100 - Math.max(0, v)) * 10) / 10);
       });
     });
+  return { S: S, IN: IN, RR: RR };
+}
+/* 접속률 추이 표(차트 아래): 표출 단위 행(최근 먼저) × 매체 접속률, 전체 = 설치 대수 가중 평균, 칸 title에 설치 대수 */
+function buildDmTr() {
+  var T = dmTr(),
+    S = T.S,
+    tb = document.getElementById('dvTrTbody'),
+    rows = [];
+  if (!tb) return;
+  S.P.forEach(function (p, i) {
+    if (T.IN[0][i] == null) return;
+    var ti = 0,
+      tr = 0;
+    var td = DM.map(function (md, k) {
+      var n = T.IN[k][i],
+        r = T.RR[k][i];
+      ti += n;
+      tr += n * r;
+      return '<td class="t-r" title="' + md[0] + ' 설치 ' + n.toLocaleString() + '대">' + r.toFixed(1) + '%</td>';
+    }).join('');
+    rows.unshift(
+      '<tr><td>' +
+        (S.G === 'y'
+          ? p.y + '년'
+          : S.G === 'm'
+            ? p.y + '-' + String(p.m).padStart(2, '0')
+            : p.y + '-' + String(p.m).padStart(2, '0') + '-' + String(p.d).padStart(2, '0')) +
+        '</td>' +
+        td +
+        '<td class="t-r" title="설치 합계 ' +
+        ti.toLocaleString() +
+        '대"><b>' +
+        (tr / ti).toFixed(1) +
+        '%</b></td></tr>'
+    );
+  });
+  tb.innerHTML = rows.join('') || '<tr class="nodata"><td colspan="6">검색된 결과가 없습니다.</td></tr>';
+  document.getElementById('dvTrTh').textContent = { y: '연도', m: '월', d: '일자' }[S.G];
+  document.getElementById('dvTrCnt').textContent = rows.length;
+}
+function drawDmTrend() {
+  var el = document.getElementById('dmTrend');
+  if (!el) return;
+  var T0 = dmTr(),
+    S = T0.S;
+  var L = S.lb;
+  var ch = echarts.getInstanceByDom(el);
+  if (ch) ch.clear();
+  var IN = T0.IN,
+    RR = T0.RR;
   EC(el, {
     tooltip: {
       trigger: 'axis',
@@ -993,7 +988,7 @@ function drawDmTrend() {
               md[0] +
               ' ' +
               IN[k][i].toLocaleString() +
-              '대 · 수신율 ' +
+              '대 · 접속률 ' +
               RR[k][i] +
               '%'
             );
@@ -1015,21 +1010,11 @@ function drawDmTrend() {
       itemWidth: 10
     }),
     grid: { left: 52, right: 44, top: 46, bottom: 26 },
-    xAxis: ecCat(L, {
-      axisLabel: {
-        color: STC.tx,
-        fontSize: 11,
-        interval: S.step
-          ? function (i) {
-              return i === 0 || (i + 1) % S.step === 0;
-            }
-          : 0
-      }
-    }),
+    xAxis: ecCat(L, { axisLabel: { color: STC.tx, fontSize: 11, interval: S.iv } }),
     yAxis: [
       ecVal(Object.assign(ecAxName('설치 대수(대)'), { min: 0, axisLabel: { color: STC.gray, fontSize: 11 } })),
       ecVal(
-        Object.assign(ecAxName('수신율(%)', 1), {
+        Object.assign(ecAxName('접속률(%)', 1), {
           min: 95,
           max: 100,
           interval: 1,
@@ -1064,39 +1049,48 @@ function drawDmTrend() {
     )
   });
 }
-/* 상태별 표 데이터(2026-11-12): 기간 유형이 월이면 일자별, 그 밖(연도·분기·기간)은 월별 — 전체(기대 수신) = 설치 대수 × 24시간 × 일수, 수신율은 월별 계절 변동(장마·태풍기 하락) + 일별 변동 */
+/* 상태별 표 데이터(2026-11-12): 기간 유형이 월이면 일자별, 그 밖(연간·연도 범위·기간)은 월별 — 전체 = 설치 대수 × 일수(단말기마다 하루 1건 — 그날 최종 상태정보), 접속률은 월별 계절 변동(장마·태풍기 하락) + 일별 변동 */
 function buildStatus() {
   var S = stSer(),
     tb = document.getElementById('deviceStatusTbody'),
     rows = [],
     T = [0, 0, 0];
-  S.lb.forEach(function (lb, i) {
-    var y = S.yr[i],
-      m = S.mo[i];
-    if (y > NOW[0] || (y === NOW[0] && m > NOW[1])) return;
-    var ins = insSer(1452, 1452, { lb: [lb], yr: [y], mo: [m], day: S.day, dd: S.dd })[0],
-      dv =
-        DMV.reduce(function (a, r) {
-          return a + r[m - 1];
-        }, 0) / DMV.length,
-      n = S.day ? 1 : y === NOW[0] && m === NOW[1] ? 11 : days(y, m),
-      rr =
-        98.1 - dv + (S.day ? Math.sin(lb * 1.3 + m) * 0.35 + Math.sin(lb * 0.47) * 0.2 : Math.sin(m * 1.9 + y) * 0.08),
-      t = ins * 24 * n,
-      ng = Math.round((t * (100 - rr)) / 100),
-      ok = t - ng;
-    if (S.day && y === NOW[0] && m === NOW[1] && lb > 11) return;
+  S.P.forEach(function (p) {
+    var y = p.y,
+      d = p.d,
+      t = 0,
+      ok = 0,
+      ng = 0,
+      any = 0,
+      cur = 0;
+    p.vm.forEach(function (m) {
+      if (d && y === NOW[0] && m === NOW[1] && d > 11) return;
+      if (y === NOW[0] && m === NOW[1]) cur = 1;
+      var ins = insSer(1452, 1452, { P: [{ y: y, m: m, d: d, dd: p.dd }] })[0],
+        dv =
+          DMV.reduce(function (a, r) {
+            return a + r[m - 1];
+          }, 0) / DMV.length,
+        n = d ? 1 : y === NOW[0] && m === NOW[1] ? 11 : days(y, m),
+        rr = 98.1 - dv + (d ? Math.sin(d * 1.3 + m) * 0.35 + Math.sin(d * 0.47) * 0.2 : Math.sin(m * 1.9 + y) * 0.08),
+        tt = ins * n,
+        g = Math.round((tt * (100 - rr)) / 100);
+      t += tt;
+      ng += g;
+      ok += tt - g;
+      any = 1;
+    });
+    if (!any) return;
     T[0] += t;
     T[1] += ok;
     T[2] += ng;
+    var k =
+      S.G === 'y' ? String(y) : y + '-' + String(p.m).padStart(2, '0') + (d ? '-' + String(d).padStart(2, '0') : '');
     rows.unshift(
       '<tr><td' +
-        (!S.day && y === NOW[0] && m === NOW[1] ? ' title="집계 중(11일까지)"' : '') +
+        (!d && cur ? ' title="집계 중(11일까지)"' : '') +
         '>' +
-        y +
-        '-' +
-        String(m).padStart(2, '0') +
-        (S.day ? '-' + String(lb).padStart(2, '0') : '') +
+        k +
         '</td><td class="t-r">' +
         t.toLocaleString() +
         '</td><td class="t-r">' +
@@ -1119,7 +1113,7 @@ function buildStatus() {
     '</td><td class="t-r">' +
     (T[0] ? ((T[1] / T[0]) * 100).toFixed(1) : '0.0') +
     '%</td></tr>';
-  document.getElementById('dsTh').textContent = S.day ? '일자' : '월';
+  document.getElementById('dsTh').textContent = { y: '연도', m: '월', d: '일자' }[S.G];
   document.getElementById('dsCnt').textContent = rows.length;
   if (!document.getElementById('tabStatus').hidden) drawStatus();
 }
@@ -1136,9 +1130,11 @@ function drawStatus() {
         return {
           k: k,
           d:
-            k.length === 7
-              ? +k.slice(5) + '월' + (+k.slice(0, 4) === NOW[0] && +k.slice(5) === NOW[1] ? '(~11일)' : '')
-              : k.slice(5),
+            k.length === 4
+              ? k + '년'
+              : k.length === 7
+                ? +k.slice(5) + '월' + (+k.slice(0, 4) === NOW[0] && +k.slice(5) === NOW[1] ? '(~11일)' : '')
+                : k.slice(5),
           ok: num(tr.cells[2].textContent),
           ng: num(tr.cells[3].textContent)
         };
@@ -1146,10 +1142,21 @@ function drawStatus() {
       .sort(function (a, b) {
         return a.k < b.k ? -1 : 1;
       }),
+    IV =
+      R.length > 40
+        ? function (i) {
+            return /-01$/.test(R[i].k);
+          }
+        : R.length > 16
+          ? function (i) {
+              return i === 0 || (i + 1) % 5 === 0;
+            }
+          : 0,
     X = ecCat(
       R.map(function (r) {
         return r.d;
-      })
+      }),
+      { axisLabel: { color: STC.tx, fontSize: 11, interval: IV } }
     );
   var ch = echarts.getInstanceByDom(el);
   if (ch) ch.clear();
@@ -1174,7 +1181,7 @@ function drawStatus() {
           );
         }
       },
-      legend: ecLegend({ left: 'center', right: 'auto' }),
+      legend: ecLegend({ left: 'center', right: 'auto', data: ['연결', '끊김'] }),
       grid: { left: 44, right: 12, top: 34, bottom: 26 },
       xAxis: X,
       yAxis: ecVal(
@@ -1211,7 +1218,7 @@ function drawStatus() {
           var r = R[ps[0].dataIndex];
           return (
             ps[0].name +
-            '<br>수신율 ' +
+            '<br>접속률 ' +
             ps[0].value +
             '%<br>연결 ' +
             r.ok.toLocaleString() +
@@ -1220,20 +1227,20 @@ function drawStatus() {
           );
         }
       },
-      legend: ecLegend({ left: 'center', right: 'auto', data: ['수신율'] }),
+      legend: ecLegend({ left: 'center', right: 'auto', data: ['접속률'] }),
       grid: { left: 44, right: 64, top: 34, bottom: 26 },
       xAxis: ecCat(
         R.map(function (r) {
           return r.d;
         }),
-        { boundaryGap: false }
+        { boundaryGap: false, axisLabel: { color: STC.tx, fontSize: 11, interval: IV } }
       ),
       yAxis: ecVal(
         Object.assign(ecAxName('(%)'), { min: 96, max: 100, interval: 1, axisLabel: { color: STC.gray, fontSize: 11 } })
       ),
       series: [
         {
-          name: '수신율',
+          name: '접속률',
           type: 'line',
           symbolSize: 6,
           lineStyle: { width: 2, color: STC.sc },
@@ -1261,7 +1268,7 @@ function drawStatus() {
         return v.toLocaleString() + '건';
       }
     },
-    legend: ecLegend({ left: 'center', right: 'auto' }),
+    legend: ecLegend({ left: 'center', right: 'auto', data: ['연결', '끊김'] }),
     grid: { left: 52, right: 48, top: 46, bottom: 26 },
     xAxis: X,
     yAxis: [
@@ -1306,20 +1313,36 @@ function ymd(s) {
   var p = s.split(/[-\/]/);
   return new Date(+p[0], p[1] - 1, +p[2]);
 }
-/* 초기화 시 지역·시도 선택도 시도별로 */
+/* 표출방식(검색영역 밖, 바로 적용): 매체별·접속상태 탭 = 기간 단위(연도별·월별·일별), 지역별 탭 = 지역 단위(시도별·시군구별) — 2026-12-01 */
+/* 매체구분 필터는 매체별 탭에서 숨김(탭이 이미 매체별로 나눠 보여 줌 — 2026-12-01 사용자 요청) */
+function dispTab(id) {
+  var r = id === 'tabRegion';
+  document.getElementById('devCond').hidden = id === 'tabType';
+  document.getElementById('dispPer').hidden = r;
+  document.getElementById('regionUnit').hidden = !r;
+}
+function dispChg() {
+  drawDmTrend();
+  buildDmTr();
+  buildStatus();
+  var e = document.getElementById('dispPer');
+  msg('추이를 ' + e.selectedOptions[0].text + '로 표출합니다.');
+}
+/* 초기화: 검색 조건만(표출방식은 유지) */
 document.querySelector('.sch-box').addEventListener('reset', function () {
   setTimeout(function () {
-    setUnit('sido');
+    setUnit(document.getElementById('regionUnit').value);
   });
 });
 window.onTab = function (id) {
+  dispTab(id);
   if (id === 'tabType') {
     drawDmTrend();
     drawDm();
   }
   if (id === 'tabStatus') drawStatus();
   if (id === 'tabRegion') drawRg();
-  msg({ tabType: '매체별', tabRegion: '지역별', tabStatus: '상태별' }[id] + ' 단말기 통계를 조회하였습니다.');
+  msg({ tabType: '매체별', tabRegion: '지역별', tabStatus: '접속상태' }[id] + ' 단말기 통계를 조회하였습니다.');
 };
 /* TODO(API): 검색 조건(form)으로 목록 조회 API 호출 후 목록·건수·페이징 갱신 */
 window.onSearch = function (f) {
@@ -1333,8 +1356,13 @@ window.onSearch = function (f) {
     p =
       t.value === 'custom'
         ? f.startDate.value + ' ~ ' + f.endDate.value
-        : f.selYear.value +
-          (t.value === 'month' ? ' ' + f.selMonth.value : t.value === 'quarter' ? ' ' + f.selQuarter.value : '');
+        : t.value === 'yrange'
+          ? f.selYearFrom.value + '년 ~ ' + f.selYearTo.value + '년'
+          : f.selYear.value + (t.value === 'month' ? ' ' + f.selMonth.value : '');
+  if (t.value === 'yrange' && +f.selYearFrom.value > +f.selYearTo.value) {
+    alertMsg('시작 연도는 끝 연도보다 늦을 수 없습니다.', { ico: 'wn', focus: f.selYearFrom });
+    return false;
+  }
   if (t.value === 'custom') {
     var a2 = ymd(f.startDate.value),
       b2 = ymd(f.endDate.value);
@@ -1345,7 +1373,10 @@ window.onSearch = function (f) {
   }
   /* 차트 제목 옆 조회조건: 기간 · 지역(전국/시도) · 매체(전체면 '전체 매체') */
   var sd = f.rgSido.value ? f.rgSido.value + (UNIT === 'sgg' && f.rgSgg.value ? ' ' + f.rgSgg.value : '') : '',
-    md = f.selDevice.value ? f.selDevice.selectedOptions[0].text : '전체 매체',
+    md =
+      f.selDevice.value && !document.getElementById('devCond').hidden
+        ? f.selDevice.selectedOptions[0].text
+        : '전체 매체',
     v = p + ' · ' + (sd || '전국') + ' · ' + md;
   document.querySelectorAll('[data-cond]').forEach(function (e) {
     e.textContent = v;
@@ -1353,10 +1384,11 @@ window.onSearch = function (f) {
   });
   drawDm();
   drawDmTrend();
+  buildDmTr();
   buildStatus();
   if (!document.getElementById('tabRegion').hidden) drawRg();
 };
-rgOpts('sido');
+rgOpts();
 window.onSearch(document.getElementById('schForm'));
 document.getElementById('schForm').addEventListener('reset', function () {
   setTimeout(function () {
@@ -1369,3 +1401,8 @@ function regionText(f) {
     (f.rgSido.value ? '(' + f.rgSido.value + (UNIT === 'sgg' && f.rgSgg.value ? ' ' + f.rgSgg.value : '') + ')' : '')
   );
 }
+document.querySelector('.sch-box').addEventListener('reset', function () {
+  setTimeout(function () {
+    changePeriodType(document.getElementById('selPeriodType').value);
+  });
+});

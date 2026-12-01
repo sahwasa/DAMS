@@ -161,16 +161,7 @@ body {
   font-size: $fs-2xs;
   color: $dg-t;
 }
-.lg-note {
-  margin-top: $sp-12;
-  font-size: $fs-xs;
-  color: #404040;
-  word-break: keep-all;
-  button {
-    color: $pri;
-    text-decoration: underline;
-  }
-}
+
 .lg-foot {
   margin-top: $sp-20;
   text-align: center;

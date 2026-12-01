@@ -1,0 +1,26 @@
+<!-- plat_account_edit (화면정의서 UI-DA01-009-P02) 통합플랫폼 계정 수정 (팝업: openPop으로 dialog에 띄움) -->
+<template id="pop-plat_account_edit" data-w="540">
+<div class="pop w540" role="dialog" aria-modal="true" aria-labelledby="popTit">
+  <div class="pop-head"><h2 id="popTit">통합플랫폼 계정 수정</h2><button type="button" class="close" title="닫기" onclick="closePop()"><i class="ri-close-line"></i></button></div>
+  <div class="pop-body">
+    <form id="acntForm" class="pop-frm" onsubmit="saveAccount();return false">
+    <table class="tbl">
+      <caption class="blind">계정 수정</caption>
+      <colgroup><col class="u-w120px"><col></colgroup>
+      <tbody>
+        <tr><th>연계기관</th><td class="ro" id="edNm">-</td></tr>
+        <tr><th>기관코드</th><td class="ro" id="edCd">-</td></tr>
+        <tr><th><label for="ed_ip" class="req">IP</label></th><td><input class="inp" id="ed_ip" name="ed_ip" maxlength="45" placeholder="예: 10.120.40.12" required data-label="IP"></td></tr>
+        <tr><th><label for="ed_id" class="req">ID</label></th><td><div class="flex"><input class="inp u-flex1 u-minw0" id="ed_id" name="ed_id" maxlength="100" placeholder="영문·숫자 4~20자" required data-label="ID" oninput="idOk=this.value===ID0"><button type="button" class="btn btn-line" id="btnChkId" onclick="checkId()">중복확인</button></div><p class="f-msg">ID를 바꾸면 [중복확인]을 다시 해야 합니다.</p></td></tr>
+        <tr><th><label for="ed_pw">Password</label></th><td><div class="flex"><span class="inp-ico u-flex1 u-minw0"><input class="inp" type="password" id="ed_pw" name="ed_pw" maxlength="256" value="Dams#2026cA" autocomplete="off" readonly title="Password(직접 수정 불가)"><button type="button" title="비밀번호 보기" onclick="pwEye(this)"><i class="ri-eye-line"></i></button></span><button type="button" class="btn btn-line" id="btnPwReset" onclick="resetPw()"><i class="ri-refresh-line"></i>비밀번호 초기화</button></div><p class="f-msg" id="pwMsg">비밀번호는 [비밀번호 초기화]로만 변경할 수 있습니다.</p></td></tr>
+        <tr><th>사용여부</th><td><label class="tgl"><input type="checkbox" id="ed_use" name="ed_use" checked onchange="this.nextElementSibling.textContent=this.checked?'사용':'미사용'"><span>사용</span></label></td></tr>
+      </tbody>
+    </table>
+    </form>
+  </div>
+  <div class="pop-foot">
+    <button type="button" class="btn btn-line" onclick="closePop()">취소</button>
+    <button type="button" class="btn btn-crud" onclick="saveAccount()"><i class="ri-save-line"></i>저장</button>
+  </div>
+</div>
+</template>

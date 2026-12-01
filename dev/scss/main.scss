@@ -31,8 +31,8 @@
 
 // 팝업(화면 안 dialog) 전용 — .pop-dlg[data-pop="팝업ID"] 안으로 한정
 @use "./pop/com_msg";
-@use "./pop/login_auth_guide";
 @use "./pop/gis_issue_detail";
+@use "./pop/gis_match_cond";
 @use "./pop/warn_issue_map";
 @use "./pop/warn_issue_report";
 @use "./pop/plat_org_form";

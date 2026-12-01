@@ -24,7 +24,7 @@
       <li><a href="warn_monitor.html">재난 예경보 현황</a></li>
       <li><a href="plat_org.html">통합플랫폼관리</a></li>
       <li><a href="stat_event.html">통계</a></li>
-      <li><a href="guide_intro.html">이용안내</a></li>
+      <li><a href="guide_manual.html">이용안내</a></li>
       <li><a href="sys_user.html">시스템관리</a></li>
       <li><a href="log_sms.html">시스템 이력</a></li>
     </ul>
@@ -49,7 +49,8 @@
       <div class="lnb-menu" id="lnbMenu" tabindex="-1">
         <ul class="d2">
           <li><a href="log_sms.html">문자전송이력</a></li>
-          <li><a href="log_access.html">시스템 사용이력</a></li>
+          <li><a href="log_access.html">접속이력</a></li>
+          <li><a href="log_use.html">사용이력</a></li>
           <li><a href="log_job.html">작업이력</a></li>
           <li><a href="log_dsblty.html">장애이력</a></li>
           <li><a href="log_syslog.html">시스템 로그</a></li>
@@ -74,19 +75,17 @@
         <!-- ===== 업무영역 (화면별 교체) ===== -->
 <form class="sch-box one" id="schForm">
           <div class="rows">
-            <div class="it c2"><span class="lb req">접속기간</span>
-              <div class="range"><span class="inp-ico inp-date"><input type="date" class="inp" id="dtFr" name="dtFr" value="2026-09-30" title="시작일" required data-label="접속기간 시작일"></span><span>~</span><span class="inp-ico inp-date"><input type="date" class="inp" id="dtTo" name="dtTo" value="2026-10-30" title="종료일" required data-label="접속기간 종료일"></span></div>
+            <div class="it c2"><span class="lb req">처리기간</span>
+              <div class="range"><span class="inp-ico inp-date"><input type="date" class="inp" id="dtFr" name="dtFr" value="2026-09-30" title="시작일" required data-label="처리기간 시작일"></span><span>~</span><span class="inp-ico inp-date"><input type="date" class="inp" id="dtTo" name="dtTo" value="2026-10-30" title="종료일" required data-label="처리기간 종료일"></span></div>
             </div>
-            <div class="it"><label for="prcsSe">수행업무</label><select class="sel" id="prcsSe" name="prcsSe" data-f="4"><option value="">전체</option><option>조회</option><option>입력</option><option>수정</option><option>삭제</option><option>다운로드</option></select></div>
-            <div class="it"><label for="searchKeyword">검색어</label><input class="inp" id="searchKeyword" name="searchKeyword" maxlength="100" placeholder="사용자ID·명, 메뉴명"></div>
+            <div class="it"><label for="prcsSeCd">처리구분</label><select class="sel" id="prcsSeCd" name="prcsSeCd" data-f="5"><option value="">전체</option><option>조회</option><option>입력</option><option>수정</option><option>삭제</option></select></div>
+            <div class="it"><label for="searchKeyword">검색어</label><input class="inp" id="searchKeyword" name="searchKeyword" maxlength="100" placeholder="사용자ID·명, 메뉴명, 접속IP"></div>
           </div>
           <div class="ctrl">
             <button type="reset" class="btn btn-rst"><i class="ri-refresh-line"></i>초기화</button>
             <button type="submit" class="btn btn-sch"><i class="ri-search-line"></i>검색</button>
           </div>
         </form>
-
-        <div class="help-box mt0"><i class="ri-information-line"></i><span>개인정보처리시스템 접속기록(접속일시·사용자·접근메뉴·수행업무·정보주체)을 조회합니다. 사유는 개인정보를 <b>다운로드</b>할 때만 입력받아 기록합니다. 보관기간은 행정안전부 지침에 따릅니다.</span></div>
         <div class="sub-head">
           <h3>개인정보 접근이력 목록</h3><span class="cnt">전체<b id="totCnt">312</b>건</span>
           <div class="grid-top">
@@ -97,25 +96,25 @@
         <div class="grid-wrap">
           <table class="grid" id="privLogTbody">
             <caption class="blind">개인정보 접근이력 목록</caption>
-            <colgroup><col class="u-w160px"><col class="u-w100px"><col class="u-w190px"><col class="u-w120px"><col class="u-w92px"><col class="u-w160px"><col><col class="u-w92px"><col class="u-w90px"></colgroup>
-            <thead><tr><th class="sort desc">접속일시</th><th class="sort">사용자ID</th><th>사용자명(소속)</th><th class="sort">접근메뉴</th><th class="sort">수행업무</th><th>정보주체</th><th>사유</th><th class="sort">처리건수</th><th>상세</th></tr></thead>
+            <colgroup><col class="u-w160px"><col class="u-w110px"><col class="u-w190px"><col class="u-w110px"><col class="u-w130px"><col class="u-w92px"><col><col class="u-w90px"></colgroup>
+            <thead><tr><th class="sort desc" data-sort="prcs_dt">처리일시</th><th class="sort" data-sort="user_id">사용자ID</th><th>사용자명(소속)</th><th class="sort" data-sort="cntn_ip_addr">접속IP</th><th class="sort" data-sort="menu_id">메뉴</th><th class="sort" data-sort="prcs_se_cd">처리구분</th><th>정보주체</th><th>상세</th></tr></thead>
             <tbody>
-              <tr><td>2026-10-30 14:22:05</td><td>admin</td><td class="t-l">홍*동(재난정보통신과)</td><td class="t-l" title="시스템관리 &gt; 사용자관리">사용자관리</td><td><span class="badge in">조회</span></td><td class="t-l">김*영</td><td class="c-dis">-</td><td class="t-r">1</td><td><button type="button" class="btn s btn-line" onclick="openDetail(0)">상세보기</button></td></tr>
-              <tr><td>2026-10-30 14:10:41</td><td>admin</td><td class="t-l">홍*동(재난정보통신과)</td><td class="t-l" title="시스템관리 &gt; 사용자관리">사용자관리</td><td><span class="badge wn">수정</span></td><td class="t-l">김*영</td><td class="c-dis">-</td><td class="t-r">1</td><td><button type="button" class="btn s btn-line" onclick="openDetail(1)">상세보기</button></td></tr>
-              <tr><td>2026-10-30 11:47:03</td><td>mois_sit01</td><td class="t-l">이*황(중앙재난안전상황실)</td><td class="t-l" title="통합플랫폼관리 &gt; 계정관리">계정관리</td><td><span class="badge pri">입력</span></td><td class="t-l">홍*동 외 1,249명</td><td class="c-dis">-</td><td class="t-r">1,250</td><td><button type="button" class="btn s btn-line" onclick="openDetail(2)">상세보기</button></td></tr>
-              <tr><td>2026-10-30 09:20:17</td><td>mois_opr01</td><td class="t-l">박*영(재난정보통신과)</td><td class="t-l" title="통합플랫폼관리 &gt; 연계기관현황">연계기관현황</td><td><span class="badge in">조회</span></td><td class="t-l">최*진</td><td class="c-dis">-</td><td class="t-r">1</td><td><button type="button" class="btn s btn-line" onclick="openDetail(3)">상세보기</button></td></tr>
-              <tr><td>2026-10-29 17:30:10</td><td>admin</td><td class="t-l">홍*동(재난정보통신과)</td><td class="t-l" title="통합플랫폼관리 &gt; 계정관리">계정관리</td><td><span class="badge sc">다운로드</span></td><td class="t-l">이*호 외 211명</td><td class="t-l" title="연계기관 담당자 현행화 자료 제출 (행정안전부 요청)">연계기관 담당자 현행화 자료 제출 (행정안전부 요청)</td><td class="t-r">212</td><td><button type="button" class="btn s btn-line" onclick="openDetail(4)">상세보기</button></td></tr>
-              <tr><td>2026-10-29 16:42:05</td><td>mois_dr01</td><td class="t-l">한*은(재난대응정책과)</td><td class="t-l" title="통합플랫폼관리 &gt; 단말기현황">단말기현황</td><td><span class="badge in">조회</span></td><td class="t-l">강*수</td><td class="c-dis">-</td><td class="t-r">1</td><td><button type="button" class="btn s btn-line" onclick="openDetail(5)">상세보기</button></td></tr>
-              <tr><td>2026-10-29 10:05:22</td><td>admin</td><td class="t-l">홍*동(재난정보통신과)</td><td class="t-l" title="시스템관리 &gt; 사용자관리">사용자관리</td><td><span class="badge dg">삭제</span></td><td class="t-l">윤*희</td><td class="c-dis">-</td><td class="t-r">1</td><td><button type="button" class="btn s btn-line" onclick="openDetail(6)">상세보기</button></td></tr>
-              <tr><td>2026-10-28 15:12:48</td><td>mois_opr01</td><td class="t-l">박*영(재난정보통신과)</td><td class="t-l" title="시스템 이력 &gt; 문자전송이력">문자전송이력</td><td><span class="badge in">조회</span></td><td class="t-l">김*영</td><td class="c-dis">-</td><td class="t-r">1</td><td><button type="button" class="btn s btn-line" onclick="openDetail(7)">상세보기</button></td></tr>
-              <tr><td>2026-10-28 11:00:31</td><td>mois_nd01</td><td class="t-l">윤*연(자연재난대응과)</td><td class="t-l" title="통합플랫폼관리 &gt; 계정관리">계정관리</td><td><span class="badge wn">수정</span></td><td class="t-l">성*향</td><td class="c-dis">-</td><td class="t-r">1</td><td><button type="button" class="btn s btn-line" onclick="openDetail(8)">상세보기</button></td></tr>
-              <tr><td>2026-10-27 14:35:09</td><td>admin</td><td class="t-l">홍*동(재난정보통신과)</td><td class="t-l" title="시스템관리 &gt; 사용자관리">사용자관리</td><td><span class="badge sc">다운로드</span></td><td class="t-l">김*영 외 86명</td><td class="t-l" title="분기별 사용자 계정 정기 점검">분기별 사용자 계정 정기 점검</td><td class="t-r">87</td><td><button type="button" class="btn s btn-line" onclick="openDetail(9)">상세보기</button></td></tr>
-              <tr><td>2026-10-27 09:41:56</td><td>mois_sit01</td><td class="t-l">이*황(중앙재난안전상황실)</td><td class="t-l" title="통합플랫폼관리 &gt; 단말기현황">단말기현황</td><td><span class="badge wn">수정</span></td><td class="t-l">오*진</td><td class="c-dis">-</td><td class="t-r">1</td><td><button type="button" class="btn s btn-line" onclick="openDetail(10)">상세보기</button></td></tr>
-              <tr><td>2026-10-24 16:20:14</td><td>admin</td><td class="t-l">홍*동(재난정보통신과)</td><td class="t-l" title="통합플랫폼관리 &gt; 연계기관현황">연계기관현황</td><td><span class="badge in">조회</span></td><td class="t-l">장*우</td><td class="c-dis">-</td><td class="t-r">1</td><td><button type="button" class="btn s btn-line" onclick="openDetail(11)">상세보기</button></td></tr>
-              <tr><td>2026-10-23 13:08:37</td><td>mois_opr01</td><td class="t-l">박*영(재난정보통신과)</td><td class="t-l" title="시스템관리 &gt; 사용자관리">사용자관리</td><td><span class="badge pri">입력</span></td><td class="t-l">한*솔</td><td class="c-dis">-</td><td class="t-r">1</td><td><button type="button" class="btn s btn-line" onclick="openDetail(12)">상세보기</button></td></tr>
-              <tr><td>2026-10-22 10:52:03</td><td>mois_dr01</td><td class="t-l">한*은(재난대응정책과)</td><td class="t-l" title="통합플랫폼관리 &gt; 계정관리">계정관리</td><td><span class="badge in">조회</span></td><td class="t-l">이*룡 외 4명</td><td class="c-dis">-</td><td class="t-r">5</td><td><button type="button" class="btn s btn-line" onclick="openDetail(13)">상세보기</button></td></tr>
-              <tr><td>2026-10-21 15:30:45</td><td>admin</td><td class="t-l">홍*동(재난정보통신과)</td><td class="t-l" title="시스템관리 &gt; 사용자관리">사용자관리</td><td><span class="badge in">조회</span></td><td class="t-l">문*아</td><td class="c-dis">-</td><td class="t-r">1</td><td><button type="button" class="btn s btn-line" onclick="openDetail(14)">상세보기</button></td></tr>
-              <tr class="nodata" hidden><td colspan="9">검색된 결과가 없습니다.</td></tr>
+              <tr><td>2026-10-30 14:22:05</td><td>admin</td><td class="t-l">홍*동(재난정보통신과)</td><td>10.10.1.20</td><td class="t-l" title="시스템관리 &gt; 사용자관리">사용자관리</td><td><span class="badge in">조회</span></td><td class="t-l">김*영</td><td><button type="button" class="btn s btn-line" onclick="openDetail(0)">상세보기</button></td></tr>
+              <tr><td>2026-10-30 14:10:41</td><td>admin</td><td class="t-l">홍*동(재난정보통신과)</td><td>10.10.1.20</td><td class="t-l" title="시스템관리 &gt; 사용자관리">사용자관리</td><td><span class="badge wn">수정</span></td><td class="t-l">김*영</td><td><button type="button" class="btn s btn-line" onclick="openDetail(1)">상세보기</button></td></tr>
+              <tr><td>2026-10-30 11:47:03</td><td>mois_sit01</td><td class="t-l">이*황(중앙재난안전상황실)</td><td>10.10.2.31</td><td class="t-l" title="통합플랫폼관리 &gt; 계정관리">계정관리</td><td><span class="badge pri">입력</span></td><td class="t-l">홍*동 외 1,249명</td><td><button type="button" class="btn s btn-line" onclick="openDetail(2)">상세보기</button></td></tr>
+              <tr><td>2026-10-30 09:20:17</td><td>mois_opr01</td><td class="t-l">박*영(재난정보통신과)</td><td>10.10.1.45</td><td class="t-l" title="통합플랫폼관리 &gt; 연계기관현황">연계기관현황</td><td><span class="badge in">조회</span></td><td class="t-l">최*진</td><td><button type="button" class="btn s btn-line" onclick="openDetail(3)">상세보기</button></td></tr>
+              <tr><td>2026-10-29 17:30:10</td><td>admin</td><td class="t-l">홍*동(재난정보통신과)</td><td>10.10.1.20</td><td class="t-l" title="통합플랫폼관리 &gt; 계정관리">계정관리</td><td><span class="badge in">조회</span></td><td class="t-l">이*호 외 211명</td><td><button type="button" class="btn s btn-line" onclick="openDetail(4)">상세보기</button></td></tr>
+              <tr><td>2026-10-29 16:42:05</td><td>mois_dr01</td><td class="t-l">한*은(재난대응정책과)</td><td>10.10.3.18</td><td class="t-l" title="통합플랫폼관리 &gt; 단말기현황">단말기현황</td><td><span class="badge in">조회</span></td><td class="t-l">강*수</td><td><button type="button" class="btn s btn-line" onclick="openDetail(5)">상세보기</button></td></tr>
+              <tr><td>2026-10-29 10:05:22</td><td>admin</td><td class="t-l">홍*동(재난정보통신과)</td><td>10.10.1.20</td><td class="t-l" title="시스템관리 &gt; 사용자관리">사용자관리</td><td><span class="badge dg">삭제</span></td><td class="t-l">윤*희</td><td><button type="button" class="btn s btn-line" onclick="openDetail(6)">상세보기</button></td></tr>
+              <tr><td>2026-10-28 15:12:48</td><td>mois_opr01</td><td class="t-l">박*영(재난정보통신과)</td><td>10.10.1.45</td><td class="t-l" title="시스템 이력 &gt; 문자전송이력">문자전송이력</td><td><span class="badge in">조회</span></td><td class="t-l">김*영</td><td><button type="button" class="btn s btn-line" onclick="openDetail(7)">상세보기</button></td></tr>
+              <tr><td>2026-10-28 11:00:31</td><td>mois_nd01</td><td class="t-l">윤*연(자연재난대응과)</td><td>10.10.2.44</td><td class="t-l" title="통합플랫폼관리 &gt; 계정관리">계정관리</td><td><span class="badge wn">수정</span></td><td class="t-l">성*향</td><td><button type="button" class="btn s btn-line" onclick="openDetail(8)">상세보기</button></td></tr>
+              <tr><td>2026-10-27 14:35:09</td><td>admin</td><td class="t-l">홍*동(재난정보통신과)</td><td>10.10.1.20</td><td class="t-l" title="시스템관리 &gt; 사용자관리">사용자관리</td><td><span class="badge in">조회</span></td><td class="t-l">김*영 외 86명</td><td><button type="button" class="btn s btn-line" onclick="openDetail(9)">상세보기</button></td></tr>
+              <tr><td>2026-10-27 09:41:56</td><td>mois_sit01</td><td class="t-l">이*황(중앙재난안전상황실)</td><td>10.10.2.31</td><td class="t-l" title="통합플랫폼관리 &gt; 단말기현황">단말기현황</td><td><span class="badge wn">수정</span></td><td class="t-l">오*진</td><td><button type="button" class="btn s btn-line" onclick="openDetail(10)">상세보기</button></td></tr>
+              <tr><td>2026-10-24 16:20:14</td><td>admin</td><td class="t-l">홍*동(재난정보통신과)</td><td>10.10.1.20</td><td class="t-l" title="통합플랫폼관리 &gt; 연계기관현황">연계기관현황</td><td><span class="badge in">조회</span></td><td class="t-l">장*우</td><td><button type="button" class="btn s btn-line" onclick="openDetail(11)">상세보기</button></td></tr>
+              <tr><td>2026-10-23 13:08:37</td><td>mois_opr01</td><td class="t-l">박*영(재난정보통신과)</td><td>10.10.1.45</td><td class="t-l" title="시스템관리 &gt; 사용자관리">사용자관리</td><td><span class="badge pri">입력</span></td><td class="t-l">한*솔</td><td><button type="button" class="btn s btn-line" onclick="openDetail(12)">상세보기</button></td></tr>
+              <tr><td>2026-10-22 10:52:03</td><td>mois_dr01</td><td class="t-l">한*은(재난대응정책과)</td><td>10.10.3.18</td><td class="t-l" title="통합플랫폼관리 &gt; 계정관리">계정관리</td><td><span class="badge in">조회</span></td><td class="t-l">이*룡 외 4명</td><td><button type="button" class="btn s btn-line" onclick="openDetail(13)">상세보기</button></td></tr>
+              <tr><td>2026-10-21 15:30:45</td><td>admin</td><td class="t-l">홍*동(재난정보통신과)</td><td>10.10.1.20</td><td class="t-l" title="시스템관리 &gt; 사용자관리">사용자관리</td><td><span class="badge in">조회</span></td><td class="t-l">문*아</td><td><button type="button" class="btn s btn-line" onclick="openDetail(14)">상세보기</button></td></tr>
+              <tr class="nodata" hidden><td colspan="8">검색된 결과가 없습니다.</td></tr>
             </tbody>
           </table>
         </div>
@@ -183,7 +182,7 @@
 </template>
 
 
-<!-- log_privacy_detail (화면정의서 UI-DA08-007-P01) 개인정보 접근이력 상세 (팝업: openPop으로 dialog에 띄움) -->
+<!-- log_privacy_detail (화면정의서 UI-DA01-034-P01) 개인정보 접근이력 상세 (팝업: openPop으로 dialog에 띄움) -->
 <template id="pop-log_privacy_detail" data-w="540">
 <div class="pop w540" role="dialog" aria-modal="true" aria-labelledby="popTit">
   <div class="pop-head"><h2 id="popTit">개인정보 접근이력 상세</h2><button type="button" class="close" title="닫기" onclick="closePop()"><i class="ri-close-line"></i></button></div>
@@ -192,21 +191,19 @@
       <caption class="blind">개인정보 접근이력 상세</caption>
       <colgroup><col class="u-w110px"><col></colgroup>
       <tbody>
-        <tr><th>접속일시</th><td id="v_dt">2026-10-30 11:47:03</td></tr>
+        <tr><th>처리일시</th><td id="v_dt">2026-10-30 11:47:03</td></tr>
         <tr><th>사용자</th><td id="v_user">mois_sit01 / 이*황 (중앙재난안전상황실)</td></tr>
-        <tr><th>접속 IP</th><td id="v_ip">10.10.2.31</td></tr>
-        <tr><th>접근메뉴</th><td id="v_menu">통합플랫폼관리 &gt; 계정관리</td></tr>
-        <tr><th>수행업무</th><td id="v_se"></td></tr>
-        <tr><th>처리건수</th><td id="v_cnt">1,250건</td></tr>
-        <tr id="rsnRow"><th>사유</th><td id="v_rsn">연계기관 담당자 계정 일괄 등록</td></tr>
+        <tr><th>접속IP</th><td id="v_ip">10.10.2.31</td></tr>
+        <tr><th>메뉴</th><td id="v_menu">통합플랫폼관리 &gt; 계정관리</td></tr>
+        <tr><th>처리구분</th><td id="v_se"></td></tr>
       </tbody>
     </table>
     <div class="sub-head"><h3 class="h4">정보주체 목록</h3><span class="cnt">전체<b id="v_tot">1,250</b>명</span></div>
     <div class="grid-wrap">
       <table class="grid">
         <caption class="blind">정보주체 목록</caption>
-        <colgroup><col class="u-w60px"><col class="u-w90px"><col class="u-w140px"><col></colgroup>
-        <thead><tr><th>No</th><th>성명</th><th>사용자 ID</th><th>처리항목</th></tr></thead>
+        <colgroup><col class="u-w60px"><col class="u-w120px"><col></colgroup>
+        <thead><tr><th>No</th><th>성명</th><th>사용자 ID</th></tr></thead>
         <tbody id="v_list"></tbody>
       </table>
     </div>
