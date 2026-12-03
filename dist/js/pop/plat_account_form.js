@@ -1,9 +1,8 @@
 /* plat_account_form (화면정의서 UI-DA01-018) 통합플랫폼 계정 등록 — openPop()이 열 때마다 실행(location = 팝업 주소의 쿼리, dlg = 팝업 dialog) */
 DAMS_POP['plat_account_form'] = function (location, dlg) {
   var $ = function (i) {
-      return document.getElementById(i);
-    },
-    idOk = false;
+    return document.getElementById(i);
+  };
   var SGG = {
     31: ['중구', '남구', '동구', '북구', '울주군'],
     41: ['수원시', '성남시', '부천시'],
@@ -55,28 +54,12 @@ DAMS_POP['plat_account_form'] = function (location, dlg) {
     $('instMsg').className = 'f-msg' + (l.length ? '' : ' err');
     pickInst(s);
   }
+  /* ID = 연계기관현황에서 관리하는 통보발령주체(sender)를 불러와 텍스트로만 표시(2026-12-03) */
   function pickInst(s) {
     var o = s.selectedOptions[0];
     $('regCd').textContent = s.value || '-';
     $('reg_ip').value = s.value ? o.dataset.ip : '';
-    if (s.value && !$('reg_id').value) {
-      $('reg_id').value = 'dams_' + s.value;
-      idOk = false;
-    }
-  }
-  function checkId() {
-    var v = $('reg_id').value.trim();
-    if (!v) {
-      alertMsg('ID를 입력하세요.', { ico: 'wn', focus: '#reg_id' });
-      return;
-    }
-    if (v === 'ulsan_dams') {
-      idOk = false;
-      alertMsg('이미 사용 중인 ID입니다.\n다른 ID를 입력하세요.', { ico: 'dg', focus: '#reg_id' });
-      return;
-    }
-    idOk = true;
-    alertMsg('사용 가능한 ID입니다.', { ico: 'sc' });
+    $('regId').textContent = s.value ? senderOf(o.textContent) || '-' : '-';
   }
   function saveAccount() {
     var s = $('reg_inst');
@@ -85,21 +68,20 @@ DAMS_POP['plat_account_form'] = function (location, dlg) {
       return;
     }
     if (!checkReq($('acntForm'))) return;
-    if (!idOk) {
-      alertMsg('ID 중복확인을 해주세요.', { ico: 'wn', focus: '#btnChkId' });
+    var o = s.selectedOptions[0];
+    if (!senderOf(o.textContent)) {
+      alertMsg('연계기관 ID(통보발령주체)가 없습니다.\n[연계기관현황]에서 ID를 먼저 등록하세요.', { ico: 'wn' });
       return;
     }
-    var o = s.selectedOptions[0];
     confirmMsg('[' + o.textContent + '] 기관을 계정관리 대상으로 등록하시겠습니까?', function () {
-      popOk('acnt', { cd: s.value, nm: o.textContent, ip: $('reg_ip').value });
+      popOk('acnt', { cd: s.value, nm: o.textContent, ip: $('reg_ip').value, id: senderOf(o.textContent) });
     });
   }
   return {
-    checkId: typeof checkId === 'function' ? checkId : undefined,
     fillSgg: typeof fillSgg === 'function' ? fillSgg : undefined,
     pickInst: typeof pickInst === 'function' ? pickInst : undefined,
     saveAccount: typeof saveAccount === 'function' ? saveAccount : undefined,
     searchOperInst: typeof searchOperInst === 'function' ? searchOperInst : undefined
   };
 };
-DAMS_POP['plat_account_form'].names = ['checkId', 'fillSgg', 'pickInst', 'saveAccount', 'searchOperInst'];
+DAMS_POP['plat_account_form'].names = ['fillSgg', 'pickInst', 'saveAccount', 'searchOperInst'];

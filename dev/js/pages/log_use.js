@@ -1,4 +1,4 @@
-/* 사용이력 | 재난 예경보 통합관리시스템 */
+/* 메뉴접근이력 | 재난 예경보 통합관리시스템 */
 var TOTAL = 1284,
   P = 'use';
 function setCnt(n, pages) {

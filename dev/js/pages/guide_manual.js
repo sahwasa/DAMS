@@ -12,6 +12,7 @@ function applySize() {
 window.onSearch = function (f) {
   var k = f.searchKeyword.value.trim(),
     ty = f.searchType.value,
+    se = f.searchSe.value,
     n = 0,
     rows = document.querySelectorAll('#listBody tr[data-sn]');
   rows.forEach(function (tr) {
@@ -21,15 +22,15 @@ window.onSearch = function (f) {
         : tr.dataset.t +
           (ty === 'titleCn' || ty === 'all' ? ' ' + (tr.dataset.cn || '') : '') +
           (ty === 'all' ? ' ' + (tr.dataset.w || '') : '');
-    var ok = !k || t.indexOf(k) >= 0;
+    var ok = (!k || t.indexOf(k) >= 0) && (!se || tr.cells[1].textContent.trim() === se);
     tr.hidden = !ok;
     if (tr.nextElementSibling && tr.nextElementSibling.classList.contains('ans')) tr.nextElementSibling.hidden = true;
     if (ok && !tr.classList.contains('notice')) n++;
   });
   document.getElementById('noData').hidden = !!document.querySelector('#listBody tr[data-sn]:not([hidden])');
-  document.getElementById('totCnt').textContent = k ? n : TOTAL;
+  document.getElementById('totCnt').textContent = k || se ? n : TOTAL;
   var p = document.getElementById('pgBtns');
-  p.dataset.total = k ? 1 : Math.ceil(TOTAL / document.getElementById('pageSize').value);
+  p.dataset.total = k || se ? 1 : Math.ceil(TOTAL / document.getElementById('pageSize').value);
   p.dataset.page = 1;
   initPaging(p.parentNode);
 };

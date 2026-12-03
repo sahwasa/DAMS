@@ -70,6 +70,3 @@ function openDetail(i) {
     540
   );
 }
-window.onPopOk = function (k) {
-  if (k === 'resend') msg('같은 수신자에게 문자 재발송을 요청하였습니다. (NURI2)');
-};

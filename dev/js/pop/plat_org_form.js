@@ -598,8 +598,50 @@ DAMS_POP['plat_org_form'] = function (location, dlg) {
       { ico: 'wn', danger: true }
     );
   }
+  /* ID(sender) 중복확인(2026-12-03): 등록은 필수, 수정은 ID를 바꿨을 때만 다시 확인 */
+  var SNDR0 = '',
+    sndrOk = false;
+  function sndrChg(el) {
+    sndrOk = !!SNDR0 && el.value.trim() === SNDR0;
+    el.classList.remove('err');
+    var m = $('sndrMsg');
+    m.textContent = sndrOk ? '' : '[중복확인] 필요';
+    m.className = 'f-msg';
+  }
+  function checkSndr() {
+    var el = $('m_dest_sndr'),
+      v = el.value.trim(),
+      m = $('sndrMsg');
+    el.value = v;
+    if (!v) {
+      alertMsg('ID를 입력하세요.', { ico: 'wn', focus: '#m_dest_sndr' });
+      return;
+    }
+    var dup = senderDup($('m_dest_nm').value, v);
+    if (dup) {
+      sndrOk = false;
+      el.classList.add('err');
+      m.textContent = '사용 불가';
+      m.className = 'f-msg err';
+      alertMsg('[' + dup + ']에서 이미 사용 중인 ID입니다.\n다른 ID를 입력하세요.', {
+        ico: 'dg',
+        focus: '#m_dest_sndr'
+      });
+      return;
+    }
+    sndrOk = true;
+    el.classList.remove('err');
+    m.textContent = '사용 가능';
+    m.className = 'f-msg c-sc';
+    alertMsg('사용 가능한 ID입니다.', { ico: 'sc' });
+  }
   function saveDest() {
     if (!checkReq($('destForm'))) return;
+    var sid = $('m_dest_sndr').value.trim();
+    if (!sndrOk) {
+      alertMsg('ID 중복확인을 해주세요.', { ico: 'wn', focus: '#btnChkSndr' });
+      return;
+    }
     confirmMsg(mode === 'new' ? '연계기관을 등록하시겠습니까?' : '변경한 내용을 저장하시겠습니까?', function () {
       popOk('dest', {
         mode: mode,
@@ -613,7 +655,8 @@ DAMS_POP['plat_org_form'] = function (location, dlg) {
         pic: $('m_pic_nm').value.trim(),
         dept: $('m_pic_dept_nm').value.trim(),
         jbgd: $('m_pic_jbgd_nm').value.trim(),
-        tel: $('m_pic_telno').value.trim()
+        tel: $('m_pic_telno').value.trim(),
+        sndr: sid
       });
     });
   }
@@ -689,6 +732,9 @@ DAMS_POP['plat_org_form'] = function (location, dlg) {
     var nm = $('m_dest_nm').value;
     $('m_dest_desc').value = nm + ' 예경보 통합 연동';
   } else setNm();
+  $('m_dest_sndr').value = Q.get('sndr') || senderOf($('m_dest_nm').value);
+  SNDR0 = $('m_dest_sndr').value;
+  sndrOk = !!SNDR0;
   (function () {
     var r = $('acntInfo'),
       e = $('m_dest_acnt');
@@ -738,9 +784,11 @@ DAMS_POP['plat_org_form'] = function (location, dlg) {
     $('popTit').textContent = '연계기관 등록';
     $('btnDel').hidden = true;
     $('btnSave').innerHTML = '<i class="ri-add-line"></i>등록';
-    ['m_dest_cd', 'm_dest_desc'].forEach(function (i) {
+    ['m_dest_cd', 'm_dest_desc', 'm_dest_sndr'].forEach(function (i) {
       $(i).value = '';
     });
+    SNDR0 = '';
+    sndrOk = false;
     $('m_dest_sido').value = '';
     fillDestSigungu('');
     setNm();
@@ -767,6 +815,7 @@ DAMS_POP['plat_org_form'] = function (location, dlg) {
     $('btnSave').hidden = true;
     $('btnDel').hidden = true;
     $('btnCancel').textContent = '닫기';
+    $('btnChkSndr').hidden = true;
   }
   /* [삭제]는 연계상태가 미연계(연계된 데이터 없음)일 때만 표시 */
   if ((Q.get('lst') || '') !== '미연계') $('btnDel').hidden = true;
@@ -777,13 +826,25 @@ DAMS_POP['plat_org_form'] = function (location, dlg) {
   });
   lstSet();
   return {
+    checkSndr: typeof checkSndr === 'function' ? checkSndr : undefined,
     delDest: typeof delDest === 'function' ? delDest : undefined,
     fillDestSigungu: typeof fillDestSigungu === 'function' ? fillDestSigungu : undefined,
     lstSet: typeof lstSet === 'function' ? lstSet : undefined,
     operChg: typeof operChg === 'function' ? operChg : undefined,
     saveDest: typeof saveDest === 'function' ? saveDest : undefined,
     setNm: typeof setNm === 'function' ? setNm : undefined,
+    sndrChg: typeof sndrChg === 'function' ? sndrChg : undefined,
     viewCert: typeof viewCert === 'function' ? viewCert : undefined
   };
 };
-DAMS_POP['plat_org_form'].names = ['delDest', 'fillDestSigungu', 'lstSet', 'operChg', 'saveDest', 'setNm', 'viewCert'];
+DAMS_POP['plat_org_form'].names = [
+  'checkSndr',
+  'delDest',
+  'fillDestSigungu',
+  'lstSet',
+  'operChg',
+  'saveDest',
+  'setNm',
+  'sndrChg',
+  'viewCert'
+];

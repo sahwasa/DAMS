@@ -50,8 +50,8 @@ window.onPopOk = function (k, d) {
   if (k === 'acntEdit' && d) {
     [].forEach.call(document.getElementById('acntTbody').rows, function (tr) {
       if (tr.cells[1].textContent !== d.cd) return;
-      tr.cells[3].textContent = d.ip;
-      tr.cells[4].innerHTML = '<span class="badge' + (d.use === 'Y' ? ' sc' : '') + '">' + d.use + '</span>';
+      tr.cells[4].textContent = d.ip;
+      tr.cells[5].innerHTML = '<span class="badge' + (d.use === 'Y' ? ' sc' : '') + '">' + d.use + '</span>';
       var b = tr.querySelector('[name=btnAcntEdit]');
       b.setAttribute(
         'onclick',
@@ -69,8 +69,9 @@ window.onPopOk = function (k, d) {
     tr = tb.rows[0].cloneNode(true);
   tr.cells[1].textContent = d.cd;
   tr.cells[2].textContent = d.nm;
-  tr.cells[3].textContent = d.ip;
-  tr.cells[4].innerHTML = '<span class="badge sc">Y</span>';
+  tr.cells[3].textContent = d.id || '-';
+  tr.cells[4].textContent = d.ip;
+  tr.cells[5].innerHTML = '<span class="badge sc">Y</span>';
   tr.querySelector('[name=btnAcntEdit]').setAttribute(
     'onclick',
     "editAcnt('cd=" + d.cd + '&nm=' + d.nm + '&ip=' + d.ip + "&op=Y&use=Y')"
@@ -91,3 +92,7 @@ window.onSearch = function () {
   msg('계정 목록을 조회하였습니다.');
   return false;
 };
+/* ID 열 = 연계기관현황의 통보발령주체(sender)를 텍스트로 불러옴 */
+document.querySelectorAll('#acntTbody td[data-sndr]').forEach(function (td) {
+  td.textContent = senderOf(td.dataset.sndr) || '-';
+});

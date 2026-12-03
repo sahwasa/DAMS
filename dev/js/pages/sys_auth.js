@@ -17,7 +17,7 @@ var MENU = DAMS_MENU.map(function (g) {
     ]
   ]
 ]);
-/* 페이지별 기능(그 페이지에 있는 기능만): EDT 편집(등록·수정·삭제) · DWN 다운(파일 다운로드 — 엑셀·PDF·CAP 등 형식 무관) · CHK 점검 · ISS 발급·승인 */
+/* 페이지별 기능(그 페이지에 있는 기능만): EDT 편집(등록·수정·삭제, 연계확인서 점검·발급 승인도 편집 — 2026-12-03 사용자 결정) · DWN 다운(파일 다운로드 — 엑셀·PDF·CAP 등 형식 무관) */
 /* 샘플 데이터 FN·PFN → sys_auth.data.js */
 function fns(id) {
   return (PFN[id] || []).length

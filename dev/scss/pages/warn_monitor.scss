@@ -380,12 +380,15 @@
     background: #f5f7fb;
   }
   td:nth-child(4),
-  td:nth-child(7) {
+  td:nth-child(8) {
     padding: 0 $sp-4;
     text-overflow: clip;
   }
   .rcv-tm {
     white-space: nowrap;
+    font-size: $fs-2xs;
+  }
+  .rcv-dv {
     font-size: $fs-2xs;
   }
 }

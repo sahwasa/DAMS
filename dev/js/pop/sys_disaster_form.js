@@ -13,6 +13,7 @@ DAMS_POP['sys_disaster_form'] = function (location, dlg) {
     f.m_dsstr_code.readOnly = true;
     document.getElementById('cdMsg').textContent = '코드는 수정할 수 없습니다.';
     f.m_dsstr_name.value = Q.get('nm') || '';
+    f.m_dsstr_svrt.value = Q.get('sv') || '';
     f.m_dsstr_use.checked = Q.get('use') !== 'N';
     f.m_dsstr_use.onchange();
   }
@@ -30,7 +31,12 @@ DAMS_POP['sys_disaster_form'] = function (location, dlg) {
       return;
     }
     confirmMsg('저장하시겠습니까?', function () {
-      popOk('disaster', { cd: cd, nm: f.m_dsstr_name.value.trim(), use: f.m_dsstr_use.checked ? 'Y' : 'N' });
+      popOk('disaster', {
+        cd: cd,
+        nm: f.m_dsstr_name.value.trim(),
+        use: f.m_dsstr_use.checked ? 'Y' : 'N',
+        sv: f.m_dsstr_svrt.value
+      });
     });
   }
   return { save: typeof save === 'function' ? save : undefined };

@@ -10,5 +10,5 @@ function reload() {
     },
     t = '2026-11-16 ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
   document.getElementById('baseTm').textContent = t + ' 기준';
-  msg('서버 자원 현황과 연계 프로세스 감시 결과를 다시 조회하였습니다. (' + t + ' 기준)');
+  msg('서버 자원 현황과 프로세스 감시 결과를 다시 조회하였습니다. (' + t + ' 기준)');
 }

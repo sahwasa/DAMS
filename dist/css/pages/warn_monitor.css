@@ -391,12 +391,15 @@
   background: #f5f7fb;
 }
 #rcvTerminal td:nth-child(4),
-#rcvTerminal td:nth-child(7) {
+#rcvTerminal td:nth-child(8) {
   padding: 0 4px;
   text-overflow: clip;
 }
 #rcvTerminal .rcv-tm {
   white-space: nowrap;
+  font-size: 12px;
+}
+#rcvTerminal .rcv-dv {
   font-size: 12px;
 }
 

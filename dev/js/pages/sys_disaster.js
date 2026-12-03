@@ -9,6 +9,28 @@ var L = [
 /* 대분류 [코드,명,설명,사용] / 중분류 {대분류:[[코드,명,설명,사용],..]} / 상세 {중분류:[[코드,명,사용,통보서식사용]]} */
 /* 샘플 데이터 M → sys_disaster.data.js */
 /* 샘플 데이터 D → sys_disaster.data.js */
+// 재난 강도(dsstr_svrt_cd 가칭) — CAP <severity> 값. 목업 초기값은 코드명으로 추정 배정
+var SV = { Extreme: '극심', Severe: '심각', Moderate: '보통', Minor: '경미', Unknown: '미상' };
+function guessSv(nm) {
+  return /핵|공습|화생방|심각|대형|붕괴|방사능 누출사고/.test(nm)
+    ? 'Extreme'
+    : /경보|대피|긴급|사고|발생|유출|월류|추락|실종|유괴|화재|오염|테러|침수|감염병/.test(nm) &&
+        !/해제|안내|주의/.test(nm)
+      ? 'Severe'
+      : /주의|비상저감|부족|혼신|수질악화/.test(nm)
+        ? 'Moderate'
+        : /안내|해제|종료|완료|협조|시험|처리결과|서비스/.test(nm)
+          ? 'Minor'
+          : 'Moderate';
+}
+Object.keys(D).forEach(function (k) {
+  D[k].forEach(function (r) {
+    r[4] = r[4] || guessSv(r[1]);
+  });
+});
+function svTd(v) {
+  return '<td title="' + v + '">' + (SV[v] || '-') + '</td>';
+}
 var $ = function (s) {
     return document.querySelector(s);
   },
@@ -82,7 +104,7 @@ function drawDsstr() {
   $('#dsstrTit').textContent = cm ? '상세 재난코드 (' + mName() + ')' : '상세 재난코드';
   $('#dsstrCnt').textContent = a ? a.length : 0;
   $('#disasterTableBody').innerHTML = !a
-    ? '<tr class="nodata"><td colspan="4">중분류를 선택하세요.</td></tr>'
+    ? '<tr class="nodata"><td colspan="5">중분류를 선택하세요.</td></tr>'
     : a.length
       ? a
           .map(function (r, i) {
@@ -91,7 +113,9 @@ function drawDsstr() {
               r[0] +
               '</td><td class="t-l">' +
               r[1] +
-              '</td><td>' +
+              '</td>' +
+              svTd(r[4]) +
+              '<td>' +
               tgl(r[2], 'updateUseYn(this,D[cm][' + i + "],'상세코드',2)") +
               '</td><td><button type="button" class="btn s ico btn-line" name="btnEdit" title="수정" onclick="openModal(' +
               i +
@@ -101,7 +125,7 @@ function drawDsstr() {
             );
           })
           .join('')
-      : '<tr class="nodata"><td colspan="4">등록된 상세 재난코드가 없습니다.</td></tr>';
+      : '<tr class="nodata"><td colspan="5">등록된 상세 재난코드가 없습니다.</td></tr>';
 }
 function selectLclas(c) {
   cl = c;
@@ -161,6 +185,7 @@ function openModal(i) {
     o.cd = r[0];
     o.nm = r[1];
     o.use = r[2];
+    o.sv = r[4];
   }
   openPop('pop/sys_disaster_form.html?' + q(o), 540);
 }
@@ -187,7 +212,8 @@ window.onPopOk = function (k, d) {
   if (j > -1) {
     a[j][1] = d.nm;
     a[j][2] = d.use;
-  } else a.push([d.cd, d.nm, d.use, 0]);
+    a[j][4] = d.sv;
+  } else a.push([d.cd, d.nm, d.use, 0, d.sv]);
   drawDsstr();
   msg('[' + d.cd + ' ' + d.nm + '] 상세 재난코드가 ' + (j > -1 ? '수정' : '등록') + '되었습니다.');
 };

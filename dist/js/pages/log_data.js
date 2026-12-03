@@ -171,8 +171,6 @@ function dsDraw() {
             f[4] +
             '</td><td>' +
             f[5] +
-            '</td><td class="t-r">' +
-            e.cnt.toLocaleString() +
             '</td><td><span class="badge ' +
             (e.ng ? 'dg">실패' : 'sc">성공') +
             '</span></td><td>' +
@@ -187,7 +185,7 @@ function dsDraw() {
           );
         })
         .join('')
-    : '<tr class="nodata"><td colspan="10">검색된 결과가 없습니다.</td></tr>';
+    : '<tr class="nodata"><td colspan="9">검색된 결과가 없습니다.</td></tr>';
   document.getElementById('dsCnt').textContent = dsList.length.toLocaleString();
   var p = document.getElementById('dsPg');
   p.dataset.total = Math.max(1, Math.ceil(dsList.length / n));

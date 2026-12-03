@@ -12,9 +12,7 @@ var AUTH = [
 // prettier-ignore
 var FN = {
   EDT:'편집',
-  DWN:'다운',
-  CHK:'점검',
-  ISS:'발급·승인'
+  DWN:'다운'
 };
 // prettier-ignore
 var PFN = {
@@ -36,6 +34,6 @@ var PFN = {
   'UI-DA01-043':['EDT'],
   'UI-DA01-047':['EDT'],
   'UI-DA01-049':['EDT'],
-  'UI-DA01-056':['CHK','DWN'],
-  'UI-DA01-058':['ISS','DWN']
+  'UI-DA01-056':['EDT','DWN'],
+  'UI-DA01-058':['EDT','DWN']
 };

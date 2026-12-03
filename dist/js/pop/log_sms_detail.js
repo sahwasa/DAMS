@@ -15,11 +15,6 @@ DAMS_POP['log_sms_detail'] = function (location, dlg) {
     rs === '성공'
       ? '<span class="badge sc">전송성공</span>'
       : '<span class="badge dg">전송실패</span> <span class="c-dg u-fs13px">(' + err + ')</span>';
-  function resend() {
-    confirmMsg('같은 수신자에게 문자를 재발송하시겠습니까?', function () {
-      popOk('resend');
-    });
-  }
-  return { resend: typeof resend === 'function' ? resend : undefined };
+  return {};
 };
-DAMS_POP['log_sms_detail'].names = ['resend'];
+DAMS_POP['log_sms_detail'].names = [];

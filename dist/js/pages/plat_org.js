@@ -416,6 +416,7 @@ window.onPopOk = function (k, d) {
     return;
   }
   if (k !== 'dest') return;
+  if (d && d.sndr && d.nm) senderSave(d.nm, d.sndr);
   if (d && d.mode !== 'new' && CUR) {
     var o = byNm(nmOf(CUR));
     if (o) {

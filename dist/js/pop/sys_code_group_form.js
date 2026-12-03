@@ -11,6 +11,7 @@ DAMS_POP['sys_code_group_form'] = function (location, dlg) {
     document.getElementById('cdMsg').textContent = '그룹코드는 수정할 수 없습니다.';
     f.m_code_nm.value = Q.get('nm') || '';
     f.m_code_expln.value = Q.get('expln') || '';
+    f.m_rmrk_cn.value = Q.get('rmrk') || '';
     f.m_code_use.checked = Q.get('use') !== 'N';
     f.m_code_use.onchange();
   }
@@ -44,6 +45,7 @@ DAMS_POP['sys_code_group_form'] = function (location, dlg) {
         cd: cd,
         nm: f.m_code_nm.value.trim(),
         expln: f.m_code_expln.value.trim(),
+        rmrk: f.m_rmrk_cn.value.trim(),
         use: f.m_code_use.checked ? 'Y' : 'N'
       });
     });

@@ -225,8 +225,9 @@ function drawTerm() {
     t[2] += d[6];
     t[3] += d[7];
     var c = CHG[d[0]] || [0, 0],
-      dv = d[8] === '0' ? '0' : '<span class="' + (d[8][0] === '+' ? 'c-sc' : 'c-dg') + '">' + d[8] + '</span>';
-    if (c[0] || c[1]) dv = '<span title="신규 ' + c[0] + ' · 제외 ' + c[1] + '">' + dv + '</span>';
+      dv =
+        d[8] === '0' ? '' : ' <span class="rcv-dv ' + (d[8][0] === '+' ? 'c-sc' : 'c-dg') + '">(' + d[8] + ')</span>';
+    var tt = c[0] || c[1] ? ' title="전일대비 신규 ' + c[0] + ' · 제외 ' + c[1] + '"' : '';
     return (
       '<tr' +
       (d[1] === 'dg' ? ' class="ng"' : '') +
@@ -240,22 +241,23 @@ function drawTerm() {
       SD.indexOf(d) +
       ')"><b>' +
       d[2] +
-      '</b>건</button></td><td' +
-      (d[1] === 'dg' ? ' class="c-dg"' : '') +
+      '</b>건</button></td><td>' +
+      rcvTm(d[3]) +
+      '</td><td class="t-r"' +
+      tt +
       '>' +
-      rcvTm(d[9]) +
+      d[5] +
+      dv +
       '</td><td class="t-r">' +
       d[6] +
       '</td><td class="t-r' +
       (d[7] ? ' c-dg' : '') +
       '">' +
       d[7] +
-      '</td><td>' +
-      rcvTm(d[3]) +
-      '</td><td class="t-r">' +
-      d[5] +
-      '</td><td class="t-r">' +
-      dv +
+      '</td><td' +
+      (d[1] === 'dg' ? ' class="c-dg"' : '') +
+      '>' +
+      rcvTm(d[9]) +
       '</td></tr>'
     );
   }).join('');

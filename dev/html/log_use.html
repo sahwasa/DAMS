@@ -1,4 +1,4 @@
-@@include('../inc/top.html',{"title": "사용이력 | 재난 예경보 통합관리시스템"})
+@@include('../inc/top.html',{"title": "메뉴접근이력 | 재난 예경보 통합관리시스템"})
 
 <body>
 <div class="skip"><a href="#content">본문 바로가기</a><a href="#gnbMenu">주메뉴 바로가기</a><a href="#lnbMenu">서브메뉴 바로가기</a></div>
@@ -15,19 +15,18 @@
       <main class="work" id="content" tabindex="-1">
         <div class="page-head">
           <div>
-            <h2 class="tit">사용이력<button type="button" class="star" title="즐겨찾기" data-star><i class="ri-star-line"></i></button></h2>
-            @@include('../inc/breadcrumb.html',{"d1": "시스템 이력", "d1h": "log_sms.html", "d2": "사용이력", "d2h": "log_use.html"})
+            <h2 class="tit">메뉴접근이력<button type="button" class="star" title="즐겨찾기" data-star><i class="ri-star-line"></i></button></h2>
+            @@include('../inc/breadcrumb.html',{"d1": "시스템 이력", "d1h": "log_sms.html", "d2": "메뉴접근이력", "d2h": "log_use.html"})
           </div>
         </div>
 
         <!-- ===== 업무영역 (화면별 교체) ===== -->
-        <!-- 사용이력 (2026-12-01 시스템 사용이력을 접속이력·사용이력 메뉴로 분리) -->
+        <!-- 메뉴접근이력 (2026-12-01 시스템 사용이력을 접속이력·사용이력 메뉴로 분리, 2026-12-03 사용이력 → 메뉴접근이력, 구분·내용 열·검색 삭제) -->
       <form class="sch-box one" id="useForm">
         <div class="rows">
           <div class="it c2"><span class="lb req">기간</span>
             <div class="range"><span class="inp-ico inp-date"><input type="date" class="inp" id="useFr" name="useFr" value="2026-09-30" title="시작일" required data-label="기간 시작일"></span><span>~</span><span class="inp-ico inp-date"><input type="date" class="inp" id="useTo" name="useTo" value="2026-10-30" title="종료일" required data-label="기간 종료일"></span></div>
           </div>
-          <div class="it"><label for="useSe">구분</label><select class="sel" id="useSe" name="useSe" data-f="4"><option value="">전체</option><option>조회</option><option>등록</option><option>수정</option><option>삭제</option><option>다운로드</option></select></div>
           <div class="it"><label for="useWrd">검색어</label>
             <div class="flex"><select class="sel" id="useType" name="searchType" title="검색 유형"><option value="2,3">전체</option><option value="2">접속 ID</option><option value="2">사용자명</option><option value="3">메뉴명</option></select><input class="inp" id="useWrd" name="srchWrd" maxlength="100" placeholder="검색어 입력" title="검색어" data-f="2"></div></div>
         </div>
@@ -37,7 +36,7 @@
         </div>
       </form>
       <div class="sub-head">
-        <h3>사용이력 목록</h3><span class="cnt">전체<b id="useCnt">1,284</b>건</span>
+        <h3>메뉴접근이력 목록</h3><span class="cnt">전체<b id="useCnt">1,284</b>건</span>
         <div class="grid-top">
           <select class="sel" id="useSize" name="pageSize" title="목록노출건수"><option value="15">15개</option><option value="30">30개</option><option value="50">50개</option><option value="100">100개</option></select>
           <button type="button" class="btn s btn-line" onclick="applySize('use')">적용</button>
@@ -45,26 +44,26 @@
       </div>
       <div class="grid-wrap">
         <table class="grid">
-          <caption class="blind">사용이력 목록</caption>
-          <colgroup><col class="u-w80px"><col class="u-w170px"><col class="u-w180px"><col class="u-w280px"><col class="u-w100px"><col></colgroup>
-          <thead><tr><th>번호</th><th class="sort desc">일시</th><th class="sort">사용자</th><th class="sort">메뉴</th><th class="sort">구분</th><th>내용</th></tr></thead>
+          <caption class="blind">메뉴접근이력 목록</caption>
+          <colgroup><col class="u-w80px"><col class="u-w170px"><col class="u-w180px"><col></colgroup>
+          <thead><tr><th>번호</th><th class="sort desc">일시</th><th class="sort">사용자</th><th class="sort">메뉴</th></tr></thead>
           <tbody>
-            <tr><td>1,284</td><td>2026-10-30 14:22:05</td><td class="t-l">admin(홍*동)</td><td class="t-l">시스템관리 &gt; 사용자관리</td><td><span class="badge in">조회</span></td><td class="t-l">사용자 상세 조회(mois_dr02)</td></tr>
-            <tr><td>1,283</td><td>2026-10-30 14:18:40</td><td class="t-l">admin(홍*동)</td><td class="t-l">시스템관리 &gt; 사용자관리</td><td><span class="badge wn">수정</span></td><td class="t-l">사용자 권한 변경(mois_dr02 : 사용자 → 운영자)</td></tr>
-            <tr><td>1,282</td><td>2026-10-30 14:10:41</td><td class="t-l">admin(홍*동)</td><td class="t-l">시스템관리 &gt; 사용자관리</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
-            <tr><td>1,281</td><td>2026-10-30 11:52:19</td><td class="t-l">mois_sit01(이*황)</td><td class="t-l">통계 &gt; 재난발령통계</td><td><span class="badge sc">다운로드</span></td><td class="t-l">재난별 통계 엑셀 다운로드</td></tr>
-            <tr><td>1,280</td><td>2026-10-30 11:47:03</td><td class="t-l">mois_sit01(이*황)</td><td class="t-l">통합플랫폼관리 &gt; 계정관리</td><td><span class="badge pri">등록</span></td><td class="t-l">연계 계정 등록(울산광역시)</td></tr>
-            <tr><td>1,279</td><td>2026-10-30 11:40:26</td><td class="t-l">mois_sit01(이*황)</td><td class="t-l">재난 예경보 현황 &gt; 재난발령현황</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
-            <tr><td>1,278</td><td>2026-10-30 10:05:12</td><td class="t-l">mois_opr01(박*영)</td><td class="t-l">시스템 이력 &gt; 작업이력</td><td><span class="badge pri">등록</span></td><td class="t-l">작업이력 등록(정기점검)</td></tr>
-            <tr><td>1,277</td><td>2026-10-30 09:20:17</td><td class="t-l">mois_opr01(박*영)</td><td class="t-l">시스템 이력 &gt; 장애이력</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
-            <tr><td>1,276</td><td>2026-10-30 09:15:30</td><td class="t-l">mois_opr01(박*영)</td><td class="t-l">시스템관리 &gt; 시스템 자원 모니터링</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
-            <tr><td>1,275</td><td>2026-10-29 17:40:02</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">재난 예경보 현황 &gt; 재난발령현황</td><td><span class="badge sc">다운로드</span></td><td class="t-l">CAP파일 다운로드(울산광역시 동구 강풍주의보)</td></tr>
-            <tr><td>1,274</td><td>2026-10-29 17:12:48</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">이용안내 &gt; 공지사항</td><td><span class="badge dg">삭제</span></td><td class="t-l">공지사항 삭제(시스템 점검 안내)</td></tr>
-            <tr><td>1,273</td><td>2026-10-29 16:58:31</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">통합플랫폼관리 &gt; 연계기관현황</td><td><span class="badge wn">수정</span></td><td class="t-l">연계기관 수정(충청북도 청주시)</td></tr>
-            <tr><td>1,272</td><td>2026-10-29 16:42:05</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">GIS상황판</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
-            <tr><td>1,271</td><td>2026-10-29 16:40:31</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">통합플랫폼관리 &gt; 단말기현황</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
-            <tr><td>1,270</td><td>2026-10-29 16:40:20</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">통계 &gt; 단말기통계</td><td><span class="badge in">조회</span></td><td class="t-l">메뉴 조회</td></tr>
-            <tr class="nodata" hidden><td colspan="6">검색된 결과가 없습니다.</td></tr>
+            <tr><td>1,284</td><td>2026-10-30 14:22:05</td><td class="t-l">admin(홍*동)</td><td class="t-l">시스템관리 &gt; 사용자관리</td></tr>
+            <tr><td>1,283</td><td>2026-10-30 14:18:40</td><td class="t-l">admin(홍*동)</td><td class="t-l">시스템관리 &gt; 사용자관리</td></tr>
+            <tr><td>1,282</td><td>2026-10-30 14:10:41</td><td class="t-l">admin(홍*동)</td><td class="t-l">시스템관리 &gt; 사용자관리</td></tr>
+            <tr><td>1,281</td><td>2026-10-30 11:52:19</td><td class="t-l">mois_sit01(이*황)</td><td class="t-l">통계 &gt; 재난발령통계</td></tr>
+            <tr><td>1,280</td><td>2026-10-30 11:47:03</td><td class="t-l">mois_sit01(이*황)</td><td class="t-l">통합플랫폼관리 &gt; 계정관리</td></tr>
+            <tr><td>1,279</td><td>2026-10-30 11:40:26</td><td class="t-l">mois_sit01(이*황)</td><td class="t-l">재난 예경보 현황 &gt; 재난발령현황</td></tr>
+            <tr><td>1,278</td><td>2026-10-30 10:05:12</td><td class="t-l">mois_opr01(박*영)</td><td class="t-l">시스템 이력 &gt; 작업이력</td></tr>
+            <tr><td>1,277</td><td>2026-10-30 09:20:17</td><td class="t-l">mois_opr01(박*영)</td><td class="t-l">시스템 이력 &gt; 장애이력</td></tr>
+            <tr><td>1,276</td><td>2026-10-30 09:15:30</td><td class="t-l">mois_opr01(박*영)</td><td class="t-l">시스템관리 &gt; 시스템 자원 모니터링</td></tr>
+            <tr><td>1,275</td><td>2026-10-29 17:40:02</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">재난 예경보 현황 &gt; 재난발령현황</td></tr>
+            <tr><td>1,274</td><td>2026-10-29 17:12:48</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">이용안내 &gt; 공지사항</td></tr>
+            <tr><td>1,273</td><td>2026-10-29 16:58:31</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">통합플랫폼관리 &gt; 연계기관현황</td></tr>
+            <tr><td>1,272</td><td>2026-10-29 16:42:05</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">GIS상황판</td></tr>
+            <tr><td>1,271</td><td>2026-10-29 16:40:31</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">통합플랫폼관리 &gt; 단말기현황</td></tr>
+            <tr><td>1,270</td><td>2026-10-29 16:40:20</td><td class="t-l">mois_dr01(한*은)</td><td class="t-l">통계 &gt; 단말기통계</td></tr>
+            <tr class="nodata" hidden><td colspan="4">검색된 결과가 없습니다.</td></tr>
           </tbody>
         </table>
       </div>
