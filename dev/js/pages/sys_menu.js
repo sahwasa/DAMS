@@ -153,11 +153,11 @@ function load() {
             (r.use === 'Y' ? ' sc' : '') +
             '">' +
             (r.use === 'Y' ? 'Y' : 'N') +
-            '</span></td><td><button type="button" class="btn s ico btn-line" name="btnMenuEdit" title="수정" onclick="event.stopPropagation();openModal(\'' +
+            '</span></td><td><button type="button" class="btn s btn-line" name="btnMenuEdit" onclick="event.stopPropagation();openModal(\'' +
             r.id +
-            '\')"><i class="ri-edit-line"></i></button> <button type="button" class="btn s ico btn-line" name="btnMenuDelete" title="삭제" onclick="event.stopPropagation();removeMenu(\'' +
+            '\')">수정</button> <button type="button" class="btn s btn-line" name="btnMenuDelete" onclick="event.stopPropagation();removeMenu(\'' +
             r.id +
-            '\')"><i class="ri-delete-bin-line"></i></button></td></tr>'
+            '\')">삭제</button></td></tr>'
           );
         })
         .join('')

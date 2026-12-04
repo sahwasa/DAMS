@@ -342,6 +342,14 @@
   color: #3e55e1;
 }
 
+/* 재난정보 연계현황(2026-12-04): 행 높이 고정(화면 높이에 따라 늘이지 않음) — 종류가 늘면 목록 안에서 스크롤 */
+.mon-ndms {
+  overflow-y: auto;
+}
+.mon-ndms li {
+  flex: none;
+  height: 60px;
+}
 .mon-ndms .nm {
   flex: 1;
   min-width: 0;

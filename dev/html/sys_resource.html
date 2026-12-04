@@ -28,7 +28,7 @@
       <div class="btns u-ml12px"><button type="button" class="btn s btn-line" data-tip="임계치는 공통코드(rsrc_thrhld_cd)에서 관리하며 CPU·MEM·DISK에 동일하게 적용합니다. 상태는 CPU·MEM 사용률 중 큰 값으로 판정합니다."><i class="ri-question-line"></i>판정 기준</button><button type="button" class="btn s btn-line" onclick="reload()"><i class="ri-refresh-line"></i>새로고침</button></div>
     </div>
     <div class="mon-kpi c4 lg" id="rsrcSummary">
-      <div><dl><dt>대상 서버</dt><dd>12<small>대</small></dd><dd class="s">WEB·WAS·DB·GIS·NDMS연계·GW</dd></dl></div>
+      <div><dl><dt>대상 서버</dt><dd>12<small>대</small></dd></dl></div>
       <div class="sc"><dl><dt>정상</dt><dd>10<small>대</small></dd><dd class="s">사용률 50% 미만</dd></dl></div>
       <div class="wn"><dl><dt>주의</dt><dd>1<small>대</small></dd><dd class="s">DB#1</dd></dl></div>
       <div class="dg"><dl><dt>위험</dt><dd>1<small>대</small></dd><dd class="s">WAS#2</dd></dl></div>
@@ -62,14 +62,14 @@
     </div>
   </div>
   <div class="rs-r">
-    <div class="sub-head mt0"><h3>프로세스</h3><span class="cnt">전체<b>12</b>건 / 정상 <b class="c-sc">10</b>건 / 지연 <b class="c-wn">1</b>건 / 중지 <b>1</b>건</span></div>
+    <div class="sub-head mt0"><h3>프로세스</h3><span class="cnt">전체<b>12</b>건 / 정상 <b class="c-sc">11</b>건 / 중지 <b class="c-dg">1</b>건</span></div>
     <div class="grid-wrap rs-prcs">
       <table class="grid fix-head"><caption class="blind">프로세스 목록</caption>
         <colgroup><col class="u-w58px"><col><col class="u-w78px"><col class="u-w158px"></colgroup>
         <thead><tr><th class="sort">상태</th><th class="sort">프로세스구분</th><th class="sort">서버</th><th class="sort desc">감시일시</th></tr></thead>
         <tbody id="prcsTableBody">
           <tr class="ng"><td><span class="badge dg">중지</span></td><td class="t-l" title="LOG_ARCH">로그 아카이브</td><td>WEB#1</td><td>2026-11-16 14:45:10</td></tr>
-          <tr class="notice"><td><span class="badge wn">지연</span></td><td class="t-l" title="TRM_POLL">단말기 상태 수집</td><td>WAS#2</td><td>2026-11-16 14:59:42</td></tr>
+          <tr class=""><td><span class="badge sc">정상</span></td><td class="t-l" title="TRM_POLL">단말기 상태 수집</td><td>WAS#2</td><td>2026-11-16 15:04:52</td></tr>
           <tr class=""><td><span class="badge sc">정상</span></td><td class="t-l" title="NDMS_RCV">NDMS 통보문 수신</td><td>GW#1</td><td>2026-11-16 15:05:00</td></tr>
           <tr class=""><td><span class="badge sc">정상</span></td><td class="t-l" title="WTHR_PARSE">기상특보 수신·파싱</td><td>GW#1</td><td>2026-11-16 15:05:00</td></tr>
           <tr class=""><td><span class="badge sc">정상</span></td><td class="t-l" title="CAP_CONV">CAP 전문 변환</td><td>GW#1</td><td>2026-11-16 15:04:58</td></tr>
@@ -86,10 +86,10 @@
     <div class="sub-head"><h3>이중화 서비스 상태</h3><span class="cnt">전체<b>6</b>건</span><div class="btns ml-auto"><button type="button" class="btn s btn-line" data-tip="서버(WEB·WAS·DB·NDMS연계·GIS·GW)별 이중화 서버 #1·#2 기준 / 프로세스: 이중화 처리를 수행한 프로세스 / 최근 처리내용: 이중화처리이력의 가장 최근 건(마우스를 올리면 서버(VM)·전체 처리내용) / 상태점검·재기동·전환은 자동 수행"><i class="ri-question-line"></i>표시 기준</button></div></div>
     <div class="grid-wrap">
       <table class="grid" id="haTable"><caption class="blind">이중화 서비스 상태</caption>
-        <colgroup><col class="u-w79px"><col class="u-w84px"><col><col class="u-w56px"><col class="u-w136px"></colgroup>
+        <colgroup><col class="u-w94px"><col class="u-w86px"><col><col class="u-w52px"><col class="u-w136px"></colgroup>
         <thead><tr><th>서버</th><th>프로세스</th><th>최근 처리내용</th><th>결과</th><th>처리일시</th></tr></thead>
-        <!-- 서버 단위(WEB·WAS·DB·NDMS연계·GIS·GW) · 프로세스(proc_nm) — 2026-12-03 상태 열 삭제 + DB 이중화처리이력(tb_ha_swtc_hist: srvr_cd·proc_nm·prcs_cn·prcs_rslt_cd S/F/W·prcs_dt)의 서비스별 최근 건. 처리내용 title = [서버(VM)·프로세스명] 전체 처리내용 -->
-        <tbody><tr><td>WEB</td><td>keepalived</td><td class="t-l" title="[WEB#1(VM00035841) · keepalived] [전환시험] httpd 재기동, VIP 원복 (FAULT → MASTER)">VIP 원복</td><td><span class="badge sc" title="처리결과코드 S">성공</span></td><td title="2026-11-16 14:10:12">2026-11-16 14:10</td></tr><tr><td>WAS</td><td>jeus</td><td class="t-l" title="[WAS#1(VM00035843) · jeus] [전환시험] WAS1 재기동, 클러스터 재가입">WAS1 재가입</td><td><span class="badge sc" title="처리결과코드 S">성공</span></td><td title="2026-11-16 14:38:15">2026-11-16 14:38</td></tr><tr><td>DB</td><td>repmgrd</td><td class="t-l" title="[DB#2(VM00035846) · repmgrd] [전환시험] Primary 장애 감지 (재접속 6회 실패)">Primary 장애 감지</td><td><span class="badge wn" title="처리결과코드 W">경고</span></td><td title="2026-11-16 15:01:02">2026-11-16 15:01</td></tr><tr><td>NDMS연계</td><td>esb-agent</td><td class="t-l" title="[NDMS연계#2(VM00035850) · esb-agent] 방화벽 포트 개방 후 Heartbeat 재수신 확인">Heartbeat 재수신</td><td><span class="badge sc" title="처리결과코드 S">성공</span></td><td title="2026-11-04 16:35:44">2026-11-04 16:35</td></tr><tr><td>GIS</td><td>rsync</td><td class="t-l" title="[GIS#1(VM00035851) · rsync] GIS 데이터 디렉터리 동기화 (GIS1 → GIS2)">GIS 동기화</td><td><span class="badge sc" title="처리결과코드 S">성공</span></td><td title="2026-11-05 11:30:00">2026-11-05 11:30</td></tr><tr><td>GW</td><td>gw-relay</td><td class="t-l" title="[GW#2(VM00035852) · gw-relay] 외부망 게이트웨이 송수신 프로세스 기동, 내부망 GW 연결 확인">외부망 GW 기동</td><td><span class="badge sc" title="처리결과코드 S">성공</span></td><td title="2026-11-06 09:16:05">2026-11-06 09:16</td></tr></tbody>
+        <!-- 서버 단위(WEB·WAS·DB·NDMS연계·GIS·GW) · 프로세스(proc_nm) — 2026-12-03 상태 열 삭제 + DB 이중화처리이력(tb_ha_swtc_hist: srvr_cd·proc_nm·prcs_cn·prcs_rslt_cd S/F·prcs_dt)의 서비스별 최근 건. 처리내용 title = [서버(VM)·프로세스명] 전체 처리내용 -->
+        <tbody><tr><td>WEB</td><td>keepalived</td><td class="t-l" title="[WEB#1(VM00035841) · keepalived] [전환시험] httpd 재기동, VIP 원복 (FAULT → MASTER)">VIP 원복</td><td><span class="badge sc" title="처리결과코드 S">성공</span></td><td title="2026-11-16 14:10:12">2026-11-16 14:10</td></tr><tr><td>WAS</td><td>jeus</td><td class="t-l" title="[WAS#1(VM00035843) · jeus] [전환시험] WAS1 재기동, 클러스터 재가입">WAS1 재가입</td><td><span class="badge sc" title="처리결과코드 S">성공</span></td><td title="2026-11-16 14:38:15">2026-11-16 14:38</td></tr><tr><td>DB</td><td>repmgrd</td><td class="t-l" title="[DB#2(VM00035846) · repmgrd] [전환시험] Primary 장애 감지 (재접속 6회 실패)">Primary 장애 감지</td><td><span class="badge dg" title="처리결과코드 F">실패</span></td><td title="2026-11-16 15:01:02">2026-11-16 15:01</td></tr><tr><td>NDMS연계</td><td>esb-agent</td><td class="t-l" title="[NDMS연계#2(VM00035850) · esb-agent] 방화벽 포트 개방 후 Heartbeat 재수신 확인">Heartbeat 재수신</td><td><span class="badge sc" title="처리결과코드 S">성공</span></td><td title="2026-11-04 16:35:44">2026-11-04 16:35</td></tr><tr><td>GIS</td><td>rsync</td><td class="t-l" title="[GIS#1(VM00035851) · rsync] GIS 데이터 디렉터리 동기화 (GIS1 → GIS2)">GIS 동기화</td><td><span class="badge sc" title="처리결과코드 S">성공</span></td><td title="2026-11-05 11:30:00">2026-11-05 11:30</td></tr><tr><td>GW</td><td>gw-relay</td><td class="t-l" title="[GW#2(VM00035852) · gw-relay] 외부망 게이트웨이 송수신 프로세스 기동, 내부망 GW 연결 확인">외부망 GW 기동</td><td><span class="badge sc" title="처리결과코드 S">성공</span></td><td title="2026-11-06 09:16:05">2026-11-06 09:16</td></tr></tbody>
       </table>
     </div>
   </div>

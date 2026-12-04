@@ -178,9 +178,9 @@ function rowHtml(o) {
     '</span></td>' +
     '<td><span class="op-btns flex u-jc-center"><button type="button" class="btn s btn-line" name="btnDestEdit" onclick="openDest(\'edit\',\'' +
     q +
-    '\')"><i class="ri-edit-line"></i>수정</button></span><button type="button" class="btn s btn-line usr-btn" onclick="openDest(\'view\',\'' +
+    '\')">수정</button></span><button type="button" class="btn s btn-line usr-btn" onclick="openDest(\'view\',\'' +
     q +
-    '\')" hidden><i class="ri-file-list-3-line"></i>상세보기</button></td></tr>'
+    '\')" hidden>상세보기</button></td></tr>'
   );
 }
 /* 통합 발급 열: 통합 n ▾(시도 — 클릭 시 통합 시군구 툴팁) / 시도 통합(통합 발급된 시군구) / - */

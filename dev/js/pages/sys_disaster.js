@@ -117,11 +117,11 @@ function drawDsstr() {
               svTd(r[4]) +
               '<td>' +
               tgl(r[2], 'updateUseYn(this,D[cm][' + i + "],'상세코드',2)") +
-              '</td><td><button type="button" class="btn s ico btn-line" name="btnEdit" title="수정" onclick="openModal(' +
+              '</td><td><button type="button" class="btn s btn-line" name="btnEdit" onclick="openModal(' +
               i +
-              ')"><i class="ri-edit-line"></i></button> <button type="button" class="btn s ico btn-line" name="btnDelete" title="삭제" onclick="deleteDisaster(' +
+              ')">수정</button> <button type="button" class="btn s btn-line" name="btnDelete" onclick="deleteDisaster(' +
               i +
-              ')"><i class="ri-delete-bin-line"></i></button></td></tr>'
+              ')">삭제</button></td></tr>'
             );
           })
           .join('')
