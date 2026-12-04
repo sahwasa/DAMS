@@ -43,9 +43,59 @@
         }
       });
     dualAx(opt);
+    var zm = opt.zoom;
+    delete opt.zoom;
+    if (zm) el._iv = zoomOpt(opt);
     c.setOption(opt, true);
+    if (zm) zoomEv(c, el);
+    else {
+      c.off('datazoom');
+      el.ondblclick = null;
+      el.classList.remove('ec-zoom');
+    }
     return c;
   };
+  /* 추이 차트 확대·축소(2026-12-04): EC(el,{zoom:true,...}) — 마우스 휠 = 기간 확대·축소, 드래그 = 좌우 이동, 더블클릭 = 전체 기간.
+   터치 화면(모바일)은 페이지 스크롤을 막지 않게 끔. 확대 중엔 가로축 라벨 간격 자동(겹치면 건너뜀), 전체로 돌아오면 원래 간격 */
+  var TOUCH = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+  function zoomOpt(opt) {
+    if (TOUCH) return;
+    opt.dataZoom = [
+      {
+        type: 'inside',
+        xAxisIndex: 0,
+        filterMode: 'none',
+        zoomOnMouseWheel: true,
+        moveOnMouseMove: true,
+        moveOnMouseWheel: false,
+        minValueSpan: 3
+      }
+    ];
+    var x = [].concat(opt.xAxis || [])[0];
+    return x && x.axisLabel ? [x.axisLabel.interval, !!x.axisLabel.hideOverlap] : [null, false];
+  }
+  function zoomEv(c, el) {
+    if (TOUCH) return;
+    el.classList.add('ec-zoom');
+    c.off('datazoom');
+    c.on('datazoom', function () {
+      var z = c.getOption().dataZoom[0],
+        full = z.start <= 0 && z.end >= 100,
+        iv = el._iv || [null, false];
+      c.setOption({
+        xAxis: [
+          {
+            axisLabel: full
+              ? { interval: iv[0] == null ? 'auto' : iv[0], hideOverlap: iv[1] }
+              : { interval: 'auto', hideOverlap: true }
+          }
+        ]
+      });
+    });
+    el.ondblclick = function () {
+      c.dispatchAction({ type: 'dataZoom', start: 0, end: 100 });
+    };
+  }
   /* 좌우 2축 차트(2026-11-19): ① 두 축 눈금 칸 수를 같게(가로 보조선·양쪽 끝 눈금이 한 줄로) — min·max·interval이 모두 정해진 축의 칸 수를 따르고(없으면 5칸),
    나머지 축은 데이터(누적 막대는 합계) 범위로 1·2·2.5·3·4·5 단위 눈금을 맞춤 ② 축 이름을 눈금 글자 바깥 끝에 맞춤(왼쪽 축은 왼쪽 끝, 오른쪽 축은 오른쪽 끝) */
   var CV;

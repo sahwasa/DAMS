@@ -1729,12 +1729,29 @@
       return x.querySelector('input') ? '' : x.textContent.trim();
     });
     var lab = function () {
-      $$('tbody tr', t).forEach(function (r) {
+      $$('tbody tr,tfoot tr', t).forEach(function (r) {
         var cs = $$(':scope>td', r);
         if (cs.length === 1) return;
         cs.forEach(function (c, i) {
           c.dataset.th = th[i] || '';
           c.classList.toggle('mc-no', NO.test(th[i] || ''));
+          var ns = [].slice.call(c.childNodes);
+          if (
+            matchMedia('(max-width:767px)').matches &&
+            ns.some(function (x) {
+              return x.nodeType === 3 && x.textContent.trim();
+            }) &&
+            ns.some(function (x) {
+              return x.nodeType === 1;
+            })
+          ) {
+            var w = document.createElement('span');
+            w.className = 'mc-v';
+            ns.forEach(function (x) {
+              w.appendChild(x);
+            });
+            c.appendChild(w);
+          }
         });
       });
     };

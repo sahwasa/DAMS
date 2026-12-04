@@ -5189,6 +5189,64 @@ body.win-body {
   html:not(.pc-pop) .grid.mcard tbody tr:hover td {
     background: none;
   }
+  /* 모바일 카드형: 화면별 데스크톱 말줄임 규칙(#id td:nth-child{max-width:0;nowrap} 등)이 카드 칸을 0폭으로 줄이지 않게 — 우선(2026-12-04, 단말기현황 단말기명·설치지역 라벨·값 잘림) */
+  html:not(.pc-pop) .grid.mcard tbody td,
+  html:not(.pc-pop) .grid.mcard tfoot td {
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+  html:not(.pc-pop) .grid.mcard td .mc-v {
+    flex: 1;
+    min-width: 0;
+  }
+  /* 모바일 카드형: 화면별 고정 행(sticky, 예: 연계기관현황 시도 행 tr.sd-st td{position:sticky;top:34px}) 해제 — 카드에선 칸마다 같은 자리에 붙어 겹침(2026-12-04) */
+  html:not(.pc-pop) .grid.mcard tbody td,
+  html:not(.pc-pop) .grid.mcard tfoot td {
+    position: relative !important;
+    top: auto !important;
+  }
+  /* 모바일 카드형: 합계 줄(tfoot)도 카드 하나로 — 라벨(data-th)·합계 배경(2026-12-04, 연계현황 모니터링 연계기관 현황 합계가 45px 세로로 깨지던 것) */
+  html:not(.pc-pop) .grid.mcard tfoot,
+  html:not(.pc-pop) .grid.mcard tfoot tr {
+    display: block;
+    width: 100% !important;
+  }
+  html:not(.pc-pop) .grid.mcard tfoot tr {
+    padding: 10px 4px;
+    background: #e4e8f0;
+  }
+  html:not(.pc-pop) .grid.mcard tfoot td {
+    display: flex;
+    gap: 10px;
+    width: 100% !important;
+    height: auto;
+    padding: 3px 8px;
+    border: 0;
+    background: none !important;
+    text-align: left !important;
+    white-space: normal;
+    overflow: visible;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  html:not(.pc-pop) .grid.mcard tfoot td::before {
+    content: attr(data-th);
+    flex: 0 0 84px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #707070;
+  }
+  html:not(.pc-pop) .grid.mcard tfoot td:first-child {
+    font-size: 15px;
+  }
+  html:not(.pc-pop) .grid.mcard tfoot td:first-child::before {
+    display: none;
+  }
+  html:not(.pc-pop) .grid.mcard tfoot td:empty {
+    display: none;
+  }
   /* 상세·입력표: 라벨 위·필드 아래(컨셉서 입력화면 시안A) */
   html:not(.pc-pop) .tbl:not(:has(thead)), html:not(.pc-pop) .tbl:not(:has(thead)) > tbody, html:not(.pc-pop) .tbl:not(:has(thead)) > tbody > tr, html:not(.pc-pop) .tbl:not(:has(thead)) > tbody > tr > th, html:not(.pc-pop) .tbl:not(:has(thead)) > tbody > tr > td {
     display: block;
@@ -5870,6 +5928,14 @@ body.win-body {
     display: none;
   }
 }
+/* 추이 차트 확대·축소(stchart.js EC zoom) — 드래그 이동 커서 */
+.ec-zoom {
+  cursor: grab;
+}
+.ec-zoom:active {
+  cursor: grabbing;
+}
+
 .pop-dlg[data-pop=com_msg] .pop-body {
   min-height: 380px;
 }

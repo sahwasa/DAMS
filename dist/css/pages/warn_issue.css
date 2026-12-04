@@ -67,16 +67,19 @@
   color: #fff;
 }
 
+/* 모바일: 탭 줄 밑선은 .tab-info 위쪽 선으로 — .tab-info가 다음 줄로 내려가 .tab 밑선이 그 아래로 가던 것(2026-12-04) */
 @media (max-width: 767px) {
   html:not(.pc-pop) #tab-issue {
     flex-wrap: wrap;
+    border-bottom: 0;
   }
   html:not(.pc-pop) #tab-issue .tab-info {
     flex: 1 1 100%;
     order: 3;
-    margin: 8px 0 0;
-    padding: 0 0 8px;
+    margin: 0;
+    padding: 8px 0;
     border: 0;
+    border-top: 1px solid #3e55e1;
     background: none;
     font-size: 13px;
   }

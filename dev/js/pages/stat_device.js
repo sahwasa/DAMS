@@ -968,6 +968,7 @@ function drawDmTrend() {
   var IN = T0.IN,
     RR = T0.RR;
   EC(el, {
+    zoom: true,
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
@@ -1162,6 +1163,7 @@ function drawStatus() {
   if (ch) ch.clear();
   if (DSM === 's')
     return EC(el, {
+      zoom: true,
       tooltip: {
         trigger: 'axis',
         axisPointer: { type: 'shadow' },
@@ -1212,6 +1214,7 @@ function drawStatus() {
     });
   if (DSM === 'l')
     return EC(el, {
+      zoom: true,
       tooltip: {
         trigger: 'axis',
         formatter: function (ps) {
@@ -1261,6 +1264,7 @@ function drawStatus() {
       ]
     });
   EC(el, {
+    zoom: true,
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },

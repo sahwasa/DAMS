@@ -244,3 +244,10 @@
     }
   }
 }
+/* 추이 차트 확대·축소(stchart.js EC zoom) — 드래그 이동 커서 */
+.ec-zoom {
+  cursor: grab;
+  &:active {
+    cursor: grabbing;
+  }
+}

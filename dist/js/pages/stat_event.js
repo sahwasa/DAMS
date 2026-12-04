@@ -655,6 +655,7 @@ function drawMdTrend() {
     return Math.min(100, Math.round(r * 10) / 10);
   };
   EC(el, {
+    zoom: true,
     tooltip: {
       trigger: 'axis',
       valueFormatter: function (v) {
@@ -762,6 +763,7 @@ function drawEvTrend() {
         .concat([4])
     );
   EC(el, {
+    zoom: true,
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },

@@ -65,17 +65,20 @@
     }
   }
 }
+/* 모바일: 탭 줄 밑선은 .tab-info 위쪽 선으로 — .tab-info가 다음 줄로 내려가 .tab 밑선이 그 아래로 가던 것(2026-12-04) */
 @include mobile {
   html {
     &:not(.pc-pop) {
       #tab-issue {
         flex-wrap: wrap;
+        border-bottom: 0;
         .tab-info {
           flex: 1 1 100%;
           order: 3;
-          margin: $sp-8 0 0;
-          padding: 0 0 $sp-8;
+          margin: 0;
+          padding: $sp-8 0;
           border: 0;
+          border-top: 1px solid $pri;
           background: none;
           font-size: $fs-xs;
           .c-dis {
