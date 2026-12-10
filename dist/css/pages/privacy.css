@@ -222,3 +222,61 @@ body {
   font-size: 13px;
   color: #505050;
 }
+
+/* 주요 개인정보 처리 표시(라벨링) — 행정안전부 처리방침 라벨 6종, 요약 문구는 늘 표시(마우스 오버 의존 안 함) */
+.pp-lbl {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 20px;
+}
+.pp-lbl a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+  border: 1px solid #d8d8d8;
+  border-radius: 4px;
+  text-align: center;
+  color: #303030;
+}
+.pp-lbl a:hover {
+  border-color: #3e55e1;
+  background: #f3f5fe;
+}
+.pp-lbl i {
+  font-size: 28px;
+  line-height: 1;
+  color: #3e55e1;
+}
+.pp-lbl b {
+  font-size: 14px;
+  font-weight: 700;
+  color: #101010;
+}
+.pp-lbl span {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #505050;
+  word-break: keep-all;
+}
+
+.pp .lnk {
+  color: #3e55e1;
+  text-decoration: underline;
+}
+.pp section p + p {
+  margin-top: 4px;
+}
+
+@media (max-width: 1023px) {
+  .pp-lbl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .pp-lbl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
