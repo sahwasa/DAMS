@@ -186,6 +186,7 @@ function openModal(i) {
     o.nm = r[1];
     o.use = r[2];
     o.sv = r[4];
+    if (r[5]) for (var k in r[5]) o[k] = r[5][k];
   }
   openPop('pop/sys_disaster_form.html?' + q(o), 540);
 }
@@ -213,7 +214,8 @@ window.onPopOk = function (k, d) {
     a[j][1] = d.nm;
     a[j][2] = d.use;
     a[j][4] = d.sv;
-  } else a.push([d.cd, d.nm, d.use, 0, d.sv]);
+    a[j][5] = d.ex;
+  } else a.push([d.cd, d.nm, d.use, 0, d.sv, d.ex]);
   drawDsstr();
   msg('[' + d.cd + ' ' + d.nm + '] 상세 재난코드가 ' + (j > -1 ? '수정' : '등록') + '되었습니다.');
 };

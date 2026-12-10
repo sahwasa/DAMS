@@ -10,6 +10,8 @@
       <tbody>
         <tr><th>연계기관</th><td class="ro" id="edNm">-</td></tr>
         <tr><th>기관코드</th><td class="ro" id="edCd">-</td></tr>
+        <!-- 망 구분(2026-12-08 사용자 요청): 연계기관 플랫폼이 접속하는 망 — 인터넷망 / 행정망(기본). 데이터송수신이력 '망' 열과 같은 값, 목록에서 net으로 받음 -->
+        <tr><th><span class="req">망</span></th><td role="radiogroup" aria-label="망"><label class="rdo"><input type="radio" name="ed_net" value="인터넷망"><span>인터넷망</span></label><label class="rdo"><input type="radio" name="ed_net" value="행정망" checked><span>행정망</span></label></td></tr>
         <tr><th><label for="ed_ip" class="req">IP</label></th><td><input class="inp" id="ed_ip" name="ed_ip" maxlength="45" placeholder="예: 10.120.40.12" required data-label="IP"></td></tr>
         <tr><th>ID</th><td class="ro" id="edId" title="연계기관현황에 등록된 통보발령주체(sender)">-</td></tr>
         <tr><th><label for="ed_pw">Password</label></th><td><div class="flex"><span class="inp-ico u-flex1 u-minw0"><input class="inp" type="password" id="ed_pw" name="ed_pw" maxlength="256" value="Dams#2026cA" autocomplete="off" readonly title="Password(직접 수정 불가)"><button type="button" title="비밀번호 보기" onclick="pwEye(this)"><i class="ri-eye-line"></i></button></span><button type="button" class="btn btn-line" id="btnPwReset" onclick="resetPw()"><i class="ri-refresh-line"></i>비밀번호 초기화</button></div><p class="f-msg" id="pwMsg">비밀번호는 [비밀번호 초기화]로만 변경할 수 있습니다.</p></td></tr>

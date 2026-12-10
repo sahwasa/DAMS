@@ -16,7 +16,8 @@
         <div class="page-head">
           <div>
             <h2 class="tit">재난코드관리<button type="button" class="star" title="즐겨찾기" data-star><i class="ri-star-line"></i></button></h2>
-            @@include('../inc/breadcrumb.html',{"d1": "시스템관리", "d1h": "sys_user.html", "d2": "재난코드관리", "d2h": "sys_disaster.html"})
+            <ul class="bread"><li><a href="gis.html" title="홈"><i class="ri-home-4-line home"></i></a></li><li><a href="sys_user.html">시스템관리</a></li><li><a href="sys_disaster.html">재난코드관리</a></li>
+            @@include('../inc/breadcrumb.html',{"d1": "시스템관리", "d1h": "sys_user.html", "d2": "법정동 코드관리", "d2h": "sys_stdg.html"})
           </div>
         </div>
 
@@ -66,6 +67,7 @@
 @@include('../inc/pop/sys_disaster_form.html')
 @@include('../inc/script.html')
 @@include('../inc/script-common.html')
+<script src="js/hazard.js"></script>
 <script src="js/pop/sys_disaster_form.js"></script>
 <script src="js/pages/sys_disaster.data.js"></script>
 <script src="js/pages/sys_disaster.js"></script>

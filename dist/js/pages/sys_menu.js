@@ -30,6 +30,7 @@ var MENUS = [];
     'UI-DA01-034': '/sys/menu.do',
     'UI-DA01-036': '/sys/code.do',
     'UI-DA01-039': '/sys/disaster.do',
+    'UI-DA01-061': '/sys/stdg.do',
     'UI-DA01-041': '/sys/auth.do',
     'UI-DA01-042': '/sys/resource.do',
     'UI-DA01-043': '/log/sms.do',

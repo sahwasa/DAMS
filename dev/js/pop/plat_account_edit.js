@@ -10,6 +10,7 @@ DAMS_POP['plat_account_edit'] = function (location, dlg) {
   $('edCd').textContent = CD;
   $('ed_ip').value = Q.get('ip') || '10.146.73.10';
   $('edId').textContent = senderOf($('edNm').textContent) || '-';
+  if (Q.get('net') === '인터넷망') document.querySelector('[name=ed_net][value=인터넷망]').checked = true;
   if (Q.get('use') === 'N') {
     $('ed_use').checked = false;
     $('ed_use').nextElementSibling.textContent = '미사용';
@@ -35,6 +36,7 @@ DAMS_POP['plat_account_edit'] = function (location, dlg) {
       popOk('acntEdit', {
         cd: CD,
         nm: $('edNm').textContent,
+        net: document.querySelector('[name=ed_net]:checked').value,
         ip: $('ed_ip').value.trim(),
         id: $('edId').textContent,
         use: $('ed_use').checked ? 'Y' : 'N'

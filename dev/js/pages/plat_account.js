@@ -55,7 +55,19 @@ window.onPopOk = function (k, d) {
       var b = tr.querySelector('[name=btnAcntEdit]');
       b.setAttribute(
         'onclick',
-        "editAcnt('cd=" + d.cd + '&nm=' + d.nm + '&ip=' + d.ip + '&id=' + d.id + '&use=' + d.use + "')"
+        "editAcnt('cd=" +
+          d.cd +
+          '&nm=' +
+          d.nm +
+          '&net=' +
+          d.net +
+          '&ip=' +
+          d.ip +
+          '&id=' +
+          d.id +
+          '&use=' +
+          d.use +
+          "')"
       );
       tr.parentNode.querySelectorAll('tr').forEach(function (x) {
         x.classList.toggle('on', x === tr);
@@ -74,7 +86,7 @@ window.onPopOk = function (k, d) {
   tr.cells[5].innerHTML = '<span class="badge sc">Y</span>';
   tr.querySelector('[name=btnAcntEdit]').setAttribute(
     'onclick',
-    "editAcnt('cd=" + d.cd + '&nm=' + d.nm + '&ip=' + d.ip + "&op=Y&use=Y')"
+    "editAcnt('cd=" + d.cd + '&nm=' + d.nm + '&net=' + d.net + '&ip=' + d.ip + "&op=Y&use=Y')"
   );
   tb.querySelectorAll('tr').forEach(function (x) {
     x.classList.remove('on');

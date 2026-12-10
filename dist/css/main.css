@@ -845,6 +845,10 @@ img {
   gap: 4px !important;
 }
 
+.u-gap8px {
+  gap: 8px !important;
+}
+
 .u-gap12px {
   gap: 12px !important;
 }
@@ -3821,7 +3825,7 @@ body.win-body {
   flex: 0 0 26px;
   width: 26px;
   height: 24px;
-  color: #22c55e;
+  color: #3b82f6;
   vertical-align: middle;
 }
 .hz-ico::before, .hz-ico::after {
@@ -3850,14 +3854,14 @@ body.win-body {
   height: 100%;
   max-width: none;
 }
-.hz-ico.lv-d {
+.hz-ico.lv-0, .hz-ico.lv-1 {
+  color: #3b82f6;
+}
+.hz-ico.lv-2 {
+  color: #eab308;
+}
+.hz-ico.lv-3, .hz-ico.lv-4 {
   color: #ef4444;
-}
-.hz-ico.lv-a {
-  color: #f5930b;
-}
-.hz-ico.lv-i {
-  color: #22c55e;
 }
 .hz-ico.s {
   flex-basis: 20px;

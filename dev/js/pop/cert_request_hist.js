@@ -48,7 +48,6 @@ DAMS_POP['cert_request_hist'] = function (location, dlg) {
         ]
       ];
   document.getElementById('hFirst').textContent = H[H.length - 1][1].slice(0, 10);
-  document.getElementById('hVer').textContent = H[0][0];
   document.getElementById('hPeriod').textContent = p1 + ' ~ ' + p2 + ' (14일' + (re ? ', 재점검' : '') + ')';
   document.getElementById('hCnt').textContent = H.length;
   document.getElementById('hOrg').textContent = org + (org.indexOf(' ') < 0 ? ' (광역)' : '');
@@ -75,8 +74,6 @@ DAMS_POP['cert_request_hist'] = function (location, dlg) {
     return (
       '<tr><td>' +
       (H.length - i) +
-      '</td><td>' +
-      r[0] +
       '</td><td>' +
       r[1] +
       '</td><td><span class="badge' +

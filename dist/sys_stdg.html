@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>법정동 코드관리 | 재난 예경보 통합관리시스템</title>
+<link rel="icon" href="images/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="font/pretendard-gov/pretendardvariable-gov.css">
+<link rel="stylesheet" href="font/remixicon/remixicon.css">
+<link rel="stylesheet" href="css/main.css">
+
+</head>
+
+
+<body>
+<div class="skip"><a href="#content">본문 바로가기</a><a href="#gnbMenu">주메뉴 바로가기</a><a href="#lnbMenu">서브메뉴 바로가기</a></div>
+<div class="wrap">
+  <!-- GNB -->
+  <!-- GNB: 현재 1Depth .on은 common.js markOn()이 파일명으로 표시 -->
+  <header class="gnb">
+    <h1 class="logo"><a href="gis.html" class="flex" title="메인(GIS상황판)으로 이동"><img src="images/gov_logo_w.png" alt="정부 상징" class="gov-logo">재난 예경보 통합관리시스템</a></h1>
+    <ul class="menu" id="gnbMenu" tabindex="-1">
+      <li><a href="gis.html">GIS상황판</a></li>
+      <li><a href="warn_monitor.html">재난 예경보 현황</a></li>
+      <li><a href="plat_org.html">통합플랫폼관리</a></li>
+      <li><a href="stat_event.html">통계</a></li>
+      <li><a href="guide_manual.html">이용안내</a></li>
+      <li><a href="sys_user.html">시스템관리</a></li>
+      <li><a href="log_sms.html">시스템 이력</a></li>
+    </ul>
+    <div class="util">
+      <div class="sess" title="세션 남은시간"><b>59:10</b><button type="button" data-sess>시간연장</button></div>
+      <a href="#pop-com_myinfo" class="user" onclick="openPop('com_myinfo',540);return false;">홍길동 님<em>(재난정보통신과)</em><i class="ri-user-3-line"></i></a>
+      <a href="index.html" class="ico" title="전체메뉴" data-layer="all"><i class="ri-menu-line"></i></a>
+      <a href="log_dsblty.html" class="ico" title="알림" data-layer="noti"><i class="ri-notification-3-line"></i><span class="badge"></span></a>
+      <a href="login.html" class="ico" title="로그아웃" data-logout><i class="ri-logout-box-r-line"></i></a>
+      <div class="fsz" title="글자크기"><span>글자크기</span><button type="button" data-fsz="down" title="작게">−</button><span class="fsz-v">100%</span><button type="button" data-fsz="up" title="크게">+</button></div>
+    </div>
+  </header>
+
+
+  <div class="body">
+    <!-- LNB -->
+    <!-- LNB 시스템관리: 현재 메뉴 .on은 common.js markOn()이 표시 -->
+    <nav class="lnb">
+      <div class="lnb-tab"><button type="button" class="on" data-lnb="menu">메뉴</button><button type="button" data-lnb="fav">즐겨찾기</button><button type="button" data-lnb="recent">최근접속</button></div>
+      <div class="lnb-tit">시스템관리</div>
+      <div class="lnb-menu" id="lnbMenu" tabindex="-1">
+        <ul class="d2">
+          <li><a href="sys_user.html">사용자관리</a></li>
+          <li><a href="sys_menu.html">메뉴관리</a></li>
+          <li><a href="sys_code.html">공통코드관리</a></li>
+          <li><a href="sys_disaster.html">재난코드관리</a></li>
+          <li><a href="sys_stdg.html">법정동 코드관리</a></li>
+          <li><a href="sys_auth.html">사용자 권한관리</a></li>
+          <li><a href="sys_resource.html">시스템 자원 모니터링</a></li>
+        </ul>
+      </div>
+      <button type="button" class="lnb-fold" data-fold title="메뉴 접기/펼치기"><i class="ri-arrow-left-s-line"></i></button>
+    </nav>
+
+
+    <!-- MAIN -->
+    <div class="main">
+      <main class="work" id="content" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <h2 class="tit">법정동 코드관리<button type="button" class="star" title="즐겨찾기" data-star><i class="ri-star-line"></i></button></h2>
+            <ul class="bread"><li><a href="gis.html" title="홈"><i class="ri-home-4-line home"></i></a></li><li><a href="sys_user.html">시스템관리</a></li><li><a href="sys_stdg.html">법정동 코드관리</a></li></ul>
+          </div>
+        </div>
+
+        <!-- ===== 업무영역 (화면별 교체) ===== -->
+<form class="sch-box one" id="bjdSearch">
+  <div class="rows">
+    <div class="it"><label for="srchSido">시도</label><select class="sel" id="srchSido" name="srchSido" onchange="fillSgg()"><option value="">전체</option></select></div>
+    <div class="it"><label for="srchSgg">시군구</label><select class="sel" id="srchSgg" name="srchSgg"><option value="">전체</option></select></div>
+    <div class="it"><label for="srchLvl">법정동레벨</label><select class="sel" id="srchLvl" name="srchLvl"><option value="">전체</option><option value="1">1 (시도)</option><option value="2">2 (시군구)</option><option value="3">3 (읍면동)</option><option value="4">4 (리)</option></select></div>
+    <div class="it"><label for="srchUse">사용여부</label><select class="sel" id="srchUse" name="srchUse"><option value="">전체</option><option value="Y">사용</option><option value="N">미사용</option></select></div>
+    <div class="it c2"><label for="srchKwd">검색어</label><input class="inp" id="srchKwd" name="srchKwd" maxlength="50" placeholder="법정동코드 또는 법정동명 입력"></div>
+  </div>
+  <div class="ctrl">
+    <button type="reset" class="btn btn-rst"><i class="ri-refresh-line"></i>초기화</button>
+    <button type="submit" class="btn btn-sch"><i class="ri-search-line"></i>검색</button>
+  </div>
+</form>
+
+<!-- 법정동 코드관리(2026-12-10 사용자 요청, 시스템관리 > 재난코드관리 다음). 조회 전용 — 등록·수정은 사용자 요청으로 일단 뺌(등록/수정 팝업 UI-DA01-062 삭제).
+     컬럼 = DB 법정동 테이블(사용자 제시 ERD): 법정동코드(PK) · 상위법정동코드 · 법정동명* · 법정동약어명 · 법정동레벨* · 위도 · 경도 · 공간데이터 내용 · 최초등록일시* · 최초등록자아이디 · 사용여부* (* 필수)
+     2026-12-10 사용자 요청: 최소/최대 위도·경도 열 삭제, 공간데이터 내용 열 추가 — 내용은 유추: 법정동 경계 공간데이터(WKT MULTIPOLYGON, 경도 위도 순, EPSG:4326 가정 — DB는 PostGIS geometry 또는 텍스트로 추정, 확인 필요). 목업은 기준점 둘레 12각형으로 만든 가짜 경계
+     법정동코드 10자리 = 시도 2 + 시군구 3 + 읍면동 3 + 리 2, 법정동레벨 1 시도 / 2 시군구 / 3 읍면동 / 4 리 -->
+<div class="help-box"><i class="ri-information-line"></i><span>법정동코드는 <b>행정표준코드관리시스템 법정동코드</b>(10자리: 시도 2 · 시군구 3 · 읍면동 3 · 리 2) 기준입니다. 법정동레벨은 1 시도 · 2 시군구 · 3 읍면동 · 4 리이며, 위도·경도는 지도 표시 기준점, <b>공간데이터 내용</b>은 법정동 경계(다각형, WKT · EPSG:4326)입니다. 칸에 마우스를 올리면 전체 내용을 볼 수 있습니다.</span></div>
+
+<div class="sub-head">
+  <h3>법정동코드 목록</h3><span class="cnt">전체<b id="bjdCnt">0</b>건</span>
+  <div class="grid-top">
+    <select class="sel" id="pageSize" name="pageSize" title="목록노출건수"><option value="15">15개</option><option value="30">30개</option><option value="50">50개</option><option value="100">100개</option></select>
+    <button type="button" class="btn s btn-line" id="btnApply" onclick="applySize()">적용</button>
+  </div>
+</div>
+<div class="grid-wrap">
+  <table class="grid" id="bjdTable">
+    <caption class="blind">법정동코드 목록</caption>
+    <colgroup><col class="u-w48px"><col class="u-w100px"><col class="u-w110px"><col class="u-w160px"><col class="u-w94px"><col class="u-w86px"><col class="u-w86px"><col class="u-w90px"><col><col class="u-w124px"><col class="u-w120px"><col class="u-w72px"></colgroup>
+    <thead><tr><th>No</th><th>법정동코드</th><th>상위법정동코드</th><th>법정동명</th><th>법정동약어명</th><th>법정동레벨</th><th>위도</th><th>경도</th><th>공간데이터 내용</th><th>최초등록일시</th><th>최초등록자아이디</th><th>사용여부</th></tr></thead>
+    <tbody id="bjdTableBody"></tbody>
+  </table>
+</div>
+<div class="paging" id="pgBtns" data-total="1" data-page="1"></div>
+        <!-- ===== 업무영역 끝 ===== -->
+      </main>
+    </div>
+  </div>
+<footer class="ft">
+  <p class="copy">&copy; Ministry of the Interior and Safety. All rights reserved.</p>
+  <span class="desk">SERVICE DESK : 000-0000-0000</span>
+  <a href="privacy.html" class="pp">개인정보처리방침</a>
+  <button type="button" class="btn s btn-line ft-go" onclick="goBoardSystem()">재해문자전광판 시스템 이동<i class="ri-arrow-right-s-line"></i></button>
+</footer>
+
+</div>
+<!-- 모든 프레임 화면 공통 팝업(GNB 내정보 등) -->
+<!-- com_myinfo (화면정의서 UI-DA01-004) 내정보 (팝업: openPop으로 dialog에 띄움) -->
+<template id="pop-com_myinfo" data-w="540">
+<div class="pop w540" role="dialog" aria-modal="true" aria-labelledby="popTit">
+  <div class="pop-head"><h2 id="popTit">내정보</h2><button type="button" class="close" title="닫기" onclick="closePop()"><i class="ri-close-line"></i></button></div>
+  <div class="pop-body">
+    <table class="tbl">
+      <caption class="blind">내정보</caption>
+      <colgroup><col class="u-w130px"><col></colgroup>
+      <tbody>
+        <tr><th>사용자 ID</th><td>hong.gd</td></tr>
+        <tr><th>사용자명</th><td>홍길동</td></tr>
+        <tr><th>소속기관</th><td>행정안전부</td></tr>
+        <tr><th>부서 / 직급</th><td>재난정보통신과 / 주무관</td></tr>
+        <tr><th>권한</th><td><span class="badge pri">운영자</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pop-foot">
+    <button type="button" class="btn btn-crud" onclick="closePop()">닫기</button>
+  </div>
+</div>
+</template>
+
+<!-- com_msg (화면정의서 UI-DA01-005) 메시지창 샘플 (팝업: openPop으로 dialog에 띄움) -->
+<template id="pop-com_msg" data-w="540">
+<div class="pop w540" role="dialog" aria-modal="true" aria-labelledby="popTit">
+  <div class="pop-head"><h2 id="popTit">메시지창 샘플</h2><button type="button" class="close" title="닫기" onclick="closePop()"><i class="ri-close-line"></i></button></div>
+  <div class="pop-body">
+    <div class="help-box"><i class="ri-information-line"></i><span>공통 메시지창(폭 360) 유형입니다. 버튼을 누르면 해당 메시지창이 열립니다. 질의형은 [취소][확인], 데이터 손실이 있는 확인창은 <b>[취소]</b>가 기본 포커스입니다.</span></div>
+    <div class="grid-wrap">
+      <table class="grid">
+        <caption class="blind">메시지창 유형</caption>
+        <colgroup><col class="u-w90px"><col><col class="u-w110px"></colgroup>
+        <thead><tr><th>구분</th><th>사용 예</th><th>미리보기</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge in">안내</span></td><td class="t-l">처리 결과·일반 안내</td><td><button type="button" class="btn s btn-line" onclick="alertMsg('조회 조건에 해당하는 데이터가 없습니다.',{ico:'in'})">alert 안내</button></td></tr>
+          <tr><td><span class="badge wn">경고</span></td><td class="t-l">필수값 누락·입력 오류</td><td><button type="button" class="btn s btn-line" onclick="alertMsg('발령일 기간은(는) 필수 입력 항목입니다.',{ico:'wn'})">alert 경고</button></td></tr>
+          <tr><td><span class="badge dg">오류</span></td><td class="t-l">시스템 오류(코드·상세)</td><td><button type="button" class="btn s btn-line" onclick="errSample()">alert 오류</button></td></tr>
+          <tr><td><span class="badge sc">완료</span></td><td class="t-l">저장·발급 완료</td><td><button type="button" class="btn s btn-line" onclick="alertMsg('저장이 완료되었습니다.',{ico:'sc'})">alert 완료</button></td></tr>
+          <tr><td><span class="badge pri">질의</span></td><td class="t-l">저장·등록 확인</td><td><button type="button" class="btn s btn-line" onclick="confirmMsg('입력한 내용을 저장하시겠습니까?',function(){alertMsg('저장이 완료되었습니다.',{ico:'sc'})})">confirm</button></td></tr>
+          <tr><td><span class="badge dg">질의(위험)</span></td><td class="t-l">삭제 등 데이터 손실</td><td><button type="button" class="btn s btn-line" onclick="confirmMsg('삭제된 데이터는 복구할 수 없습니다.\n선택한 항목을 삭제하시겠습니까?',function(){alertMsg('삭제가 완료되었습니다.',{ico:'sc'})},{ico:'wn',danger:true})">confirm 위험</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="pop-foot"><button type="button" class="btn btn-crud" onclick="closePop()">닫기</button></div>
+</div>
+</template>
+
+
+<!-- plat_device_detail (화면정의서 UI-DA01-021) 단말기 상세정보 (팝업: openPop으로 dialog에 띄움) -->
+<template id="pop-plat_device_detail" data-w="900">
+<div class="pop w900" role="dialog" aria-modal="true" aria-labelledby="popTit">
+  <div class="pop-head"><h2 id="popTit">단말기 상세정보</h2><button type="button" class="close" title="닫기" onclick="closePop()"><i class="ri-close-line"></i></button></div>
+  <div class="pop-body">
+    <div class="sub-head mt0"><h3 class="h4">기본정보</h3><span class="badge" id="dv_status_b"></span><span class="cnt ml-auto" id="spec_sent">제원정보 수신시각 : 2026-10-30 09:00:05</span></div>
+    <table class="tbl">
+      <caption class="blind">기본정보</caption>
+      <colgroup><col class="u-w130px"><col><col class="u-w130px"><col></colgroup>
+      <tbody>
+        <tr><th>예경보시스템명</th><td id="server_name">청주시 마을방송 시스템</td><th>서버 IP</th><td id="server_ip">10.43.113.21</td></tr>
+        <tr><th>단말기명</th><td id="device_name">청주 흥덕구 1호기</td><th>고유번호</th><td id="device_id">CB-VB-0421</td></tr>
+        <tr><th>매체구분</th><td id="device_type">마을방송</td><th>설치일자</th><td id="device_inst_date">2023-06-15</td></tr>
+        <tr><th>설치주소</th><td id="device_address">충청북도 청주시 흥덕구 산업로 123</td><th>법정동코드</th><td id="device_bjdong">4311310100</td></tr>
+        <tr><th>위도</th><td id="device_lat">36.63570</td><th>경도</th><td id="device_lon">127.43170</td></tr>
+        <tr><th>관리기관</th><td colspan="3" id="sender" title="연동 가이드라인 v1.5.3 sender(통보발령주체) — 기관 구분 키">충청북도 청주시 <span class="c-dis">(kmdip@cheongju.go.kr)</span></td></tr>
+        <tr><th>비고</th><td colspan="3" id="note">-</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sub-head"><h3 class="h4">사양정보</h3></div>
+    <table class="tbl">
+      <caption class="blind">사양정보</caption>
+      <colgroup><col class="u-w130px"><col><col class="u-w130px"><col><col class="u-w130px"><col></colgroup>
+      <tbody>
+        <tr><th>모델명</th><td id="device_model">SP-2000A</td><th>제조사</th><td id="device_company">한국음향</td><th>출력방식</th><td id="device_output">스피커</td></tr>
+        <tr><th>최소 허용거리(m)</th><td id="device_allow_dist_min">0</td><th>최대 허용거리(m)</th><td id="device_allow_dist_max">87</td><th>가청범위(m)</th><td id="device_audible">0 ~ 80</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sub-head"><h3 class="h4">상태정보</h3><span class="cnt">1시간 주기 수신</span></div>
+    <table class="tbl">
+      <caption class="blind">상태정보</caption>
+      <colgroup><col class="u-w130px"><col><col class="u-w130px"><col></colgroup>
+      <tbody>
+        <tr><th>상태</th><td id="device_status"><span class="badge sc">연결</span></td><th>상태정보 수신시각</th><td id="status_sent">2026-10-30 15:00:12</td></tr>
+        <tr><th>끊김 사유</th><td colspan="3" id="status_note">-</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pop-foot">
+    <button type="button" class="btn btn-crud" onclick="closePop()">닫기</button>
+  </div>
+</div>
+</template>
+
+<script src="js/common.js"></script>
+
+<script src="js/pop/com_myinfo.js"></script>
+<script src="js/pop/com_msg.js"></script>
+
+<script src="js/pop/plat_device_detail.js"></script>
+<script src="js/pages/sys_stdg.data.js"></script>
+<script src="js/pages/sys_stdg.js"></script>
+</body>
+</html>

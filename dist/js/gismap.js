@@ -532,7 +532,7 @@
     return (
       '<details class="gm-lgd"' +
       (MOB() ? '' : ' open') +
-      '><summary>범례(재난)</summary><div class="gm-lgd-b"><ul class="hz"><li><i class="hz-ico s lv-d"></i>경보</li><li><i class="hz-ico s lv-a"></i>주의보</li><li><i class="hz-ico s lv-i"></i>정보·해제</li></ul><ul class="hz"><li><i class="gm-cl-i">+2</i>겹친 재난 심볼</li>' +
+      '><summary>범례(재난)</summary><div class="gm-lgd-b"><ul class="hz"><li><i class="hz-ico s lv-3"></i>경계·심각</li><li><i class="hz-ico s lv-2"></i>주의</li><li><i class="hz-ico s lv-1"></i>관심·테스트</li></ul><ul class="hz"><li><i class="gm-cl-i">+2</i>겹친 재난 심볼</li>' +
       (extra || '') +
       '</ul></div></details>'
     );

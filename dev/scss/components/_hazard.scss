@@ -1,16 +1,16 @@
 @use "../abstracts" as *;
 /* ---------- 19. 재난 심볼 (원본 DAMS hazard-icon: 글리프 + 둥근 삼각형 테두리) ---------- */
-// <i class="hz-ico lv-d"><img src="img/hazard/nat_HR.png" alt="호우경보"></i>  lv-d 경보(빨강) / lv-a 주의보(주황) / lv-i 정보·해제(초록)
-$hz-d: #ef4444;
-$hz-a: #f5930b;
-$hz-i: #22c55e;
+// <i class="hz-ico lv-3"><img src="img/hazard/nat_HR.png" alt="호우경보"></i>  lv-우선순위(priority 0~4, 2026-12-10): 0·1 관심·테스트(파랑) / 2 주의(노랑) / 3·4 경계·심각(빨강)
+$hz-red: #ef4444;
+$hz-yellow: #eab308;
+$hz-blue: #3b82f6;
 .hz-ico {
   position: relative;
   display: inline-block;
   flex: 0 0 26px;
   width: 26px;
   height: 24px;
-  color: $hz-i;
+  color: $hz-blue;
   vertical-align: middle;
   &::before,
   &::after {
@@ -37,14 +37,16 @@ $hz-i: #22c55e;
     height: 100%;
     max-width: none;
   }
-  &.lv-d {
-    color: $hz-d;
+  &.lv-0,
+  &.lv-1 {
+    color: $hz-blue;
   }
-  &.lv-a {
-    color: $hz-a;
+  &.lv-2 {
+    color: $hz-yellow;
   }
-  &.lv-i {
-    color: $hz-i;
+  &.lv-3,
+  &.lv-4 {
+    color: $hz-red;
   }
   &.s {
     flex-basis: 20px;

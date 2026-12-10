@@ -74,7 +74,13 @@ DAMS_POP['plat_account_form'] = function (location, dlg) {
       return;
     }
     confirmMsg('[' + o.textContent + '] 기관을 계정관리 대상으로 등록하시겠습니까?', function () {
-      popOk('acnt', { cd: s.value, nm: o.textContent, ip: $('reg_ip').value, id: senderOf(o.textContent) });
+      popOk('acnt', {
+        cd: s.value,
+        nm: o.textContent,
+        net: document.querySelector('[name=reg_net]:checked').value,
+        ip: $('reg_ip').value,
+        id: senderOf(o.textContent)
+      });
     });
   }
   return {
