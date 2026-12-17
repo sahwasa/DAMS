@@ -39,6 +39,24 @@ var CHG = {
   '충남 공주시': [0, 2]
 };
 var ST = { ok: ['정상', 'sc'], dg: ['끊김', 'dg'] };
+/* 시도 통합플랫폼 하위 시군구 단말기(2026-12-17): 시군구에 자체 플랫폼이 없으면 시군구 담당자가 시도 플랫폼으로 발령 → 발령 건수는 시도(본청)로 집계,
+   단말기는 법정동 코드로 시군구 구분 — [시군구, 전체 단말기, 수신 단말기, 연결, 끊김, 전일대비 증감], 합 = 시도 행. 전일대비 신규·제외는 SGC */
+var SGT = {
+  울산광역시: [
+    ['중구', 14, 14, 14, 0, '0'],
+    ['남구', 20, 20, 19, 1, '0'],
+    ['동구', 18, 18, 18, 0, '+1'],
+    ['북구', 16, 16, 15, 1, '0'],
+    ['울주군', 28, 28, 27, 1, '0']
+  ]
+};
+var SGC = { '울산광역시 동구': [1, 0], '울산광역시 울주군': [1, 1] },
+  OPEN = {};
+function sgToggle(e, k) {
+  e.stopPropagation();
+  OPEN[k] = !OPEN[k];
+  drawTerm();
+}
 /* 금일 발령 상세(시도 → 하위 시군구): 시도 통합플랫폼은 본청 + 관할 시군구 발령, 시군구 통합플랫폼은 해당 시군구 발령 — 직제순 */
 var ISS = {
   울산광역시: [
@@ -228,11 +246,64 @@ function drawTerm() {
       dv =
         d[8] === '0' ? '' : ' <span class="rcv-dv ' + (d[8][0] === '+' ? 'c-sc' : 'c-dg') + '">(' + d[8] + ')</span>';
     var tt = c[0] || c[1] ? ' title="전일대비 신규 ' + c[0] + ' · 제외 ' + c[1] + '"' : '';
+    var sg = SGT[d[0]],
+      op = sg && OPEN[d[0]],
+      nm = d[0].replace(/청$/, ''),
+      nmc = sg
+        ? '<button type="button" class="sg-tg" aria-expanded="' +
+          !!op +
+          '" title="시군구별 단말기 ' +
+          (op ? '접기' : '펼치기') +
+          ' (' +
+          sg.length +
+          '곳)" onclick="sgToggle(event,\'' +
+          d[0] +
+          '\')"><i class="ri-arrow-' +
+          (op ? 'down' : 'right') +
+          '-s-line"></i>' +
+          nm +
+          '</button>'
+        : nm,
+      sub = op
+        ? sg
+            .map(function (g) {
+              var c2 = SGC[d[0] + ' ' + g[0]] || [0, 0],
+                dv2 =
+                  g[5] === '0'
+                    ? ''
+                    : ' <span class="rcv-dv ' + (g[5][0] === '+' ? 'c-sc' : 'c-dg') + '">(' + g[5] + ')</span>',
+                tt2 = c2[0] || c2[1] ? ' title="전일대비 신규 ' + c2[0] + ' · 제외 ' + c2[1] + '"' : '';
+              return (
+                '<tr class="sg-row' +
+                (d[1] === 'dg' ? ' ng' : '') +
+                '"><td class="t-l"><i class="ri-corner-down-right-line"></i>' +
+                g[0] +
+                '</td><td class="c-dis" title="시도 통합플랫폼 세션">-</td><td class="c-dis" title="발령은 시도(본청) 건수로 집계">-</td><td class="c-dis">' +
+                rcvTm(d[3]) +
+                '</td><td class="t-r"' +
+                tt2 +
+                '>' +
+                g[2] +
+                dv2 +
+                '</td><td class="t-r">' +
+                g[3] +
+                '</td><td class="t-r' +
+                (g[4] ? ' c-dg' : '') +
+                '">' +
+                g[4] +
+                '</td><td class="c-dis">' +
+                rcvTm(d[9]) +
+                '</td></tr>'
+              );
+            })
+            .join('')
+        : '';
     return (
       '<tr' +
       (d[1] === 'dg' ? ' class="ng"' : '') +
+      (sg ? ' data-sd' : '') +
       '><td class="t-l">' +
-      d[0].replace(/청$/, '') +
+      nmc +
       '</td><td><span class="badge ' +
       ST[d[1]][1] +
       '">' +
@@ -258,7 +329,8 @@ function drawTerm() {
       (d[1] === 'dg' ? ' class="c-dg"' : '') +
       '>' +
       rcvTm(d[9]) +
-      '</td></tr>'
+      '</td></tr>' +
+      sub
     );
   }).join('');
   var ok = SD.filter(function (d) {

@@ -371,7 +371,55 @@
     }
   }
 }
+/* 시도 행 펼침(하위 시군구 단말기, 2026-12-17) */
 #rcvTerminal {
+  .sg-tg {
+    @include flex-c($gap: $sp-2, $d: inline-flex);
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    i {
+      @include txt-sub($fs-l);
+    }
+    &:hover {
+      color: #2563eb;
+    }
+  }
+  .sg-tg[aria-expanded="true"] {
+    font-weight: 600;
+  }
+  tr.sg-row td {
+    background: #f7f9fc;
+  }
+}
+@include mobile {
+  html:not(.pc-pop) #rcvTerminal.mcard tbody tr.sg-row {
+    padding-left: $sp-16;
+    background: #f7f9fc;
+  }
+}
+#rcvTerminal {
+  tr {
+    &.sg-row {
+      td {
+        &:first-child {
+          padding-left: 22px;
+          color: $c-body;
+        }
+        &:first-child i {
+          margin-right: $sp-4;
+          color: #a0a0a0;
+        }
+      }
+    }
+  }
   td:nth-child(2) {
     padding: 0 $sp-4;
     text-overflow: clip;

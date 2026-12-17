@@ -385,6 +385,50 @@
   background: #ffb724;
 }
 
+/* 시도 행 펼침(하위 시군구 단말기, 2026-12-17) */
+#rcvTerminal .sg-tg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#rcvTerminal .sg-tg i {
+  font-size: 18px;
+  color: #707070;
+}
+#rcvTerminal .sg-tg:hover {
+  color: #2563eb;
+}
+#rcvTerminal .sg-tg[aria-expanded=true] {
+  font-weight: 600;
+}
+#rcvTerminal tr.sg-row td {
+  background: #f7f9fc;
+}
+
+@media (max-width: 767px) {
+  html:not(.pc-pop) #rcvTerminal.mcard tbody tr.sg-row {
+    padding-left: 16px;
+    background: #f7f9fc;
+  }
+}
+#rcvTerminal tr.sg-row td:first-child {
+  padding-left: 22px;
+  color: #505050;
+}
+#rcvTerminal tr.sg-row td:first-child i {
+  margin-right: 4px;
+  color: #a0a0a0;
+}
 #rcvTerminal td:nth-child(2) {
   padding: 0 4px;
   text-overflow: clip;
