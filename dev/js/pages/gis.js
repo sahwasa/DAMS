@@ -268,8 +268,7 @@ var SEEN = {};
 function matchConditionText() {
   if (!S.ev) return '';
   var e = EVM[S.ev],
-    m = S.match || { before: 3, after: 3, types: [{ main: e.c[0], mid: e.c[1] }], area: 'event' },
-    a = { event: '발생지역', neighbor: '인접시도', nation: '전국' };
+    m = S.match || { before: 3, after: 3, types: [{ main: e.c[0], mid: e.c[1] }], areas: [] };
   return (
     '발생시각 -' +
     m.before +
@@ -281,8 +280,15 @@ function matchConditionText() {
         return x.main + ' > ' + x.mid;
       })
       .join(', ') +
-    ' · ' +
-    a[m.area]
+    ' · 발생지역' +
+    ((m.areas || []).length
+      ? ' + ' +
+        m.areas
+          .map(function (x) {
+            return regionShort(x.sido) + ' ' + (x.sgg || '전체');
+          })
+          .join(', ')
+      : '')
   );
 }
 function drawMatch() {
@@ -1069,7 +1075,7 @@ function selectGroup(id) {
   $('asideDetail').hidden = false;
   GIS.classList.add('dtl-on');
   var e = EVM[id];
-  if (changed || !S.match) S.match = { before: 3, after: 3, types: [{ main: e.c[0], mid: e.c[1] }], area: 'event' };
+  if (changed || !S.match) S.match = { before: 3, after: 3, types: [{ main: e.c[0], mid: e.c[1] }], areas: [] };
   $('dtlCtx').innerHTML = '선택한 재난발생정보<b>' + e.c.join(' &gt; ') + ' · ' + e.tit + '</b>';
   $('fMatch').reset();
   applyDetailFilter();
@@ -1149,7 +1155,6 @@ function loadEvents() {
   render();
   msg('재난발생정보 ' + S.evList.length + '건을 조회하였습니다.');
 }
-/* 샘플 데이터 REGION_ADJ → gis.data.js */
 function regionShort(v) {
   var alias = {
     서울특별시: '서울',
@@ -1214,26 +1219,18 @@ function issueInEventArea(i, e) {
     );
   });
 }
-function issueInMatchArea(i, e, area) {
-  if (area === 'nation') return true;
-  var regs = e.rg.map(regionShort).filter(Boolean),
-    ir = regionShort(i.sido);
-  if (area === 'neighbor') {
-    var allow = {};
-    regs.forEach(function (r) {
-      allow[r] = 1;
-      (REGION_ADJ[r] || []).forEach(function (n) {
-        allow[n] = 1;
-      });
-    });
-    return !!allow[ir];
-  }
-  return issueInEventArea(i, e);
+/* 연관 재난지역(2026-12-21): 발생지역 + 팝업에서 추가한 시도·시군구(시군구 빈 값=시도 전체) */
+function issueInMatchArea(i, e, areas) {
+  if (issueInEventArea(i, e)) return true;
+  var ir = regionShort(i.sido);
+  return (areas || []).some(function (a) {
+    return regionShort(a.sido) === ir && (!a.sgg || i.sgg === a.sgg);
+  });
 }
 /* 연관 재난발령 검색조건: 선택상자에는 연관 발령 조건(시간·재난유형·지역)에 드는 항목만 표시(2026-12-01) */
 function matchBase() {
   var e = EVM[S.ev],
-    mt = S.match || { before: 3, after: 3, types: [{ main: e.c[0], mid: e.c[1] }], area: 'event' },
+    mt = S.match || { before: 3, after: 3, types: [{ main: e.c[0], mid: e.c[1] }], areas: [] },
     et = new Date(e.tm.replace(' ', 'T')).getTime(),
     tk = mt.types.map(function (x) {
       return x.main + '|' + x.mid;
@@ -1247,7 +1244,7 @@ function matchBase() {
       it >= et - mt.before * 3600000 &&
       it <= et + mt.after * 3600000 &&
       tk.indexOf(h[3] + '|' + h[4]) > -1 &&
-      issueInMatchArea(i, e, mt.area)
+      issueInMatchArea(i, e, mt.areas)
     );
   });
 }
@@ -1364,20 +1361,21 @@ function applyDetailFilter(m) {
 function openMatchSettings() {
   if (!S.ev) return;
   var e = EVM[S.ev],
-    m = S.match || { before: 3, after: 3, types: [{ main: e.c[0], mid: e.c[1] }], area: 'event' },
+    m = S.match || { before: 3, after: 3, types: [{ main: e.c[0], mid: e.c[1] }], areas: [] },
     q = new URLSearchParams({
       type: e.c[1],
       main: e.c[0],
       before: m.before,
       after: m.after,
-      area: m.area,
-      types: JSON.stringify(m.types)
+      types: JSON.stringify(m.types),
+      rg: JSON.stringify(e.rg),
+      areas: JSON.stringify(m.areas || [])
     }).toString();
   openPop('pop/gis_match_cond.html?' + q, 540);
 }
 window.onPopOk = function (key, data) {
   if (key !== 'gisMatch' || !data || !S.ev) return;
-  S.match = { before: data.before, after: data.after, types: data.types, area: data.area };
+  S.match = { before: data.before, after: data.after, types: data.types, areas: data.areas || [] };
   applyDetailFilter(true);
 };
 function loadLocalIssues() {

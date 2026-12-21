@@ -384,6 +384,17 @@
 .mon-ndms li.wn .dot {
   background: #ffb724;
 }
+.mon-ndms .badge.nr {
+  background: #fff;
+  border-color: #c6c6c6;
+  color: #505050;
+}
+.mon-ndms li.no .dot, .mon-ndms li.na .dot {
+  background: #c4c4c4;
+}
+.mon-ndms li.na .nm b {
+  color: #707070;
+}
 
 /* 시도 행 펼침(하위 시군구 단말기, 2026-12-17) */
 #rcvTerminal .sg-tg {

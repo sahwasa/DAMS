@@ -162,13 +162,13 @@ document.addEventListener('keydown', function (e) {
     t && t.remove();
   }
 });
-/* 재난정보 연계현황(2026-12-01 종류 확정: 기상특보·홍수 예경보·산불·산사태 예보·지진 5종): 연계로 받는 재난정보 데이터(NDMS 직접 수신 대신 우회 수신 예정, 2026-12-01) 종류 — [데이터, 제공기관, 연계주기, 주기(초, 최종 수신시각 계산용 — 0이면 매일 정해진 시각), 매일 수신시각, 상태 ok|wn(지연)] — ref/데이터셋연계현황표_20261116.xlsx */
+/* 재난정보 연계현황(2026-12-01 종류 확정: 기상특보·홍수 예경보·산불·산사태 예보·지진 5종): 연계로 받는 재난정보 데이터(NDMS 직접 수신 대신 우회 수신 예정, 2026-12-01) 종류 — [데이터, 제공기관, 연계주기, 주기(초, 최종 수신시각 계산용 — 0이면 매일 정해진 시각), 매일 수신시각, 상태 ok 정상|wn 지연|no 수신 없음(수신 이력 없음)|na 미지원(연계 미지원), 2026-12-18 운영 화면 기준 추가 — ok|wn(지연)] — ref/데이터셋연계현황표_20261116.xlsx */
 var NDMS = [
   ['기상특보', '기상청', '10분', 600, '', 'ok'],
   ['홍수 예경보', '홍수통제소', '10초', 10, '', 'wn'],
-  ['산불', '산림청', '1분', 60, '', 'ok'],
-  ['산사태 예보', '산림청', '1일', 0, '02:40:00', 'ok'],
-  ['지진', '기상청', '10초', 10, '', 'ok']
+  ['산불', '산림청', '1분', 60, '', 'no'],
+  ['산사태 예보', '산림청', '1일', 0, '02:40:00', 'na'],
+  ['지진', '기상청', '10초', 10, '', 'na']
 ];
 function ndmsTm(d) {
   if (!d[3]) return d[4];
@@ -177,9 +177,18 @@ function ndmsTm(d) {
   t = new Date(Math.floor(t.getTime() / q) * q + ((d[3] % 7) + 2) * 1000);
   return p2(t.getHours()) + ':' + p2(t.getMinutes()) + ':' + p2(t.getSeconds());
 }
+var NST = {
+  ok: ['정상', 'sc', ''],
+  wn: ['지연', 'wn', ' · 수신 지연(연계주기 2회 이상 미수신)'],
+  no: ['수신 없음', 'nr', ' · 수신 이력 없음'],
+  na: ['미지원', 'nr', ' · 연계 미지원']
+};
+function ndmsHas(d) {
+  return d[5] === 'ok' || d[5] === 'wn';
+}
 function drawNdms() {
   document.getElementById('monNdms').innerHTML = NDMS.map(function (d) {
-    var w = d[5] === 'wn';
+    var st = NST[d[5]];
     return (
       '<li class="' +
       d[5] +
@@ -189,7 +198,7 @@ function drawNdms() {
       d[1] +
       ' · 연계주기: ' +
       d[2] +
-      (w ? ' · 수신 지연(연계주기 2회 이상 미수신)' : '') +
+      st[2] +
       '"><i class="dot"></i><div class="nm"><b>' +
       d[0] +
       '</b><small>' +
@@ -197,22 +206,18 @@ function drawNdms() {
       ' · ' +
       d[2] +
       ' 주기</small></div><div class="rt"><span class="badge ' +
-      (w ? 'wn' : 'sc') +
+      st[1] +
       '">' +
-      (w ? '지연' : '정상') +
+      st[0] +
       '</span><span class="tm" title="최종 수신시각">' +
-      ndmsTm(d) +
+      (ndmsHas(d) ? ndmsTm(d) : '-') +
       '</span></div></li>'
     );
   }).join('');
-  var ok = NDMS.filter(function (d) {
-    return d[5] === 'ok';
-  }).length;
+  var has = NDMS.filter(ndmsHas).length;
   document.getElementById('ndmsSum').innerHTML =
-    '<span>정상<b class="c-sc">' +
-    ok +
-    '</b>· 지연<b class="c-wn">' +
-    (NDMS.length - ok) +
+    '<span>수신 이력<b class="c-sc">' +
+    has +
     '</b></span><span>데이터 <b class="c-pri">' +
     NDMS.length +
     '</b>종</span>';
@@ -465,12 +470,11 @@ function drawFeed() {
 }
 /* 종합 상태 */
 function kpi() {
-  var nOk = NDMS.filter(function (d) {
-      return d[5] === 'ok';
-    }).length,
-    nLate = NDMS.filter(function (d) {
-      return d[5] !== 'ok';
-    })
+  var nHas = NDMS.filter(ndmsHas).length,
+    nW = NDMS.filter(function (d) {
+      return d[5] === 'wn';
+    }),
+    nLate = nW
       .map(function (d) {
         return d[0];
       })
@@ -514,19 +518,19 @@ function kpi() {
   });
   document.getElementById('monKpi').innerHTML =
     '<div class="' +
-    (nOk < NDMS.length ? 'wn' : '') +
-    '"><dl><dt>재난정보 연계현황</dt><dd title="재난정보 수신 데이터 ' +
+    (nW.length ? 'wn' : '') +
+    '"><dl><dt>재난정보 연계현황</dt><dd title="재난정보 데이터 ' +
     NDMS.length +
-    '종 중 정상 ' +
-    nOk +
+    '종 중 수신 이력 있는 데이터 ' +
+    nHas +
     '종' +
     (nLate ? ' · 지연: ' + nLate : '') +
     '">' +
-    nOk +
+    nHas +
     '<small>/ ' +
     NDMS.length +
-    '</small></dd><dd class="s">' +
-    (nLate ? '<span class="c-wn">지연 ' + (NDMS.length - nOk) + '</span>' : '전 데이터 정상') +
+    '</small></dd><dd class="s">수신 이력 있는 데이터' +
+    (nLate ? ' · <span class="c-wn">지연 ' + nW.length + '</span>' : '') +
     '</dd></dl></div>' +
     '<div class="' +
     (ok < N ? 'dg' : '') +

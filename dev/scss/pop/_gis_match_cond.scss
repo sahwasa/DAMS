@@ -70,12 +70,9 @@
     background: #fff;
   }
   .match-multi-list {
-    position: absolute;
-    z-index: 20;
-    top: calc(100% + 3px);
-    left: 0;
-    right: 0;
-    max-height: 160px;
+    position: fixed;
+    z-index: 50;
+    max-height: 200px;
     overflow: auto;
     padding: 5px 0;
     border: 1px solid #bdbdbd;

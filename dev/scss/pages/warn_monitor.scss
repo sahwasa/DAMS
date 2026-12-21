@@ -370,6 +370,20 @@
       background: $wn;
     }
   }
+  .badge.nr {
+    background: #fff;
+    border-color: $g40;
+    color: $c-body;
+  }
+  li {
+    &.no .dot,
+    &.na .dot {
+      background: #c4c4c4;
+    }
+    &.na .nm b {
+      color: $c-sub;
+    }
+  }
 }
 /* 시도 행 펼침(하위 시군구 단말기, 2026-12-17) */
 #rcvTerminal {
