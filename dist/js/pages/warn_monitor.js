@@ -162,29 +162,26 @@ document.addEventListener('keydown', function (e) {
     t && t.remove();
   }
 });
-/* 재난정보 연계현황(2026-12-01 종류 확정: 기상특보·홍수 예경보·산불·산사태 예보·지진 5종): 연계로 받는 재난정보 데이터(NDMS 직접 수신 대신 우회 수신 예정, 2026-12-01) 종류 — [데이터, 제공기관, 연계주기, 주기(초, 최종 수신시각 계산용 — 0이면 매일 정해진 시각), 매일 수신시각, 상태 ok 정상|wn 지연|no 수신 없음(수신 이력 없음)|na 미지원(연계 미지원), 2026-12-18 운영 화면 기준 추가 — ok|wn(지연)] — ref/데이터셋연계현황표_20261116.xlsx */
+/* 재난정보 연계현황(2026-12-01 종류 확정: 기상특보·홍수 예경보·산불·산사태 예보·지진 5종): 연계로 받는 재난정보 데이터(NDMS 직접 수신 대신 우회 수신 예정, 2026-12-01) 종류 — [데이터, 제공기관, 연계주기, 주기(초), 매일 수신시각, 상태 ok 수신 이력 있음(뱃지 없이 최종 수신시각만)|no 수신 없음(수신 이력 없음)|na 미지원(연계 미지원), 2026-12-22 정상·지연 삭제] — ref/데이터셋연계현황표_20261116.xlsx */
 var NDMS = [
   ['기상특보', '기상청', '10분', 600, '', 'ok'],
-  ['홍수 예경보', '홍수통제소', '10초', 10, '', 'wn'],
+  ['홍수 예경보', '홍수통제소', '10초', 10, '', 'ok'],
   ['산불', '산림청', '1분', 60, '', 'no'],
   ['산사태 예보', '산림청', '1일', 0, '02:40:00', 'na'],
   ['지진', '기상청', '10초', 10, '', 'na']
 ];
+/* 최종 수신시각 = 새 자료를 마지막으로 받은 일시(확인 시각·발표 시각 아님, 2026-12-22 날짜까지 표시). 목업: 오늘 수신 현황에 있으면 그 시각, 없으면 3일 전 샘플 */
 function ndmsTm(d) {
-  if (!d[3]) return d[4];
-  var t = new Date(T.getTime() - (d[5] === 'wn' ? d[3] * 3 : 0)),
-    q = d[3] * 1000;
-  t = new Date(Math.floor(t.getTime() / q) * q + ((d[3] % 7) + 2) * 1000);
-  return p2(t.getHours()) + ':' + p2(t.getMinutes()) + ':' + p2(t.getSeconds());
+  var re = d[0] === '홍수 예경보' ? /홍수/ : /^(?!.*(홍수|산사태|산불|지진)).*(주의보|경보)/,
+    f = FEED.filter(function (x) {
+      return x[1] === 'occur' && re.test(x[2]);
+    })[0],
+    t = new Date(T.getTime() - (f ? 0 : 3 * 864e5));
+  return t.getFullYear() + '-' + p2(t.getMonth() + 1) + '-' + p2(t.getDate()) + ' ' + (f ? f[0].slice(0, 5) : '09:20');
 }
-var NST = {
-  ok: ['정상', 'sc', ''],
-  wn: ['지연', 'wn', ' · 수신 지연(연계주기 2회 이상 미수신)'],
-  no: ['수신 없음', 'nr', ' · 수신 이력 없음'],
-  na: ['미지원', 'nr', ' · 연계 미지원']
-};
+var NST = { no: ['수신 없음', 'nr', ' · 수신 이력 없음'], na: ['미지원', 'nr', ' · 연계 미지원'] };
 function ndmsHas(d) {
-  return d[5] === 'ok' || d[5] === 'wn';
+  return d[5] === 'ok';
 }
 function drawNdms() {
   document.getElementById('monNdms').innerHTML = NDMS.map(function (d) {
@@ -196,22 +193,16 @@ function drawNdms() {
       d[0] +
       ' — 제공: ' +
       d[1] +
-      ' · 연계주기: ' +
-      d[2] +
-      st[2] +
-      '"><i class="dot"></i><div class="nm"><b>' +
+      (st ? st[2] : '') +
+      '"><div class="nm"><b>' +
       d[0] +
       '</b><small>' +
       d[1] +
-      ' · ' +
-      d[2] +
-      ' 주기</small></div><div class="rt"><span class="badge ' +
-      st[1] +
-      '">' +
-      st[0] +
-      '</span><span class="tm" title="최종 수신시각">' +
-      (ndmsHas(d) ? ndmsTm(d) : '-') +
-      '</span></div></li>'
+      '</small></div><div class="rt">' +
+      (st
+        ? '<span class="badge ' + st[1] + '">' + st[0] + '</span>'
+        : '<span class="tm" title="최종 수신시각">' + ndmsTm(d) + '</span>') +
+      '</div></li>'
     );
   }).join('');
   var has = NDMS.filter(ndmsHas).length;
@@ -471,14 +462,6 @@ function drawFeed() {
 /* 종합 상태 */
 function kpi() {
   var nHas = NDMS.filter(ndmsHas).length,
-    nW = NDMS.filter(function (d) {
-      return d[5] === 'wn';
-    }),
-    nLate = nW
-      .map(function (d) {
-        return d[0];
-      })
-      .join(', '),
     N = SD.length,
     ok = SD.filter(function (d) {
       return d[1] === 'ok';
@@ -517,21 +500,15 @@ function kpi() {
     dl += CHG[k][1];
   });
   document.getElementById('monKpi').innerHTML =
-    '<div class="' +
-    (nW.length ? 'wn' : '') +
-    '"><dl><dt>재난정보 연계현황</dt><dd title="재난정보 데이터 ' +
+    '<div><dl><dt>재난정보 연계현황</dt><dd title="재난정보 데이터 ' +
     NDMS.length +
     '종 중 수신 이력 있는 데이터 ' +
     nHas +
-    '종' +
-    (nLate ? ' · 지연: ' + nLate : '') +
-    '">' +
+    '종">' +
     nHas +
     '<small>/ ' +
     NDMS.length +
-    '</small></dd><dd class="s">수신 이력 있는 데이터' +
-    (nLate ? ' · <span class="c-wn">지연 ' + nW.length + '</span>' : '') +
-    '</dd></dl></div>' +
+    '</small></dd><dd class="s">수신 이력 있는 데이터</dd></dl></div>' +
     '<div class="' +
     (ok < N ? 'dg' : '') +
     '"><dl><dt>연계기관 연결상태</dt><dd>' +

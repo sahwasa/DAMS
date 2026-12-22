@@ -336,53 +336,50 @@
 .mon-ndms {
   overflow-y: auto;
   li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: $sp-8;
     flex: none;
-    height: 60px;
+    height: 58px;
+    padding: 0 $sp-4;
+    border-bottom: 1px solid $g20;
   }
   .nm {
-    @include flex-fill;
-    @include flex-col;
-    gap: 3px;
+    min-width: 0;
+    line-height: 1.4;
     b {
-      font-size: $fs-b;
+      display: block;
+      font-size: $fs-s;
       font-weight: 600;
       color: $c-title;
     }
     small {
+      display: block;
       @include txt-sub;
-      white-space: nowrap;
     }
   }
   .rt {
-    @include flex-col;
-    align-items: flex-end;
-    gap: $sp-4;
+    text-align: right;
   }
   .tm {
-    @include txt-sub;
+    font-size: $fs-2xs;
+    color: $c-body;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
-  li {
-    &.wn {
-      background: #fffbf2;
-    }
-    &.wn .dot {
-      background: $wn;
-    }
-  }
+}
+.tip-layer {
+  white-space: pre-line;
+}
+.mon-ndms {
   .badge.nr {
     background: #fff;
     border-color: $g40;
     color: $c-body;
   }
-  li {
-    &.no .dot,
-    &.na .dot {
-      background: #c4c4c4;
-    }
-    &.na .nm b {
-      color: $c-sub;
-    }
+  li.na .nm b {
+    color: $c-sub;
   }
 }
 /* 시도 행 펼침(하위 시군구 단말기, 2026-12-17) */
@@ -515,6 +512,7 @@
 @include tablet-down {
   html:not(.pc-pop) .mon-ndms li {
     height: auto;
-    padding: $sp-8;
+    min-height: 58px;
+    padding: $sp-8 $sp-4;
   }
 }
