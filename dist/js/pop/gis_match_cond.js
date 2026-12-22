@@ -19,7 +19,7 @@ DAMS_POP['gis_match_cond'] = function (location, dlg) {
   $('popTit').textContent = '연관 발령 변경 — ' + baseType;
   $('matchBefore').value = before !== null ? before : legacy !== null ? legacy : 3;
   $('matchAfter').value = after !== null ? after : legacy !== null ? legacy : 3;
-  /* 연관 재난지역(2026-12-21): 발생지역(기본, 삭제 불가) + 시도·시군구 추가. areas=[{sido:시도 정식명, sgg:시군구명|''(시도 전체)}], 시도·시군구 목록은 연계기관(SENDER) 기준 */
+  /* 연관 재난지역(2026-12-21): 발생지역(기본, 삭제 불가) + 시도·시군구 추가. areas=[{sido:시도 정식명, sgg:시군구명|''(시도 전체)}], 시도·시군구 목록: 목업은 SENDER 이름 사용, 개발은 법정동 코드 기준(2026-12-22 확정) */
   var evRg = [],
     areas = [];
   try {
@@ -37,6 +37,42 @@ DAMS_POP['gis_match_cond'] = function (location, dlg) {
       SGGS[k] = SGGS[k] || [];
     } else (SGGS[k.slice(0, i)] = SGGS[k.slice(0, i)] || []).push(k.slice(i + 1));
   });
+  /* 직제순(2026-12-22 확정, GIS상황판 JKS·JIK와 같은 순서): SENDER 등록 순서와 다른 시도·충청남도만 보정 */
+  SIDOS = [
+    '서울특별시',
+    '전남광주통합특별시',
+    '부산광역시',
+    '대구광역시',
+    '인천광역시',
+    '대전광역시',
+    '울산광역시',
+    '세종특별자치시',
+    '경기도',
+    '강원특별자치도',
+    '충청북도',
+    '충청남도',
+    '전북특별자치도',
+    '경상북도',
+    '경상남도',
+    '제주특별자치도'
+  ];
+  SGGS['충청남도'] = [
+    '천안시',
+    '공주시',
+    '당진시',
+    '보령시',
+    '아산시',
+    '서산시',
+    '논산시',
+    '계룡시',
+    '금산군',
+    '부여군',
+    '서천군',
+    '청양군',
+    '홍성군',
+    '예산군',
+    '태안군'
+  ];
   var selSggs = [];
   function areaKey(a) {
     return a.sido + '|' + a.sgg;
